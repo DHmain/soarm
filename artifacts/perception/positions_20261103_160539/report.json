@@ -1,0 +1,4451 @@
+{
+  "schema_version": 1,
+  "mode": "replay",
+  "summary": {
+    "passed": false,
+    "groups": {
+      "front_cube": {
+        "expected": 30,
+        "estimated": 30,
+        "within_tolerance": 30,
+        "max_xy_m": 0.001423975298891819,
+        "mean_3d_m": 0.0005658481577371353,
+        "max_3d_m": 0.0014239752989900383,
+        "max_z_m": 7.581276722373742e-08,
+        "max_yaw_deg_mod90": 1.2865849964077076
+      },
+      "front_box": {
+        "expected": 30,
+        "estimated": 29,
+        "within_tolerance": 25,
+        "max_xy_m": 0.005708941379663199,
+        "mean_3d_m": 0.0015605426684878472,
+        "max_3d_m": 0.0057089413796821845,
+        "max_z_m": 0.001048487195864322,
+        "max_yaw_deg_mod90": 0.47247314453125305
+      },
+      "wrist_cube": {
+        "expected": 18,
+        "estimated": 18,
+        "within_tolerance": 18,
+        "max_xy_m": 0.001209491453788225,
+        "mean_3d_m": 0.0002591601779917015,
+        "max_3d_m": 0.0012094914537931958,
+        "max_z_m": 2.2666463157794414e-08,
+        "max_yaw_deg_mod90": 1.260937701769309
+      }
+    },
+    "negative_wrist_frames": 12,
+    "negative_wrist_false_poses": 0,
+    "paired_camera_count": 18,
+    "max_front_wrist_xy_disagreement_m": 0.00105082315139934,
+    "xy_tolerance_m": 0.004,
+    "z_tolerance_m": 0.002
+  },
+  "checkpoint_sha256": "1d8bc019436fac30fa65a7409b74edb27da4ce0a69648b23c8e8ee77b6b780d5",
+  "dataset_manifest_sha256": "8d74990d6bcfeb8426ffd852883b0bc2eb064b07391bc71e5b110c399b8234c2",
+  "source_hashes": {
+    "src/soarm/perception/validate_positions.py": "f65b370683d1129823e2a6853a22a4b2a2b089078b381dd2be60e66db2f3fb8f",
+    "src/soarm/perception/geometry.py": "5b1e85d64efaf89c4dca5f29f991edc0c15ce36ed81792db7f80913e48585cbf",
+    "src/soarm/perception/detector.py": "dd46175b44923f9a4cf4688c7e7e2f7c2f7dff5375efc2cc30eb48c2a71d57a3",
+    "src/soarm/perception/__init__.py": "9dbc563f7634110d5346db8eee25425126993f04feedc0a1c91af94a557ae9ed"
+  },
+  "assumptions": [
+    "Simulated RGB-D, red cube and blue container, known dimensions",
+    "Calibrated simulated camera extrinsics; provisional real wrist calibration"
+  ],
+  "limitations": [
+    "Static scenes only; no vision-controlled robot rollout",
+    "Replay uses exact-image stored GPU predictions without rerunning YOLO in this session",
+    "Cached labels have no saved confidence; no confidence values are fabricated",
+    "Detector held-out scenes reused for geometry development; independent new-seed testing remains pending"
+  ],
+  "records": [
+    {
+      "scene": 7,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.22333164573124542,
+              0.09255177805717972,
+              0.03000001472335208
+            ],
+            "yaw_rad": 2.53000303551687e-06,
+            "rim_z_m": 0.04800001472335208,
+            "floor_z_m": 0.03000001472335208,
+            "inner_polygon_world_xy": [
+              [
+                0.18633173934147615,
+                0.05555168444718583
+              ],
+              [
+                0.2603317393412393,
+                0.055551871667410456
+              ],
+              [
+                0.26033155212101466,
+                0.1295518716671736
+              ],
+              [
+                0.18633155212125152,
+                0.12955168444694898
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.20700935655650698,
+                0.07622940629135001
+              ],
+              [
+                0.23965401749707513,
+                0.07622948888244128
+              ],
+              [
+                0.23965393490598386,
+                0.10887414982300943
+              ],
+              [
+                0.2070092739654157,
+                0.10887406723191816
+              ]
+            ],
+            "place_cube_center_world": [
+              0.22333164573124542,
+              0.09255177805717972,
+              0.04250001472335208
+            ],
+            "transport_cube_center_min_z_m": 0.06350001472335208,
+            "observed_footprint_m": [
+              0.07458665195477718,
+              0.08567880094414321
+            ],
+            "visible_pixels": 919,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22616952970078577,
+              -0.0095299071903084,
+              0.042500037688962836
+            ],
+            "grasp_center_world": [
+              0.22616952970078577,
+              -0.0095299071903084,
+              0.042500037688962836
+            ],
+            "yaw_rad": 0.08201936946198773,
+            "top_z_m": 0.05500003768896283,
+            "observed_footprint_m": [
+              0.02431597029172758,
+              0.024609711120946908
+            ],
+            "visible_pixels": 245,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.005708941379663199,
+          "z_m": 1.4723352082662844e-08,
+          "xyz_m": 0.0057089413796821845,
+          "yaw_deg_mod90": 0.00014495849609040358
+        },
+        "cube": {
+          "xy_m": 0.0005004417546022814,
+          "z_m": 3.7688962832571615e-08,
+          "xyz_m": 0.0005004417560214854,
+          "yaw_deg_mod90": 0.49630749348035835
+        }
+      }
+    },
+    {
+      "scene": 7,
+      "camera": "wrist",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22573541330141986,
+              -0.009055023325428065,
+              0.04250000279039107
+            ],
+            "grasp_center_world": [
+              0.22573541330141986,
+              -0.009055023325428065,
+              0.04250000279039107
+            ],
+            "yaw_rad": 0.0745674452577827,
+            "top_z_m": 0.05500000279039107,
+            "observed_footprint_m": [
+              0.0245944154236811,
+              0.024583517258232233
+            ],
+            "visible_pixels": 2237,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 0.00022254330531879625,
+          "z_m": 2.7903910640447727e-09,
+          "xyz_m": 0.00022254330533629012,
+          "yaw_deg_mod90": 0.06934368732802491
+        }
+      }
+    },
+    {
+      "scene": 19,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.21153735296530146,
+              0.09094102194689911,
+              0.030000043735827226
+            ],
+            "yaw_rad": -0.0009761405408066359,
+            "rim_z_m": 0.048000043735827225,
+            "floor_z_m": 0.030000043735827226,
+            "inner_polygon_world_xy": [
+              [
+                0.1745012533987575,
+                0.05397715676890342
+              ],
+              [
+                0.24850121814329715,
+                0.05390492238035516
+              ],
+              [
+                0.24857345253184543,
+                0.1279048871248948
+              ],
+              [
+                0.17457348778730578,
+                0.12797712151344307
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.19519909738537147,
+                0.07463463213889364
+              ],
+              [
+                0.22784374277330693,
+                0.07460276636696911
+              ],
+              [
+                0.22787560854523145,
+                0.10724741175490458
+              ],
+              [
+                0.195230963157296,
+                0.10727927752682911
+              ]
+            ],
+            "place_cube_center_world": [
+              0.21153735296530146,
+              0.09094102194689911,
+              0.04250004373582723
+            ],
+            "transport_cube_center_min_z_m": 0.06350004373582722,
+            "observed_footprint_m": [
+              0.08549111257325842,
+              0.08574286625826988
+            ],
+            "visible_pixels": 925,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.2091255964305461,
+              0.007017165621110267,
+              0.04250005602607572
+            ],
+            "grasp_center_world": [
+              0.2091255964305461,
+              0.007017165621110267,
+              0.04250005602607572
+            ],
+            "yaw_rad": 0.1046212181593269,
+            "top_z_m": 0.05500005602607572,
+            "observed_footprint_m": [
+              0.024628778866668616,
+              0.02402447981024703
+            ],
+            "visible_pixels": 240,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.00027456890289280196,
+          "z_m": 4.37358272271926e-08,
+          "xyz_m": 0.0002745689063761217,
+          "yaw_deg_mod90": 0.05592873319983795
+        },
+        "cube": {
+          "xy_m": 0.0005220521706808214,
+          "z_m": 5.60260757162534e-08,
+          "xyz_m": 0.0005220521736871504,
+          "yaw_deg_mod90": 0.0003041656868802604
+        }
+      }
+    },
+    {
+      "scene": 19,
+      "camera": "wrist",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.20894337219179265,
+              0.007549008528495346,
+              0.04250000389169073
+            ],
+            "grasp_center_world": [
+              0.20894337219179265,
+              0.007549008528495346,
+              0.04250000389169073
+            ],
+            "yaw_rad": 0.1052826142160479,
+            "top_z_m": 0.05500000389169073,
+            "observed_footprint_m": [
+              0.024706170805013056,
+              0.024895164684678717
+            ],
+            "visible_pixels": 2238,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 8.49313126432561e-05,
+          "z_m": 3.891690726620656e-09,
+          "xyz_m": 8.493131273241789e-05,
+          "yaw_deg_mod90": 0.038199368323588626
+        }
+      }
+    },
+    {
+      "scene": 36,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.22882439760301482,
+              0.09744611071931429,
+              0.030000017728097034
+            ],
+            "yaw_rad": 5.32632217886686e-07,
+            "rim_z_m": 0.04800001772809703,
+            "floor_z_m": 0.030000017728097034,
+            "inner_polygon_world_xy": [
+              [
+                0.19182441731041214,
+                0.06044609101192748
+              ],
+              [
+                0.26582441731040163,
+                0.060446130426711604
+              ],
+              [
+                0.2658243778956175,
+                0.13444613042670112
+              ],
+              [
+                0.191824377895628,
+                0.13444609101191698
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.2125020758264799,
+                0.08112377155518122
+              ],
+              [
+                0.24514673676714788,
+                0.08112378894277937
+              ],
+              [
+                0.24514671937954974,
+                0.11376844988344736
+              ],
+              [
+                0.21250205843888176,
+                0.11376843249584921
+              ]
+            ],
+            "place_cube_center_world": [
+              0.22882439760301482,
+              0.09744611071931429,
+              0.042500017728097035
+            ],
+            "transport_cube_center_min_z_m": 0.06350001772809703,
+            "observed_footprint_m": [
+              0.08572720804586323,
+              0.08560661350399479
+            ],
+            "visible_pixels": 1406,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22366812193384145,
+              -0.004374820115198905,
+              0.04250001957933376
+            ],
+            "grasp_center_world": [
+              0.22366812193384145,
+              -0.004374820115198905,
+              0.04250001957933376
+            ],
+            "yaw_rad": 0.2975599154425699,
+            "top_z_m": 0.05500001957933376,
+            "observed_footprint_m": [
+              0.024753636391093098,
+              0.02437888737636283
+            ],
+            "visible_pixels": 229,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.00023934045513638005,
+          "z_m": 1.7728097035513146e-08,
+          "xyz_m": 0.00023934045579294567,
+          "yaw_deg_mod90": 3.0517578117599585e-05
+        },
+        "cube": {
+          "xy_m": 0.0003411930397029244,
+          "z_m": 1.9579333758457107e-08,
+          "xyz_m": 0.0003411930402647036,
+          "yaw_deg_mod90": 0.04532908899639861
+        }
+      }
+    },
+    {
+      "scene": 36,
+      "camera": "wrist",
+      "expected_classes": [],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {},
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "incomplete"
+      },
+      "errors": {}
+    },
+    {
+      "scene": 40,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.2241452553815253,
+              0.09507828163242324,
+              0.03000002240035606
+            ],
+            "yaw_rad": 9.321063814127228e-07,
+            "rim_z_m": 0.04800002240035606,
+            "floor_z_m": 0.03000002240035606,
+            "inner_polygon_world_xy": [
+              [
+                0.18714528986947748,
+                0.0580782471445032
+              ],
+              [
+                0.26114528986944535,
+                0.05807831612037543
+              ],
+              [
+                0.2611452208935731,
+                0.13207831612034326
+              ],
+              [
+                0.18714522089360525,
+                0.13207824714447106
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.20782294012534447,
+                0.07875593594794562
+              ],
+              [
+                0.2404676010660029,
+                0.07875596637624241
+              ],
+              [
+                0.24046757063770613,
+                0.11140062731690085
+              ],
+              [
+                0.2078229096970477,
+                0.11140059688860407
+              ]
+            ],
+            "place_cube_center_world": [
+              0.2241452553815253,
+              0.09507828163242324,
+              0.04250002240035606
+            ],
+            "transport_cube_center_min_z_m": 0.06350002240035606,
+            "observed_footprint_m": [
+              0.08551345401842761,
+              0.0856289253202911
+            ],
+            "visible_pixels": 1391,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.2091120307446187,
+              -0.01110356429693229,
+              0.04250000927743304
+            ],
+            "grasp_center_world": [
+              0.2091120307446187,
+              -0.01110356429693229,
+              0.04250000927743304
+            ],
+            "yaw_rad": 0.07021970162017377,
+            "top_z_m": 0.05500000927743304,
+            "observed_footprint_m": [
+              0.02479343493544997,
+              0.024296465090588817
+            ],
+            "visible_pixels": 263,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.0002680290079116242,
+          "z_m": 2.2400356059631976e-08,
+          "xyz_m": 0.00026802900884767203,
+          "yaw_deg_mod90": 5.340576171216038e-05
+        },
+        "cube": {
+          "xy_m": 0.00036669806683943285,
+          "z_m": 9.277433037080396e-09,
+          "xyz_m": 0.00036669806695679204,
+          "yaw_deg_mod90": 0.00017487967090663118
+        }
+      }
+    },
+    {
+      "scene": 40,
+      "camera": "wrist",
+      "expected_classes": [],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {},
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "incomplete"
+      },
+      "errors": {}
+    },
+    {
+      "scene": 44,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.2128455445168895,
+              0.08741665301895317,
+              0.03000001605881292
+            ],
+            "yaw_rad": 1.0652644359954166e-06,
+            "rim_z_m": 0.04800001605881292,
+            "floor_z_m": 0.03000001605881292,
+            "inner_polygon_world_xy": [
+              [
+                0.17584558393169464,
+                0.05041661360419004
+              ],
+              [
+                0.24984558393165263,
+                0.0504166924337583
+              ],
+              [
+                0.24984550510208436,
+                0.12441669243371631
+              ],
+              [
+                0.17584550510212638,
+                0.12441661360414805
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.19652323143416062,
+                0.07109430516102797
+              ],
+              [
+                0.22916789237481472,
+                0.07109433993622429
+              ],
+              [
+                0.22916785759961839,
+                0.10373900087687837
+              ],
+              [
+                0.19652319665896428,
+                0.10373896610168205
+              ]
+            ],
+            "place_cube_center_world": [
+              0.2128455445168895,
+              0.08741665301895317,
+              0.04250001605881292
+            ],
+            "transport_cube_center_min_z_m": 0.06350001605881292,
+            "observed_footprint_m": [
+              0.08533342994457388,
+              0.08563542208597119
+            ],
+            "visible_pixels": 1337,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.21483976037593897,
+              0.003369773867237025,
+              0.042500018386171415
+            ],
+            "grasp_center_world": [
+              0.21483976037593897,
+              0.003369773867237025,
+              0.042500018386171415
+            ],
+            "yaw_rad": 0.2892077096318635,
+            "top_z_m": 0.05500001838617141,
+            "observed_footprint_m": [
+              0.024612250307225192,
+              0.024019108203844397
+            ],
+            "visible_pixels": 219,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.00037784855236697054,
+          "z_m": 1.605881292179867e-08,
+          "xyz_m": 0.0003778485527082256,
+          "yaw_deg_mod90": 6.103515624792139e-05
+        },
+        "cube": {
+          "xy_m": 0.0005375441418411534,
+          "z_m": 1.8386171411755026e-08,
+          "xyz_m": 0.000537544142155594,
+          "yaw_deg_mod90": 0.06744348333067615
+        }
+      }
+    },
+    {
+      "scene": 44,
+      "camera": "wrist",
+      "expected_classes": [],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {},
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "incomplete"
+      },
+      "errors": {}
+    },
+    {
+      "scene": 46,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.22431145754388762,
+              0.08784080829273483,
+              0.030000024761306147
+            ],
+            "yaw_rad": 2.663161090099564e-06,
+            "rim_z_m": 0.048000024761306145,
+            "floor_z_m": 0.030000024761306147,
+            "inner_polygon_world_xy": [
+              [
+                0.18731155608097916,
+                0.050840709755905704
+              ],
+              [
+                0.26131155608071677,
+                0.05084090682982637
+              ],
+              [
+                0.2613113590067961,
+                0.12484090682956395
+              ],
+              [
+                0.1873113590070585,
+                0.12484070975564329
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.2079891705426046,
+                0.07151843435346099
+              ],
+              [
+                0.24063383148316145,
+                0.07151852129145181
+              ],
+              [
+                0.24063374454517064,
+                0.10416318223200867
+              ],
+              [
+                0.2079890836046138,
+                0.10416309529401785
+              ]
+            ],
+            "place_cube_center_world": [
+              0.22431145754388762,
+              0.08784080829273483,
+              0.04250002476130615
+            ],
+            "transport_cube_center_min_z_m": 0.06350002476130615,
+            "observed_footprint_m": [
+              0.08553370871481275,
+              0.08574102976345621
+            ],
+            "visible_pixels": 1127,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.21111354653903633,
+              -0.004160372787959262,
+              0.04250004892022975
+            ],
+            "grasp_center_world": [
+              0.21111354653903633,
+              -0.004160372787959262,
+              0.04250004892022975
+            ],
+            "yaw_rad": -0.20133208222230492,
+            "top_z_m": 0.05500004892022975,
+            "observed_footprint_m": [
+              0.02431731505526541,
+              0.0245344763391282
+            ],
+            "visible_pixels": 260,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.000266636046398631,
+          "z_m": 2.4761306147841333e-08,
+          "xyz_m": 0.0002666360475483673,
+          "yaw_deg_mod90": 0.00015258789062616457
+        },
+        "cube": {
+          "xy_m": 0.0004567605682628433,
+          "z_m": 4.892022974906096e-08,
+          "xyz_m": 0.00045676057088258443,
+          "yaw_deg_mod90": 0.16722681626346322
+        }
+      }
+    },
+    {
+      "scene": 46,
+      "camera": "wrist",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.21083618190540768,
+              -0.0036572959748867144,
+              0.042500006221541486
+            ],
+            "grasp_center_world": [
+              0.21083618190540768,
+              -0.0036572959748867144,
+              0.042500006221541486
+            ],
+            "yaw_rad": -0.19823164672599147,
+            "top_z_m": 0.05500000622154149,
+            "observed_footprint_m": [
+              0.024571322587855937,
+              0.024658854596429726
+            ],
+            "visible_pixels": 2135,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 0.00017264908363770048,
+          "z_m": 6.221541483386606e-09,
+          "xyz_m": 0.00017264908374979947,
+          "yaw_deg_mod90": 0.01041505232784602
+        }
+      }
+    },
+    {
+      "scene": 49,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.23032994297396853,
+              0.09662306557577692,
+              0.030000024761306147
+            ],
+            "yaw_rad": -0.004165046885714507,
+            "rim_z_m": 0.048000024761306145,
+            "floor_z_m": 0.030000024761306147,
+            "inner_polygon_world_xy": [
+              [
+                0.1931761576151847,
+                0.059777492795408595
+              ],
+              [
+                0.26717551575433685,
+                0.059469280216993076
+              ],
+              [
+                0.26748372833275236,
+                0.13346863835614525
+              ],
+              [
+                0.1934843701936002,
+                0.13377685093456076
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.21393977100504927,
+                0.08036885975712826
+              ],
+              [
+                0.24658414879261717,
+                0.08023289360685766
+              ],
+              [
+                0.24672011494288779,
+                0.11287727139442558
+              ],
+              [
+                0.21407573715531988,
+                0.11301323754469618
+              ]
+            ],
+            "place_cube_center_world": [
+              0.23032994297396853,
+              0.09662306557577692,
+              0.04250002476130615
+            ],
+            "transport_cube_center_min_z_m": 0.06350002476130615,
+            "observed_footprint_m": [
+              0.08288309888688378,
+              0.08578317258645121
+            ],
+            "visible_pixels": 917,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22980960030112607,
+              0.0035611320818048223,
+              0.04250004392775243
+            ],
+            "grasp_center_world": [
+              0.22980960030112607,
+              0.0035611320818048223,
+              0.04250004392775243
+            ],
+            "yaw_rad": 0.14163542888590208,
+            "top_z_m": 0.05500004392775243,
+            "observed_footprint_m": [
+              0.024285523429200873,
+              0.024482478245356255
+            ],
+            "visible_pixels": 242,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.0016321589367908466,
+          "z_m": 2.4761306147841333e-08,
+          "xyz_m": 0.0016321589369786723,
+          "yaw_deg_mod90": 0.2386396080255486
+        },
+        "cube": {
+          "xy_m": 0.0004677434841795823,
+          "z_m": 4.392775242861857e-08,
+          "xyz_m": 0.000467743486242302,
+          "yaw_deg_mod90": 0.0862835662509857
+        }
+      }
+    },
+    {
+      "scene": 49,
+      "camera": "wrist",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22943999910218005,
+              0.003961958929080344,
+              0.04249999146140973
+            ],
+            "grasp_center_world": [
+              0.22943999910218005,
+              0.003961958929080344,
+              0.04249999146140973
+            ],
+            "yaw_rad": 0.1441858051038165,
+            "top_z_m": 0.05499999146140973,
+            "observed_footprint_m": [
+              0.024632840076925094,
+              0.024702353612401664
+            ],
+            "visible_pixels": 2501,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 0.00017145140154834124,
+          "z_m": 8.53859027233339e-09,
+          "xyz_m": 0.00017145140176095988,
+          "yaw_deg_mod90": 0.05984222720604826
+        }
+      }
+    },
+    {
+      "scene": 53,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.22859141006755307,
+              0.09667916579002662,
+              0.03000000936477883
+            ],
+            "yaw_rad": -6.155205595215207e-07,
+            "rim_z_m": 0.04800000936477883,
+            "floor_z_m": 0.03000000936477883,
+            "inner_polygon_world_xy": [
+              [
+                0.1915913872932994,
+                0.059679188564294335
+              ],
+              [
+                0.26559138729328535,
+                0.059679143015772936
+              ],
+              [
+                0.26559143284180675,
+                0.13367914301575892
+              ],
+              [
+                0.19159143284182079,
+                0.13367918856428032
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.21226906955048985,
+                0.08035684536642339
+              ],
+              [
+                0.2449137304911563,
+                0.08035682527296342
+              ],
+              [
+                0.24491375058461629,
+                0.11300148621362986
+              ],
+              [
+                0.21226908964394983,
+                0.11300150630708983
+              ]
+            ],
+            "place_cube_center_world": [
+              0.22859141006755307,
+              0.09667916579002662,
+              0.04250000936477883
+            ],
+            "transport_cube_center_min_z_m": 0.06350000936477883,
+            "observed_footprint_m": [
+              0.08543882810487322,
+              0.08568917181630628
+            ],
+            "visible_pixels": 1075,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.21674950419879485,
+              -0.002124966849631514,
+              0.042500046552488305
+            ],
+            "grasp_center_world": [
+              0.21674950419879485,
+              -0.002124966849631514,
+              0.042500046552488305
+            ],
+            "yaw_rad": -0.08898688963104284,
+            "top_z_m": 0.0550000465524883,
+            "observed_footprint_m": [
+              0.02439608133280388,
+              0.02471880352068808
+            ],
+            "visible_pixels": 259,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.0003012641017882681,
+          "z_m": 9.364778830872611e-09,
+          "xyz_m": 0.00030126410193382,
+          "yaw_deg_mod90": 3.526673026411412e-05
+        },
+        "cube": {
+          "xy_m": 0.00033316562264417354,
+          "z_m": 4.655248830170988e-08,
+          "xyz_m": 0.0003331656258965111,
+          "yaw_deg_mod90": 5.0056867166849554e-05
+        }
+      }
+    },
+    {
+      "scene": 53,
+      "camera": "wrist",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.21651618783915436,
+              -0.0016291402514184198,
+              0.04249999275422661
+            ],
+            "grasp_center_world": [
+              0.21651618783915436,
+              -0.0016291402514184198,
+              0.04249999275422661
+            ],
+            "yaw_rad": -0.11099527784659291,
+            "top_z_m": 0.054999992754226616,
+            "observed_footprint_m": [
+              0.02455852811112802,
+              0.024824249213756228
+            ],
+            "visible_pixels": 2034,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 0.0003334367699076067,
+          "z_m": 7.24577339100696e-09,
+          "xyz_m": 0.00033343676998633413,
+          "yaw_deg_mod90": 1.260937701769309
+        }
+      }
+    },
+    {
+      "scene": 84,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.22512184231550392,
+              0.08370872711439817,
+              0.030000014239100693
+            ],
+            "yaw_rad": 5.32632217886686e-07,
+            "rim_z_m": 0.04800001423910069,
+            "floor_z_m": 0.030000014239100693,
+            "inner_polygon_world_xy": [
+              [
+                0.18812186202290124,
+                0.04670870740701136
+              ],
+              [
+                0.26212186202289073,
+                0.04670874682179548
+              ],
+              [
+                0.2621218226081066,
+                0.12070874682178498
+              ],
+              [
+                0.1881218226081171,
+                0.12070870740700085
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.208799520538969,
+                0.0673863879502651
+              ],
+              [
+                0.24144418147963698,
+                0.06738640533786325
+              ],
+              [
+                0.24144416409203884,
+                0.10003106627853124
+              ],
+              [
+                0.20879950315137086,
+                0.10003104889093309
+              ]
+            ],
+            "place_cube_center_world": [
+              0.22512184231550392,
+              0.08370872711439817,
+              0.04250001423910069
+            ],
+            "transport_cube_center_min_z_m": 0.06350001423910069,
+            "observed_footprint_m": [
+              0.08567979640032275,
+              0.08564360289349661
+            ],
+            "visible_pixels": 1440,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.21324387234014577,
+              -0.003613387175668488,
+              0.042500043632671694
+            ],
+            "grasp_center_world": [
+              0.21324387234014577,
+              -0.003613387175668488,
+              0.042500043632671694
+            ],
+            "yaw_rad": -0.2649661360066058,
+            "top_z_m": 0.05500004363267169,
+            "observed_footprint_m": [
+              0.02447007990365574,
+              0.024079763954102877
+            ],
+            "visible_pixels": 261,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.00022151459024293078,
+          "z_m": 1.4239100693674844e-08,
+          "xyz_m": 0.00022151459070058005,
+          "yaw_deg_mod90": 3.0517578117599585e-05
+        },
+        "cube": {
+          "xy_m": 0.0005409801367609715,
+          "z_m": 4.363267169099627e-08,
+          "xyz_m": 0.0005409801385205649,
+          "yaw_deg_mod90": 0.03762635630171423
+        }
+      }
+    },
+    {
+      "scene": 84,
+      "camera": "wrist",
+      "expected_classes": [],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {},
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "incomplete"
+      },
+      "errors": {}
+    },
+    {
+      "scene": 91,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.21543023630601357,
+              0.08425310237424471,
+              0.030000032481746337
+            ],
+            "yaw_rad": -7.694089378951219e-07,
+            "rim_z_m": 0.048000032481746335,
+            "floor_z_m": 0.030000032481746337,
+            "inner_polygon_world_xy": [
+              [
+                0.17843020783789382,
+                0.04725313084238637
+              ],
+              [
+                0.2524302078378719,
+                0.047253073906124966
+              ],
+              [
+                0.25243026477413333,
+                0.12125307390610306
+              ],
+              [
+                0.17843026477415522,
+                0.12125313084236447
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.19910789327713513,
+                0.06793078446246019
+              ],
+              [
+                0.2317525542177981,
+                0.06793075934536628
+              ],
+              [
+                0.23175257933489202,
+                0.10057542028602924
+              ],
+              [
+                0.19910791839422903,
+                0.10057544540312315
+              ]
+            ],
+            "place_cube_center_world": [
+              0.21543023630601357,
+              0.08425310237424471,
+              0.04250003248174634
+            ],
+            "transport_cube_center_min_z_m": 0.06350003248174634,
+            "observed_footprint_m": [
+              0.08394560431069109,
+              0.08571166037103511
+            ],
+            "visible_pixels": 757,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.2258774051512729,
+              -0.0022690725452020324,
+              0.042500040327637975
+            ],
+            "grasp_center_world": [
+              0.2258774051512729,
+              -0.0022690725452020324,
+              0.042500040327637975
+            ],
+            "yaw_rad": -0.16523940845668117,
+            "top_z_m": 0.05500004032763797,
+            "observed_footprint_m": [
+              0.024981105928220143,
+              0.024585390142927606
+            ],
+            "visible_pixels": 266,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.0010372734384861454,
+          "z_m": 3.2481746337770234e-08,
+          "xyz_m": 0.001037273438994721,
+          "yaw_deg_mod90": 4.4083884861033754e-05
+        },
+        "cube": {
+          "xy_m": 0.00039375494434217635,
+          "z_m": 4.032763797207073e-08,
+          "xyz_m": 0.0003937549464073166,
+          "yaw_deg_mod90": 0.7540440786431098
+        }
+      }
+    },
+    {
+      "scene": 91,
+      "camera": "wrist",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22583611852044086,
+              -0.001717838046820691,
+              0.0424999961544741
+            ],
+            "grasp_center_world": [
+              0.22583611852044086,
+              -0.001717838046820691,
+              0.0424999961544741
+            ],
+            "yaw_rad": -0.17938482187615068,
+            "top_z_m": 0.0549999961544741,
+            "observed_footprint_m": [
+              0.02458649048546721,
+              0.024659485373856475
+            ],
+            "visible_pixels": 2064,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 0.00018473880459036137,
+          "z_m": 3.845525904655478e-09,
+          "xyz_m": 0.00018473880463038564,
+          "yaw_deg_mod90": 0.05642840976021104
+        }
+      }
+    },
+    {
+      "scene": 100,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.21696845514306845,
+              0.08305586609276842,
+              0.03000001472335208
+            ],
+            "yaw_rad": -3.344365973045882e-07,
+            "rim_z_m": 0.04800001472335208,
+            "floor_z_m": 0.03000001472335208,
+            "inner_polygon_world_xy": [
+              [
+                0.17996844276891644,
+                0.0460558784669246
+              ],
+              [
+                0.2539684427689123,
+                0.046055853718616396
+              ],
+              [
+                0.25396846751722046,
+                0.12005585371861224
+              ],
+              [
+                0.17996846751722462,
+                0.12005587846692045
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.2006461192139484,
+                0.06673354108121769
+              ],
+              [
+                0.23329078015461918,
+                0.06673353016364836
+              ],
+              [
+                0.2332907910721885,
+                0.09937819110431916
+              ],
+              [
+                0.20064613013151772,
+                0.09937820202188849
+              ]
+            ],
+            "place_cube_center_world": [
+              0.21696845514306845,
+              0.08305586609276842,
+              0.04250001472335208
+            ],
+            "transport_cube_center_min_z_m": 0.06350001472335208,
+            "observed_footprint_m": [
+              0.08522647666820693,
+              0.08562069978175968
+            ],
+            "visible_pixels": 1318,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.21083297622936414,
+              0.00884681283640538,
+              0.04250001672495697
+            ],
+            "grasp_center_world": [
+              0.21083297622936414,
+              0.00884681283640538,
+              0.04250001672495697
+            ],
+            "yaw_rad": -0.1268589211894895,
+            "top_z_m": 0.05500001672495697,
+            "observed_footprint_m": [
+              0.0241820197492153,
+              0.02419900537294988
+            ],
+            "visible_pixels": 243,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.0003934756975237118,
+          "z_m": 1.4723352082662844e-08,
+          "xyz_m": 0.0003934756977991762,
+          "yaw_deg_mod90": 1.9161805540269188e-05
+        },
+        "cube": {
+          "xy_m": 0.0005724924570739792,
+          "z_m": 1.6724956967972826e-08,
+          "xyz_m": 0.000572492457318283,
+          "yaw_deg_mod90": 1.9361776389368e-05
+        }
+      }
+    },
+    {
+      "scene": 100,
+      "camera": "wrist",
+      "expected_classes": [],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {},
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "incomplete"
+      },
+      "errors": {}
+    },
+    {
+      "scene": 104,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.22000023765478688,
+              0.08961910640755774,
+              0.03000001364532374
+            ],
+            "yaw_rad": -7.816126208481933e-07,
+            "rim_z_m": 0.04800001364532374,
+            "floor_z_m": 0.03000001364532374,
+            "inner_polygon_world_xy": [
+              [
+                0.1830002087351312,
+                0.052619135327236013
+              ],
+              [
+                0.2570002087351086,
+                0.05261907748790207
+              ],
+              [
+                0.2570002665744425,
+                0.12661907748787948
+              ],
+              [
+                0.18300026657446516,
+                0.12661913532721342
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.20367789442671605,
+                0.07329678869496592
+              ],
+              [
+                0.2363225553673787,
+                0.07329676317948691
+              ],
+              [
+                0.2363225808828577,
+                0.10594142412014956
+              ],
+              [
+                0.20367791994219506,
+                0.10594144963562857
+              ]
+            ],
+            "place_cube_center_world": [
+              0.22000023765478688,
+              0.08961910640755774,
+              0.04250001364532374
+            ],
+            "transport_cube_center_min_z_m": 0.06350001364532375,
+            "observed_footprint_m": [
+              0.08575587006537505,
+              0.08560466369209273
+            ],
+            "visible_pixels": 1442,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22237103936863922,
+              -0.008350482947957674,
+              0.042500046552488305
+            ],
+            "grasp_center_world": [
+              0.22237103936863922,
+              -0.008350482947957674,
+              0.042500046552488305
+            ],
+            "yaw_rad": 0.12318704622465071,
+            "top_z_m": 0.0550000465524883,
+            "observed_footprint_m": [
+              0.024293272687263695,
+              0.02440524746047544
+            ],
+            "visible_pixels": 259,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.00023232883685448747,
+          "z_m": 1.3645323742456084e-08,
+          "xyz_m": 0.00023232883725520152,
+          "yaw_deg_mod90": 4.4783104388760495e-05
+        },
+        "cube": {
+          "xy_m": 0.00046410525352850177,
+          "z_m": 4.655248830170988e-08,
+          "xyz_m": 0.00046410525586324604,
+          "yaw_deg_mod90": 0.007829621354831916
+        }
+      }
+    },
+    {
+      "scene": 104,
+      "camera": "wrist",
+      "expected_classes": [],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {},
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "incomplete"
+      },
+      "errors": {}
+    },
+    {
+      "scene": 117,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.23062854726960463,
+              -0.011591883281093283,
+              0.04250005165019401
+            ],
+            "grasp_center_world": [
+              0.23062854726960463,
+              -0.011591883281093283,
+              0.04250005165019401
+            ],
+            "yaw_rad": 0.16813800963188008,
+            "top_z_m": 0.055000051650194004,
+            "observed_footprint_m": [
+              0.024684807833109168,
+              0.02432638378842427
+            ],
+            "visible_pixels": 251,
+            "detector_confidence": null
+          },
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.22140478257344004,
+              0.0962159400281154,
+              0.030000014827644268
+            ],
+            "yaw_rad": 0.008246211999321407,
+            "rim_z_m": 0.048000014827644266,
+            "floor_z_m": 0.030000014827644268,
+            "inner_polygon_world_xy": [
+              [
+                0.1847111469526141,
+                0.05891209163514054
+              ],
+              [
+                0.2587086309664149,
+                0.05952230440728945
+              ],
+              [
+                0.258098418194266,
+                0.13351978842109025
+              ],
+              [
+                0.1841009341804652,
+                0.13290957564894135
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.20521760293124477,
+                0.07975956864202188
+              ],
+              [
+                0.23786115395953356,
+                0.08002876038592012
+              ],
+              [
+                0.2375919622156353,
+                0.11267231141420891
+              ],
+              [
+                0.20494841118734652,
+                0.11240311967031068
+              ]
+            ],
+            "place_cube_center_world": [
+              0.22140478257344004,
+              0.0962159400281154,
+              0.04250001482764427
+            ],
+            "transport_cube_center_min_z_m": 0.06350001482764427,
+            "observed_footprint_m": [
+              0.08037333447905293,
+              0.08601381641402092
+            ],
+            "visible_pixels": 811,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 0.0004449133861635267,
+          "z_m": 5.1650194003716177e-08,
+          "xyz_m": 0.00044491338916157375,
+          "yaw_deg_mod90": 0.2632073833368294
+        },
+        "box": {
+          "xy_m": 0.00292882720410952,
+          "z_m": 1.4827644268661233e-08,
+          "xyz_m": 0.002928827204147053,
+          "yaw_deg_mod90": 0.47247314453125305
+        }
+      }
+    },
+    {
+      "scene": 117,
+      "camera": "wrist",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.23036611442190694,
+              -0.011016440012223466,
+              0.04249999574201101
+            ],
+            "grasp_center_world": [
+              0.23036611442190694,
+              -0.011016440012223466,
+              0.04249999574201101
+            ],
+            "yaw_rad": 0.16199409699706724,
+            "top_z_m": 0.05499999574201101,
+            "observed_footprint_m": [
+              0.0245161771885036,
+              0.024595787875618738
+            ],
+            "visible_pixels": 2479,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 0.00022452546961777375,
+          "z_m": 4.2579889961147366e-09,
+          "xyz_m": 0.00022452546965814885,
+          "yaw_deg_mod90": 0.08881288033504789
+        }
+      }
+    },
+    {
+      "scene": 141,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.23014142242689803,
+              -0.0077758255599139495,
+              0.042500046552488305
+            ],
+            "grasp_center_world": [
+              0.23014142242689803,
+              -0.0077758255599139495,
+              0.042500046552488305
+            ],
+            "yaw_rad": -0.22629695375487124,
+            "top_z_m": 0.0550000465524883,
+            "observed_footprint_m": [
+              0.02383057935599106,
+              0.02407790565589015
+            ],
+            "visible_pixels": 258,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [
+          {
+            "class": "box",
+            "reason": "Box rim incomplete or inconsistent: [0.054966594931614515, 0.10169655397425341]"
+          }
+        ],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "incomplete"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 0.0007446831609692137,
+          "z_m": 4.655248830170988e-08,
+          "xyz_m": 0.000744683162424285,
+          "yaw_deg_mod90": 2.4208143951748754e-06
+        }
+      }
+    },
+    {
+      "scene": 141,
+      "camera": "wrist",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22973797340795807,
+              -0.007039413185613285,
+              0.04250001244130468
+            ],
+            "grasp_center_world": [
+              0.22973797340795807,
+              -0.007039413185613285,
+              0.04250001244130468
+            ],
+            "yaw_rad": -0.22570966015548155,
+            "top_z_m": 0.05500001244130468,
+            "observed_footprint_m": [
+              0.024517257494557854,
+              0.024681300387895073
+            ],
+            "visible_pixels": 2492,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 0.00016809789613549518,
+          "z_m": 1.2441304673982412e-08,
+          "xyz_m": 0.00016809789659589968,
+          "yaw_deg_mod90": 0.03364702376568119
+        }
+      }
+    },
+    {
+      "scene": 162,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.22094748960847646,
+              0.09762230413404184,
+              0.03000000822961318
+            ],
+            "yaw_rad": -0.004659662219095195,
+            "rim_z_m": 0.04800000822961318,
+            "floor_z_m": 0.03000000822961318,
+            "inner_polygon_world_xy": [
+              [
+                0.18377548440990266,
+                0.06079511269188591
+              ],
+              [
+                0.2577746810506324,
+                0.06045029893546805
+              ],
+              [
+                0.25811949480705026,
+                0.1344494955761978
+              ],
+              [
+                0.18412029816632053,
+                0.13479430933261563
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.20454928006533643,
+                0.0813762071336848
+              ],
+              [
+                0.2371935866088335,
+                0.08122409459090182
+              ],
+              [
+                0.2373456991516165,
+                0.11386840113439888
+              ],
+              [
+                0.20470139260811943,
+                0.11402051367718186
+              ]
+            ],
+            "place_cube_center_world": [
+              0.22094748960847646,
+              0.09762230413404184,
+              0.04250000822961318
+            ],
+            "transport_cube_center_min_z_m": 0.06350000822961319,
+            "observed_footprint_m": [
+              0.07917295698870613,
+              0.08569018240509972
+            ],
+            "visible_pixels": 825,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22939340876836753,
+              -0.008097088542060711,
+              0.042500037688962836
+            ],
+            "grasp_center_world": [
+              0.22939340876836753,
+              -0.008097088542060711,
+              0.042500037688962836
+            ],
+            "yaw_rad": -0.03180876068979821,
+            "top_z_m": 0.05500003768896283,
+            "observed_footprint_m": [
+              0.02464689626223293,
+              0.024789322805649508
+            ],
+            "visible_pixels": 258,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.0034593682154845902,
+          "z_m": 8.229613181892637e-09,
+          "xyz_m": 0.003459368215494379,
+          "yaw_deg_mod90": 0.2669789791107182
+        },
+        "cube": {
+          "xy_m": 0.00020566354254250127,
+          "z_m": 3.7688962832571615e-08,
+          "xyz_m": 0.00020566354599585497,
+          "yaw_deg_mod90": 3.771355718197347e-05
+        }
+      }
+    },
+    {
+      "scene": 162,
+      "camera": "wrist",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.23042728933329037,
+              -0.007909151656400503,
+              0.04250000346763004
+            ],
+            "grasp_center_world": [
+              0.23042728933329037,
+              -0.007909151656400503,
+              0.04250000346763004
+            ],
+            "yaw_rad": -0.03639622003443321,
+            "top_z_m": 0.05500000346763004,
+            "observed_footprint_m": [
+              0.026981938175596853,
+              0.024860179202004645
+            ],
+            "visible_pixels": 2024,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 0.001209491453788225,
+          "z_m": 3.4676300372793456e-09,
+          "xyz_m": 0.0012094914537931958,
+          "yaw_deg_mod90": 0.26280434557824794
+        }
+      }
+    },
+    {
+      "scene": 164,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.22895172641100092,
+              0.08843174435069392,
+              0.030000014185294983
+            ],
+            "yaw_rad": 0.0,
+            "rim_z_m": 0.04800001418529498,
+            "floor_z_m": 0.030000014185294983,
+            "inner_polygon_world_xy": [
+              [
+                0.19195172641100092,
+                0.05143174435069393
+              ],
+              [
+                0.2659517264110009,
+                0.05143174435069393
+              ],
+              [
+                0.2659517264110009,
+                0.12543174435069393
+              ],
+              [
+                0.19195172641100092,
+                0.12543174435069393
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.2126293959406646,
+                0.07210941388035762
+              ],
+              [
+                0.24527405688133724,
+                0.07210941388035762
+              ],
+              [
+                0.24527405688133724,
+                0.10475407482103023
+              ],
+              [
+                0.2126293959406646,
+                0.10475407482103023
+              ]
+            ],
+            "place_cube_center_world": [
+              0.22895172641100092,
+              0.08843174435069392,
+              0.04250001418529498
+            ],
+            "transport_cube_center_min_z_m": 0.06350001418529498,
+            "observed_footprint_m": [
+              0.085482136712832,
+              0.08560314187916002
+            ],
+            "visible_pixels": 1424,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.21585398867459388,
+              -0.007738700727147337,
+              0.04250001957933376
+            ],
+            "grasp_center_world": [
+              0.21585398867459388,
+              -0.007738700727147337,
+              0.04250001957933376
+            ],
+            "yaw_rad": 0.2984423538697676,
+            "top_z_m": 0.05500001957933376,
+            "observed_footprint_m": [
+              0.0239840873391009,
+              0.02398092443838705
+            ],
+            "visible_pixels": 215,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.0003044916889477446,
+          "z_m": 1.4185294983787289e-08,
+          "xyz_m": 0.0003044916892781684,
+          "yaw_deg_mod90": 0.0
+        },
+        "cube": {
+          "xy_m": 0.0007028702090650366,
+          "z_m": 1.9579333758457107e-08,
+          "xyz_m": 0.00070287020933774,
+          "yaw_deg_mod90": 0.04640131954316883
+        }
+      }
+    },
+    {
+      "scene": 164,
+      "camera": "wrist",
+      "expected_classes": [],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {},
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "incomplete"
+      },
+      "errors": {}
+    },
+    {
+      "scene": 171,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.2188947665452311,
+              0.08720475561399295,
+              0.030000015780598906
+            ],
+            "yaw_rad": -1.1404439484996587e-06,
+            "rim_z_m": 0.048000015780598905,
+            "floor_z_m": 0.030000015780598906,
+            "inner_polygon_world_xy": [
+              [
+                0.18189472434882906,
+                0.050204797810443104
+              ],
+              [
+                0.25589472434878097,
+                0.05020471341759092
+              ],
+              [
+                0.2558948087416331,
+                0.1242047134175428
+              ],
+              [
+                0.18189480874168126,
+                0.12420479781039498
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.20257241746020238,
+                0.07088244375837026
+              ],
+              [
+                0.2352170784008538,
+                0.07088240652896424
+              ],
+              [
+                0.23521711563025982,
+                0.10352706746961564
+              ],
+              [
+                0.2025724546896084,
+                0.10352710469902165
+              ]
+            ],
+            "place_cube_center_world": [
+              0.2188947665452311,
+              0.08720475561399295,
+              0.04250001578059891
+            ],
+            "transport_cube_center_min_z_m": 0.06350001578059891,
+            "observed_footprint_m": [
+              0.08223973965903952,
+              0.0857021904002695
+            ],
+            "visible_pixels": 758,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22708860832190456,
+              -0.010236596207878626,
+              0.04250002184480607
+            ],
+            "grasp_center_world": [
+              0.22708860832190456,
+              -0.010236596207878626,
+              0.04250002184480607
+            ],
+            "yaw_rad": 0.28777253212041964,
+            "top_z_m": 0.05500002184480607,
+            "observed_footprint_m": [
+              0.02634053547804635,
+              0.02427647043639484
+            ],
+            "visible_pixels": 222,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.0018860309781182417,
+          "z_m": 1.5780598907472188e-08,
+          "xyz_m": 0.0018860309781842607,
+          "yaw_deg_mod90": 6.534262502026545e-05
+        },
+        "cube": {
+          "xy_m": 0.0008276264441215926,
+          "z_m": 2.184480606820527e-08,
+          "xyz_m": 0.0008276264444098843,
+          "yaw_deg_mod90": 7.069218864132819e-05
+        }
+      }
+    },
+    {
+      "scene": 171,
+      "camera": "wrist",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22781566960203445,
+              -0.00948686387503298,
+              0.0425000156579472
+            ],
+            "grasp_center_world": [
+              0.22781566960203445,
+              -0.00948686387503298,
+              0.0425000156579472
+            ],
+            "yaw_rad": 0.2883373885876255,
+            "top_z_m": 0.055000015657947196,
+            "observed_footprint_m": [
+              0.02467466877204927,
+              0.02471129629088127
+            ],
+            "visible_pixels": 2343,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 0.00022393310264577456,
+          "z_m": 1.5657947195768518e-08,
+          "xyz_m": 0.00022393310319319544,
+          "yaw_deg_mod90": 0.03229319941292264
+        }
+      }
+    },
+    {
+      "scene": 176,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.2232988941834987,
+              0.08571325761160581,
+              0.030000023669549843
+            ],
+            "yaw_rad": 2.66316108943343e-07,
+            "rim_z_m": 0.04800002366954984,
+            "floor_z_m": 0.030000023669549843,
+            "inner_polygon_world_xy": [
+              [
+                0.18629890403719604,
+                0.04871324775791109
+              ],
+              [
+                0.2602989040371934,
+                0.048713267465303155
+              ],
+              [
+                0.26029888432980136,
+                0.12271326746530054
+              ],
+              [
+                0.18629888432980396,
+                0.12271324775790846
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.20697656806006248,
+                0.06939092279437054
+              ],
+              [
+                0.23962122900073396,
+                0.06939093148816962
+              ],
+              [
+                0.2396212203069349,
+                0.10203559242884108
+              ],
+              [
+                0.2069765593662634,
+                0.102035583735042
+              ]
+            ],
+            "place_cube_center_world": [
+              0.2232988941834987,
+              0.08571325761160581,
+              0.042500023669549844
+            ],
+            "transport_cube_center_min_z_m": 0.06350002366954985,
+            "observed_footprint_m": [
+              0.08565781839840236,
+              0.0856672218814686
+            ],
+            "visible_pixels": 1385,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.21540823955777386,
+              0.0016408900256468266,
+              0.042500043632671694
+            ],
+            "grasp_center_world": [
+              0.21540823955777386,
+              0.0016408900256468266,
+              0.042500043632671694
+            ],
+            "yaw_rad": -0.22057566814029717,
+            "top_z_m": 0.05500004363267169,
+            "observed_footprint_m": [
+              0.02427257525601348,
+              0.02414493061835822
+            ],
+            "visible_pixels": 258,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.0002386550155854502,
+          "z_m": 2.366954984442393e-08,
+          "xyz_m": 0.00023865501675921055,
+          "yaw_deg_mod90": 1.5258789058799792e-05
+        },
+        "cube": {
+          "xy_m": 0.0007531650244363517,
+          "z_m": 4.363267169099627e-08,
+          "xyz_m": 0.0007531650257002247,
+          "yaw_deg_mod90": 0.7177001354759321
+        }
+      }
+    },
+    {
+      "scene": 176,
+      "camera": "wrist",
+      "expected_classes": [],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {},
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "incomplete"
+      },
+      "errors": {}
+    },
+    {
+      "scene": 182,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.22743197125464176,
+              0.08420706884658559,
+              0.0300000129037379
+            ],
+            "yaw_rad": 3.994741635260368e-07,
+            "rim_z_m": 0.0480000129037379,
+            "floor_z_m": 0.0300000129037379,
+            "inner_polygon_world_xy": [
+              [
+                0.19043198603518877,
+                0.047207054066044495
+              ],
+              [
+                0.26443198603518286,
+                0.04720708362713259
+              ],
+              [
+                0.26443195647409473,
+                0.12120708362712668
+              ],
+              [
+                0.19043195647410066,
+                0.12120705406603859
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.21110964730465606,
+                0.06788473185590127
+              ],
+              [
+                0.24375430824532607,
+                0.06788474489659989
+              ],
+              [
+                0.24375429520462746,
+                0.10052940583726991
+              ],
+              [
+                0.21110963426395746,
+                0.10052939279657129
+              ]
+            ],
+            "place_cube_center_world": [
+              0.22743197125464176,
+              0.08420706884658559,
+              0.0425000129037379
+            ],
+            "transport_cube_center_min_z_m": 0.0635000129037379,
+            "observed_footprint_m": [
+              0.07969096587399771,
+              0.08574399577443627
+            ],
+            "visible_pixels": 864,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.2274657454390818,
+              -0.001128205848610732,
+              0.042500047333185145
+            ],
+            "grasp_center_world": [
+              0.2274657454390818,
+              -0.001128205848610732,
+              0.042500047333185145
+            ],
+            "yaw_rad": 0.18708267236226783,
+            "top_z_m": 0.05500004733318514,
+            "observed_footprint_m": [
+              0.02421916985520131,
+              0.024509823087954997
+            ],
+            "visible_pixels": 235,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.003157140515511399,
+          "z_m": 1.290373790110988e-08,
+          "xyz_m": 0.003157140515537769,
+          "yaw_deg_mod90": 2.2888183594560797e-05
+        },
+        "cube": {
+          "xy_m": 0.000482232518460557,
+          "z_m": 4.7333185142217626e-08,
+          "xyz_m": 0.0004822325207835343,
+          "yaw_deg_mod90": 0.09311688212780776
+        }
+      }
+    },
+    {
+      "scene": 182,
+      "camera": "wrist",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22705153087096921,
+              -0.000778480087346921,
+              0.04249998708276398
+            ],
+            "grasp_center_world": [
+              0.22705153087096921,
+              -0.000778480087346921,
+              0.04249998708276398
+            ],
+            "yaw_rad": 0.1918123133001941,
+            "top_z_m": 0.05499998708276398,
+            "observed_footprint_m": [
+              0.024654828189095312,
+              0.024757716152578123
+            ],
+            "visible_pixels": 2377,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 0.00016866436626388097,
+          "z_m": 1.2917236023868295e-08,
+          "xyz_m": 0.00016866436675851712,
+          "yaw_deg_mod90": 0.17787158222766378
+        }
+      }
+    },
+    {
+      "scene": 184,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.21269966437161789,
+              0.09503999081473188,
+              0.02944183404104191
+            ],
+            "yaw_rad": 3.994741635260368e-07,
+            "rim_z_m": 0.04744183404104191,
+            "floor_z_m": 0.02944183404104191,
+            "inner_polygon_world_xy": [
+              [
+                0.1756996791521649,
+                0.05803997603419079
+              ],
+              [
+                0.249699679152159,
+                0.05804000559527889
+              ],
+              [
+                0.24969964959107088,
+                0.13204000559527299
+              ],
+              [
+                0.17569964959107678,
+                0.13203997603418488
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.19637734042163218,
+                0.07871765382404756
+              ],
+              [
+                0.22902200136230222,
+                0.07871766686474618
+              ],
+              [
+                0.2290219883216036,
+                0.1113623278054162
+              ],
+              [
+                0.19637732738093355,
+                0.11136231476471758
+              ]
+            ],
+            "place_cube_center_world": [
+              0.21269966437161789,
+              0.09503999081473188,
+              0.04194183404104191
+            ],
+            "transport_cube_center_min_z_m": 0.06294183404104191,
+            "observed_footprint_m": [
+              0.0854685209433872,
+              0.08553823182236688
+            ],
+            "visible_pixels": 2371,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.2302487722104872,
+              0.009833248541210569,
+              0.04250001672495697
+            ],
+            "grasp_center_world": [
+              0.2302487722104872,
+              0.009833248541210569,
+              0.04250001672495697
+            ],
+            "yaw_rad": 0.15347597625044895,
+            "top_z_m": 0.05500001672495697,
+            "observed_footprint_m": [
+              0.02765880131747342,
+              0.023979359510660346
+            ],
+            "visible_pixels": 242,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.00035205578917426174,
+          "z_m": 0.0005581659589580894,
+          "xyz_m": 0.0006599185680299622,
+          "yaw_deg_mod90": 2.2888183594560797e-05
+        },
+        "cube": {
+          "xy_m": 0.001423975298891819,
+          "z_m": 1.6724956967972826e-08,
+          "xyz_m": 0.0014239752989900383,
+          "yaw_deg_mod90": 7.184354357107515e-05
+        }
+      }
+    },
+    {
+      "scene": 184,
+      "camera": "wrist",
+      "expected_classes": [],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {},
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "incomplete"
+      },
+      "errors": {}
+    },
+    {
+      "scene": 197,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.21517972957887818,
+              0.08213344725604431,
+              0.03000001494595685
+            ],
+            "yaw_rad": -1.1179861241217282e-06,
+            "rim_z_m": 0.04800001494595685,
+            "floor_z_m": 0.03000001494595685,
+            "inner_polygon_world_xy": [
+              [
+                0.1781796882134147,
+                0.04513348862155402
+              ],
+              [
+                0.25217968821336845,
+                0.04513340589058084
+              ],
+              [
+                0.25217977094434163,
+                0.11913340589053459
+              ],
+              [
+                0.1781797709443879,
+                0.11913348862150777
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.1988573808604131,
+                0.06581113503385717
+              ],
+              [
+                0.23150204180106532,
+                0.06581109853757922
+              ],
+              [
+                0.23150207829734326,
+                0.09845575947823144
+              ],
+              [
+                0.19885741735669105,
+                0.0984557959745094
+              ]
+            ],
+            "place_cube_center_world": [
+              0.21517972957887818,
+              0.08213344725604431,
+              0.04250001494595685
+            ],
+            "transport_cube_center_min_z_m": 0.06350001494595685,
+            "observed_footprint_m": [
+              0.08511003577112297,
+              0.08574404315032463
+            ],
+            "visible_pixels": 912,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.20896212764976027,
+              0.010660858323517047,
+              0.04250004448613699
+            ],
+            "grasp_center_world": [
+              0.20896212764976027,
+              0.010660858323517047,
+              0.04250004448613699
+            ],
+            "yaw_rad": 0.16485326674337641,
+            "top_z_m": 0.05500004448613699,
+            "observed_footprint_m": [
+              0.02435899858332502,
+              0.02433322335368266
+            ],
+            "visible_pixels": 231,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.0004630313290515194,
+          "z_m": 1.494595685061495e-08,
+          "xyz_m": 0.0004630313292927359,
+          "yaw_deg_mod90": 6.405588646636403e-05
+        },
+        "cube": {
+          "xy_m": 0.00046254861032784243,
+          "z_m": 4.448613698943005e-08,
+          "xyz_m": 0.00046254861246709474,
+          "yaw_deg_mod90": 0.0002122909886983061
+        }
+      }
+    },
+    {
+      "scene": 197,
+      "camera": "wrist",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.20862742215499147,
+              0.011123317901695904,
+              0.042499983677333084
+            ],
+            "grasp_center_world": [
+              0.20862742215499147,
+              0.011123317901695904,
+              0.042499983677333084
+            ],
+            "yaw_rad": 0.1643503287715149,
+            "top_z_m": 0.05499998367733308,
+            "observed_footprint_m": [
+              0.024666371973255607,
+              0.02465623146501648
+            ],
+            "visible_pixels": 2551,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 0.0001896150817299341,
+          "z_m": 1.6322666919477147e-08,
+          "xyz_m": 0.00018961508243248753,
+          "yaw_deg_mod90": 0.02860393215583596
+        }
+      }
+    },
+    {
+      "scene": 200,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.22836494028199722,
+              0.08802972947268356,
+              0.03000001474421052
+            ],
+            "yaw_rad": 0.0013925669340024704,
+            "rim_z_m": 0.04800001474421052,
+            "floor_z_m": 0.03000001474421052,
+            "inner_polygon_world_xy": [
+              [
+                0.1914165011178856,
+                0.050978240388762225
+              ],
+              [
+                0.2654164293659186,
+                0.05108129030857193
+              ],
+              [
+                0.26531337944610883,
+                0.1250812185566049
+              ],
+              [
+                0.19131345119807588,
+                0.12497816863679519
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.21206535556849054,
+                0.07168468489847214
+              ],
+              [
+                0.24470998485620865,
+                0.07173014475917688
+              ],
+              [
+                0.2446645249955039,
+                0.10437477404689498
+              ],
+              [
+                0.2120198957077858,
+                0.10432931418619024
+              ]
+            ],
+            "place_cube_center_world": [
+              0.22836494028199722,
+              0.08802972947268356,
+              0.04250001474421052
+            ],
+            "transport_cube_center_min_z_m": 0.06350001474421052,
+            "observed_footprint_m": [
+              0.08556275684460635,
+              0.08575464520444959
+            ],
+            "visible_pixels": 1479,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22981817673908378,
+              -0.0022927286497891226,
+              0.042500037688962836
+            ],
+            "grasp_center_world": [
+              0.22981817673908378,
+              -0.0022927286497891226,
+              0.042500037688962836
+            ],
+            "yaw_rad": -0.02143447700063794,
+            "top_z_m": 0.05500003768896283,
+            "observed_footprint_m": [
+              0.02464495624073429,
+              0.024244954126436274
+            ],
+            "visible_pixels": 261,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.0002146612917019765,
+          "z_m": 1.474421052263808e-08,
+          "xyz_m": 0.0002146612922083364,
+          "yaw_deg_mod90": 0.07978820800781461
+        },
+        "cube": {
+          "xy_m": 0.00047730336429056375,
+          "z_m": 3.7688962832571615e-08,
+          "xyz_m": 0.000477303365778567,
+          "yaw_deg_mod90": 0.23482977193324425
+        }
+      }
+    },
+    {
+      "scene": 200,
+      "camera": "wrist",
+      "expected_classes": [],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {},
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "incomplete"
+      },
+      "errors": {}
+    },
+    {
+      "scene": 221,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.22405185353525386,
+              0.08668345284088617,
+              0.030000016893454978
+            ],
+            "yaw_rad": -9.895115663516307e-07,
+            "rim_z_m": 0.048000016893454976,
+            "floor_z_m": 0.030000016893454978,
+            "inner_polygon_world_xy": [
+              [
+                0.18705181692334402,
+                0.04968348945283225
+              ],
+              [
+                0.2610518169233078,
+                0.04968341622897634
+              ],
+              [
+                0.2610518901471637,
+                0.12368341622894011
+              ],
+              [
+                0.18705189014719995,
+                0.123683489452796
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.20772950691379075,
+                0.07036113852169265
+              ],
+              [
+                0.2403741678544474,
+                0.07036110621942307
+              ],
+              [
+                0.24037420015671698,
+                0.1030057671600797
+              ],
+              [
+                0.20772953921606033,
+                0.10300579946234928
+              ]
+            ],
+            "place_cube_center_world": [
+              0.22405185353525386,
+              0.08668345284088617,
+              0.04250001689345498
+            ],
+            "transport_cube_center_min_z_m": 0.06350001689345498,
+            "observed_footprint_m": [
+              0.08164566458900435,
+              0.08567199288637303
+            ],
+            "visible_pixels": 824,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.23141497486485135,
+              -0.002218119952903418,
+              0.04250001957933376
+            ],
+            "grasp_center_world": [
+              0.23141497486485135,
+              -0.002218119952903418,
+              0.04250001957933376
+            ],
+            "yaw_rad": 0.015413710599106123,
+            "top_z_m": 0.05500001957933376,
+            "observed_footprint_m": [
+              0.023995996399997194,
+              0.0248855421896294
+            ],
+            "visible_pixels": 255,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.0021833196993808032,
+          "z_m": 1.689345497865591e-08,
+          "xyz_m": 0.00218331969944616,
+          "yaw_deg_mod90": 5.6694836531327766e-05
+        },
+        "cube": {
+          "xy_m": 0.0005052993033821301,
+          "z_m": 1.9579333758457107e-08,
+          "xyz_m": 0.0005052993037614601,
+          "yaw_deg_mod90": 5.591371448274867e-06
+        }
+      }
+    },
+    {
+      "scene": 221,
+      "camera": "wrist",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.2309837584250244,
+              -0.001862843422200944,
+              0.042499977333536845
+            ],
+            "grasp_center_world": [
+              0.2309837584250244,
+              -0.001862843422200944,
+              0.042499977333536845
+            ],
+            "yaw_rad": 0.014901185247320425,
+            "top_z_m": 0.05499997733353684,
+            "observed_footprint_m": [
+              0.02469828743617386,
+              0.02440237745469552
+            ],
+            "visible_pixels": 2060,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 0.0003140441813344606,
+          "z_m": 2.2666463157794414e-08,
+          "xyz_m": 0.0003140441821524483,
+          "yaw_deg_mod90": 0.029371130922226558
+        }
+      }
+    },
+    {
+      "scene": 225,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.2300920390782341,
+              0.08217765774977343,
+              0.030000014185294983
+            ],
+            "yaw_rad": 3.994741635260368e-07,
+            "rim_z_m": 0.04800001418529498,
+            "floor_z_m": 0.030000014185294983,
+            "inner_polygon_world_xy": [
+              [
+                0.19309205385878112,
+                0.04517764296923233
+              ],
+              [
+                0.2670920538587752,
+                0.04517767253032043
+              ],
+              [
+                0.2670920242976871,
+                0.11917767253031453
+              ],
+              [
+                0.193092024297693,
+                0.11917764296922642
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.2137697151282484,
+                0.0658553207590891
+              ],
+              [
+                0.24641437606891842,
+                0.06585533379978772
+              ],
+              [
+                0.2464143630282198,
+                0.09849999474045774
+              ],
+              [
+                0.2137697020875498,
+                0.09849998169975913
+              ]
+            ],
+            "place_cube_center_world": [
+              0.2300920390782341,
+              0.08217765774977343,
+              0.04250001418529498
+            ],
+            "transport_cube_center_min_z_m": 0.06350001418529498,
+            "observed_footprint_m": [
+              0.07716064657389965,
+              0.08578988801075986
+            ],
+            "visible_pixels": 841,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.2290315471250716,
+              -0.0010178066810345597,
+              0.04250004392775243
+            ],
+            "grasp_center_world": [
+              0.2290315471250716,
+              -0.0010178066810345597,
+              0.04250004392775243
+            ],
+            "yaw_rad": -0.1727274684279274,
+            "top_z_m": 0.05500004392775243,
+            "observed_footprint_m": [
+              0.023513897723405924,
+              0.02469256675844966
+            ],
+            "visible_pixels": 255,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.004420914122164287,
+          "z_m": 1.4185294983787289e-08,
+          "xyz_m": 0.004420914122187045,
+          "yaw_deg_mod90": 2.2888183594560797e-05
+        },
+        "cube": {
+          "xy_m": 0.0007588249487855685,
+          "z_m": 4.392775242861857e-08,
+          "xyz_m": 0.0007588249500570393,
+          "yaw_deg_mod90": 1.5974695627468314e-05
+        }
+      }
+    },
+    {
+      "scene": 225,
+      "camera": "wrist",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22841372950750846,
+              -0.0005809912255337327,
+              0.042500007987467114
+            ],
+            "grasp_center_world": [
+              0.22841372950750846,
+              -0.0005809912255337327,
+              0.042500007987467114
+            ],
+            "yaw_rad": -0.16838992802624486,
+            "top_z_m": 0.05500000798746711,
+            "observed_footprint_m": [
+              0.024598361899716925,
+              0.024757772120784362
+            ],
+            "visible_pixels": 2405,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 0.000180409827748077,
+          "z_m": 7.987467111336688e-09,
+          "xyz_m": 0.00018040982792489563,
+          "yaw_deg_mod90": 0.2485067837882624
+        }
+      }
+    },
+    {
+      "scene": 231,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.23226896329181457,
+              0.09367487368864275,
+              0.028951512804135677
+            ],
+            "yaw_rad": 0.0,
+            "rim_z_m": 0.046951512804135676,
+            "floor_z_m": 0.028951512804135677,
+            "inner_polygon_world_xy": [
+              [
+                0.19526896329181456,
+                0.05667487368864275
+              ],
+              [
+                0.26926896329181454,
+                0.05667487368864275
+              ],
+              [
+                0.26926896329181454,
+                0.13067487368864275
+              ],
+              [
+                0.19526896329181456,
+                0.13067487368864275
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.21594663282147825,
+                0.07735254321830644
+              ],
+              [
+                0.2485912937621509,
+                0.07735254321830644
+              ],
+              [
+                0.2485912937621509,
+                0.10999720415897905
+              ],
+              [
+                0.21594663282147825,
+                0.10999720415897905
+              ]
+            ],
+            "place_cube_center_world": [
+              0.23226896329181457,
+              0.09367487368864275,
+              0.04145151280413568
+            ],
+            "transport_cube_center_min_z_m": 0.062451512804135675,
+            "observed_footprint_m": [
+              0.07826504345544313,
+              0.08078585627409446
+            ],
+            "visible_pixels": 1716,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.2213529219269413,
+              0.006357240511285567,
+              0.042500013998778466
+            ],
+            "grasp_center_world": [
+              0.2213529219269413,
+              0.006357240511285567,
+              0.042500013998778466
+            ],
+            "yaw_rad": -0.24853191872253821,
+            "top_z_m": 0.05500001399877846,
+            "observed_footprint_m": [
+              0.024865281789528987,
+              0.025496021340017168
+            ],
+            "visible_pixels": 255,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.004664202335740238,
+          "z_m": 0.001048487195864322,
+          "xyz_m": 0.004780597120508705,
+          "yaw_deg_mod90": 0.0
+        },
+        "cube": {
+          "xy_m": 0.00024460646873125164,
+          "z_m": 1.399877846280928e-08,
+          "xyz_m": 0.00024460646913182526,
+          "yaw_deg_mod90": 0.7452436268699285
+        }
+      }
+    },
+    {
+      "scene": 231,
+      "camera": "wrist",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22118449042071017,
+              0.006524048188098826,
+              0.0425000042866549
+            ],
+            "grasp_center_world": [
+              0.22118449042071017,
+              0.006524048188098826,
+              0.0425000042866549
+            ],
+            "yaw_rad": -0.24677736161736674,
+            "top_z_m": 0.055000004286654906,
+            "observed_footprint_m": [
+              0.02458382225360159,
+              0.024825243764850242
+            ],
+            "visible_pixels": 2528,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 0.0002152945160176651,
+          "z_m": 4.286654899099407e-09,
+          "xyz_m": 0.00021529451606034017,
+          "yaw_deg_mod90": 0.6447149098289119
+        }
+      }
+    },
+    {
+      "scene": 254,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.2281742045906317,
+              0.09323817859747366,
+              0.03000002240035606
+            ],
+            "yaw_rad": 0.0012608736180979019,
+            "rim_z_m": 0.04800002240035606,
+            "floor_z_m": 0.03000002240035606,
+            "inner_polygon_world_xy": [
+              [
+                0.1912208863134783,
+                0.05619155569730366
+              ],
+              [
+                0.26522082749080167,
+                0.056284860320320255
+              ],
+              [
+                0.2651275228677851,
+                0.13028480149764365
+              ],
+              [
+                0.1911275816904617,
+                0.13019149687462706
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.21187246748535557,
+                0.07689528071135193
+              ],
+              [
+                0.24451710247675343,
+                0.07693644149219753
+              ],
+              [
+                0.24447594169590783,
+                0.10958107648359539
+              ],
+              [
+                0.21183130670450998,
+                0.10953991570274979
+              ]
+            ],
+            "place_cube_center_world": [
+              0.2281742045906317,
+              0.09323817859747366,
+              0.04250002240035606
+            ],
+            "transport_cube_center_min_z_m": 0.06350002240035606,
+            "observed_footprint_m": [
+              0.080691966737543,
+              0.0858586196631205
+            ],
+            "visible_pixels": 1009,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22257809060545306,
+              -0.0019172918038372325,
+              0.042500046552488305
+            ],
+            "grasp_center_world": [
+              0.22257809060545306,
+              -0.0019172918038372325,
+              0.042500046552488305
+            ],
+            "yaw_rad": 0.2243906297570788,
+            "top_z_m": 0.0550000465524883,
+            "observed_footprint_m": [
+              0.024042056835102965,
+              0.023786331552309643
+            ],
+            "visible_pixels": 234,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.002625458510242671,
+          "z_m": 2.2400356059631976e-08,
+          "xyz_m": 0.0026254585103382302,
+          "yaw_deg_mod90": 0.07224273681639976
+        },
+        "cube": {
+          "xy_m": 0.0007731706569528492,
+          "z_m": 4.655248830170988e-08,
+          "xyz_m": 0.0007731706583543084,
+          "yaw_deg_mod90": 0.00013234152151820925
+        }
+      }
+    },
+    {
+      "scene": 254,
+      "camera": "wrist",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.2219960270235762,
+              -0.0011961097581323667,
+              0.04250001438595637
+            ],
+            "grasp_center_world": [
+              0.2219960270235762,
+              -0.0011961097581323667,
+              0.04250001438595637
+            ],
+            "yaw_rad": 0.2183826714959145,
+            "top_z_m": 0.05500001438595637,
+            "observed_footprint_m": [
+              0.024496362864070004,
+              0.024682394712635537
+            ],
+            "visible_pixels": 2277,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 0.00023692665233130655,
+          "z_m": 1.4385956363660579e-08,
+          "xyz_m": 0.0002369266527680572,
+          "yaw_deg_mod90": 0.34409831033395255
+        }
+      }
+    },
+    {
+      "scene": 268,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.2267769949973506,
+              0.08997086849832035,
+              0.03000001372772217
+            ],
+            "yaw_rad": -0.00023637960361966304,
+            "rim_z_m": 0.04800001372772217,
+            "floor_z_m": 0.03000001372772217,
+            "inner_polygon_world_xy": [
+              [
+                0.18976824998579148,
+                0.052979615577266194
+              ],
+              [
+                0.26376824791840475,
+                0.052962123486761235
+              ],
+              [
+                0.2637857400089097,
+                0.12696212141937452
+              ],
+              [
+                0.18978574207629645,
+                0.12697961350987946
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.2104508067170512,
+                0.07365239674996253
+              ],
+              [
+                0.24309546674570842,
+                0.07364468021802094
+              ],
+              [
+                0.24310318327765001,
+                0.10628934024667817
+              ],
+              [
+                0.21045852324899278,
+                0.10629705677861977
+              ]
+            ],
+            "place_cube_center_world": [
+              0.2267769949973506,
+              0.08997086849832035,
+              0.04250001372772217
+            ],
+            "transport_cube_center_min_z_m": 0.06350001372772217,
+            "observed_footprint_m": [
+              0.08540323104839959,
+              0.08552800900628249
+            ],
+            "visible_pixels": 1383,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.23062679598741392,
+              -0.003018143850823648,
+              0.04250000791519265
+            ],
+            "grasp_center_world": [
+              0.23062679598741392,
+              -0.003018143850823648,
+              0.04250000791519265
+            ],
+            "yaw_rad": 0.2478874337387389,
+            "top_z_m": 0.05500000791519265,
+            "observed_footprint_m": [
+              0.024778936573730176,
+              0.024057785137460118
+            ],
+            "visible_pixels": 247,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.00034171390158329196,
+          "z_m": 1.3727722170814305e-08,
+          "xyz_m": 0.0003417139018590349,
+          "yaw_deg_mod90": 0.01354355365038201
+        },
+        "cube": {
+          "xy_m": 0.0005211558526997047,
+          "z_m": 7.915192647145464e-09,
+          "xyz_m": 0.0005211558527598118,
+          "yaw_deg_mod90": 0.1830664372185499
+        }
+      }
+    },
+    {
+      "scene": 268,
+      "camera": "wrist",
+      "expected_classes": [],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {},
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "incomplete"
+      },
+      "errors": {}
+    },
+    {
+      "scene": 269,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.22981200973047794,
+              0.09133476703807797,
+              0.03000002587226071
+            ],
+            "yaw_rad": 0.004624446074868116,
+            "rim_z_m": 0.04800002587226071,
+            "floor_z_m": 0.03000002587226071,
+            "inner_polygon_world_xy": [
+              [
+                0.19298350925646213,
+                0.054164058774239146
+              ],
+              [
+                0.2669827179943168,
+                0.05450626656406214
+              ],
+              [
+                0.26664051020449375,
+                0.1285054753019168
+              ],
+              [
+                0.1926413014666391,
+                0.12816326751209378
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.2135653352584827,
+                0.07493712963000126
+              ],
+              [
+                0.24620964713855464,
+                0.07508809256608273
+              ],
+              [
+                0.24605868420247318,
+                0.10773240444615467
+              ],
+              [
+                0.21341437232240124,
+                0.1075814415100732
+              ]
+            ],
+            "place_cube_center_world": [
+              0.22981200973047794,
+              0.09133476703807797,
+              0.04250002587226071
+            ],
+            "transport_cube_center_min_z_m": 0.06350002587226071,
+            "observed_footprint_m": [
+              0.08393486082447102,
+              0.08577313843931897
+            ],
+            "visible_pixels": 1045,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22191903569317098,
+              -0.010068403494284327,
+              0.042500046552488305
+            ],
+            "grasp_center_world": [
+              0.22191903569317098,
+              -0.010068403494284327,
+              0.042500046552488305
+            ],
+            "yaw_rad": -0.2401691601360122,
+            "top_z_m": 0.0550000465524883,
+            "observed_footprint_m": [
+              0.02415401911327955,
+              0.024409079649766116
+            ],
+            "visible_pixels": 256,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.0009453458666246458,
+          "z_m": 2.5872260712295203e-08,
+          "xyz_m": 0.0009453458669786823,
+          "yaw_deg_mod90": 0.2649612426757826
+        },
+        "cube": {
+          "xy_m": 0.0008452697634557063,
+          "z_m": 4.655248830170988e-08,
+          "xyz_m": 0.000845269764737625,
+          "yaw_deg_mod90": 1.2865849964077076
+        }
+      }
+    },
+    {
+      "scene": 269,
+      "camera": "wrist",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22146402054740158,
+              -0.009223032617020227,
+              0.04249999899102137
+            ],
+            "grasp_center_world": [
+              0.22146402054740158,
+              -0.009223032617020227,
+              0.04249999899102137
+            ],
+            "yaw_rad": -0.21694649529906218,
+            "top_z_m": 0.05499999899102137,
+            "observed_footprint_m": [
+              0.024577219689095486,
+              0.024638865898950226
+            ],
+            "visible_pixels": 2321,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 0.00019074687981074655,
+          "z_m": 1.0089786298128622e-09,
+          "xyz_m": 0.0001907468798134151,
+          "yaw_deg_mod90": 0.04397568779639021
+        }
+      }
+    },
+    {
+      "scene": 284,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.2157700994718329,
+              0.08674693563226923,
+              0.03000001372772217
+            ],
+            "yaw_rad": 3.994741635260368e-07,
+            "rim_z_m": 0.04800001372772217,
+            "floor_z_m": 0.03000001372772217,
+            "inner_polygon_world_xy": [
+              [
+                0.1787701142523799,
+                0.04974692085172814
+              ],
+              [
+                0.252770114252374,
+                0.04974695041281624
+              ],
+              [
+                0.25277008469128587,
+                0.12374695041281034
+              ],
+              [
+                0.1787700846912918,
+                0.12374692085172223
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.1994477755218472,
+                0.07042459864158492
+              ],
+              [
+                0.2320924364625172,
+                0.07042461168228353
+              ],
+              [
+                0.2320924234218186,
+                0.10306927262295355
+              ],
+              [
+                0.1994477624811486,
+                0.10306925958225494
+              ]
+            ],
+            "place_cube_center_world": [
+              0.2157700994718329,
+              0.08674693563226923,
+              0.04250001372772217
+            ],
+            "transport_cube_center_min_z_m": 0.06350001372772217,
+            "observed_footprint_m": [
+              0.0857822072396926,
+              0.0854991862549524
+            ],
+            "visible_pixels": 1396,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22616568249830155,
+              -0.0010570537471617258,
+              0.04250001957933376
+            ],
+            "grasp_center_world": [
+              0.22616568249830155,
+              -0.0010570537471617258,
+              0.04250001957933376
+            ],
+            "yaw_rad": -0.19444048711145245,
+            "top_z_m": 0.05500001957933376,
+            "observed_footprint_m": [
+              0.02376864810474133,
+              0.023964734721489675
+            ],
+            "visible_pixels": 257,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.000273040410339152,
+          "z_m": 1.3727722170814305e-08,
+          "xyz_m": 0.00027304041068424806,
+          "yaw_deg_mod90": 2.2888183594560797e-05
+        },
+        "cube": {
+          "xy_m": 0.000858995349428433,
+          "z_m": 1.9579333758457107e-08,
+          "xyz_m": 0.0008589953496515718,
+          "yaw_deg_mod90": 0.20070132584932057
+        }
+      }
+    },
+    {
+      "scene": 284,
+      "camera": "wrist",
+      "expected_classes": [],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {},
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "incomplete"
+      },
+      "errors": {}
+    },
+    {
+      "scene": 298,
+      "camera": "front",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "front",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "box": {
+            "class": "box",
+            "center_world": [
+              0.21909383859961123,
+              0.0851519527549778,
+              0.030000018711422678
+            ],
+            "yaw_rad": 0.0,
+            "rim_z_m": 0.048000018711422676,
+            "floor_z_m": 0.030000018711422678,
+            "inner_polygon_world_xy": [
+              [
+                0.18209383859961123,
+                0.04815195275497781
+              ],
+              [
+                0.2560938385996112,
+                0.04815195275497781
+              ],
+              [
+                0.2560938385996112,
+                0.12215195275497781
+              ],
+              [
+                0.18209383859961123,
+                0.12215195275497781
+              ]
+            ],
+            "safe_center_polygon_world_xy": [
+              [
+                0.2027715081292749,
+                0.0688296222846415
+              ],
+              [
+                0.23541616906994756,
+                0.0688296222846415
+              ],
+              [
+                0.23541616906994756,
+                0.10147428322531411
+              ],
+              [
+                0.2027715081292749,
+                0.10147428322531411
+              ]
+            ],
+            "place_cube_center_world": [
+              0.21909383859961123,
+              0.0851519527549778,
+              0.04250001871142268
+            ],
+            "transport_cube_center_min_z_m": 0.06350001871142268,
+            "observed_footprint_m": [
+              0.07516242949015606,
+              0.08579090766424131
+            ],
+            "visible_pixels": 909,
+            "detector_confidence": null
+          },
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22154168926465484,
+              -0.01122356362697064,
+              0.04250007581276723
+            ],
+            "grasp_center_world": [
+              0.22154168926465484,
+              -0.01122356362697064,
+              0.04250007581276723
+            ],
+            "yaw_rad": -0.27603127073026246,
+            "top_z_m": 0.055000075812767224,
+            "observed_footprint_m": [
+              0.024476724150800128,
+              0.02445315086841139
+            ],
+            "visible_pixels": 261,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "box": {
+          "xy_m": 0.005419842990563613,
+          "z_m": 1.8711422678646672e-08,
+          "xyz_m": 0.005419842990595912,
+          "yaw_deg_mod90": 0.0
+        },
+        "cube": {
+          "xy_m": 0.0004462091419546379,
+          "z_m": 7.581276722373742e-08,
+          "xyz_m": 0.00044620914839508825,
+          "yaw_deg_mod90": 0.10172281538223554
+        }
+      }
+    },
+    {
+      "scene": 298,
+      "camera": "wrist",
+      "expected_classes": [
+        "cube",
+        "box"
+      ],
+      "rgb_hash_verified": true,
+      "estimate": {
+        "camera": "wrist",
+        "timestamp": 0.0,
+        "frame": "mujoco_world",
+        "poses": {
+          "cube": {
+            "class": "cube",
+            "center_world": [
+              0.22136275331498598,
+              -0.010687709010076448,
+              0.04250000573723206
+            ],
+            "grasp_center_world": [
+              0.22136275331498598,
+              -0.010687709010076448,
+              0.04250000573723206
+            ],
+            "yaw_rad": -0.2753097704566896,
+            "top_z_m": 0.05500000573723206,
+            "observed_footprint_m": [
+              0.024512276628830293,
+              0.024678834800881032
+            ],
+            "visible_pixels": 2325,
+            "detector_confidence": null
+          }
+        },
+        "rejected": [],
+        "input_mode": "RGB-D + YOLO ROI + known shape/color priors",
+        "status": "valid"
+      },
+      "errors": {
+        "cube": {
+          "xy_m": 0.00017338309440891755,
+          "z_m": 5.737232057489994e-09,
+          "xyz_m": 0.00017338309450383983,
+          "yaw_deg_mod90": 0.060383894788975656
+        }
+      }
+    }
+  ]
+}

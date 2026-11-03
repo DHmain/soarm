@@ -1,0 +1,119 @@
+{
+  "root": "/home/ssafy/.cache/huggingface/lerobot/ssafy_task/so101_task001_20261103_163858",
+  "repo_id": "ssafy_task/so101_task001_20261103_163858",
+  "episodes": [
+    {
+      "id": 0,
+      "frames": 658,
+      "timestamp_monotonic": true,
+      "max_30hz_error_s": 1.3987223307296293e-06,
+      "frame_indices_contiguous": true
+    },
+    {
+      "id": 1,
+      "frames": 560,
+      "timestamp_monotonic": true,
+      "max_30hz_error_s": 1.3987223307296293e-06,
+      "frame_indices_contiguous": true
+    },
+    {
+      "id": 2,
+      "frames": 539,
+      "timestamp_monotonic": true,
+      "max_30hz_error_s": 1.3987223307296293e-06,
+      "frame_indices_contiguous": true
+    },
+    {
+      "id": 3,
+      "frames": 481,
+      "timestamp_monotonic": true,
+      "max_30hz_error_s": 5.086263020828707e-07,
+      "frame_indices_contiguous": true
+    },
+    {
+      "id": 4,
+      "frames": 572,
+      "timestamp_monotonic": true,
+      "max_30hz_error_s": 1.3987223307296293e-06,
+      "frame_indices_contiguous": true
+    },
+    {
+      "id": 5,
+      "frames": 494,
+      "timestamp_monotonic": true,
+      "max_30hz_error_s": 1.3987223307296293e-06,
+      "frame_indices_contiguous": true
+    },
+    {
+      "id": 6,
+      "frames": 508,
+      "timestamp_monotonic": true,
+      "max_30hz_error_s": 1.3987223307296293e-06,
+      "frame_indices_contiguous": true
+    },
+    {
+      "id": 7,
+      "frames": 493,
+      "timestamp_monotonic": true,
+      "max_30hz_error_s": 1.3987223307296293e-06,
+      "frame_indices_contiguous": true
+    },
+    {
+      "id": 8,
+      "frames": 488,
+      "timestamp_monotonic": true,
+      "max_30hz_error_s": 1.3987223307296293e-06,
+      "frame_indices_contiguous": true
+    },
+    {
+      "id": 9,
+      "frames": 588,
+      "timestamp_monotonic": true,
+      "max_30hz_error_s": 1.3987223307296293e-06,
+      "frame_indices_contiguous": true
+    }
+  ],
+  "total_frames": 5381,
+  "finite_state_action": true,
+  "action_min": [
+    -5.714285850524902,
+    -103.9120864868164,
+    -69.36264038085938,
+    42.85714340209961,
+    -18.41758155822754,
+    0.0
+  ],
+  "action_max": [
+    36.0439567565918,
+    55.03296661376953,
+    100.21977996826172,
+    100.0,
+    58.5054931640625,
+    37.05583572387695
+  ],
+  "videos": [
+    {
+      "path": "videos/observation.images.front/chunk-000/file-000.mp4",
+      "first_frame_decoded": true,
+      "size": [
+        640,
+        480
+      ]
+    },
+    {
+      "path": "videos/observation.images.wrist/chunk-000/file-000.mp4",
+      "first_frame_decoded": true,
+      "size": [
+        640,
+        480
+      ]
+    }
+  ],
+  "task_label": "Pick up the ball and place it into the box",
+  "success_evidence": "User reported all 10 successful; full behavioral review not performed",
+  "limitations": [
+    "Only first frame of each video decoded; full video alignment not verified",
+    "Feature metadata does not establish units; hardware recording configuration must be checked",
+    "No observation.environment_state feature; not the current vision-driven simulated cube dataset"
+  ]
+}

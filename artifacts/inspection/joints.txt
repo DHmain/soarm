@@ -1,0 +1,21 @@
+=== MuJoCo Model ===
+Bodies: 8
+Joints: 6
+Actuators: 6
+Timestep: 0.002
+
+=== Joints ===
+0: shoulder_pan, qpos index=0
+1: shoulder_lift, qpos index=1
+2: elbow_flex, qpos index=2
+3: wrist_flex, qpos index=3
+4: wrist_roll, qpos index=4
+5: gripper, qpos index=5
+
+=== Actuators ===
+0: shoulder_pan, range=[-1.91986  1.91986]
+1: shoulder_lift, range=[-1.74533  1.74533]
+2: elbow_flex, range=[-1.69  1.69]
+3: wrist_flex, range=[-1.65806  1.65806]
+4: wrist_roll, range=[-2.74385  2.84121]
+5: gripper, range=[-0.17453  1.74533]

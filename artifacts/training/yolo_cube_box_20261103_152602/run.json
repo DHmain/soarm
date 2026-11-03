@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "model": "yolo11n.pt",
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "ultralytics": "8.4.199",
+  "epochs_requested": 40,
+  "dataset": "/home/ssafy/robotics/soarm_mujoco/data/detection/cube_box_v1/dataset.yaml",
+  "manifest_sha256": "8d74990d6bcfeb8426ffd852883b0bc2eb064b07391bc71e5b110c399b8234c2",
+  "scope": "simulated object detector only; no ACT policy or hardware motion",
+  "initial_weights": "pretrained",
+  "best_checkpoint": "artifacts/training/yolo_cube_box_20261103_152602/weights/best.pt",
+  "test_metrics": {
+    "metrics/precision(B)": 0.9983154773768685,
+    "metrics/recall(B)": 1.0,
+    "metrics/mAP50(B)": 0.995,
+    "metrics/mAP50-95(B)": 0.9577546355027697,
+    "fitness": 0.9577546355027697
+  },
+  "best_checkpoint_sha256": "1d8bc019436fac30fa65a7409b74edb27da4ce0a69648b23c8e8ee77b6b780d5"
+}

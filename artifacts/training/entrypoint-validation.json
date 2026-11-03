@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "scope": "Untrained CPU inference/API compatibility check only; no backward, optimizer step, saved weights or CPU training",
+  "cameras": 2,
+  "includes_environment_state": true,
+  "action_chunk_shape": [
+    2,
+    4,
+    6
+  ],
+  "unit_tests_passed": 12,
+  "document": "docs/training_commands.md",
+  "training_started_by_this_check": false
+}

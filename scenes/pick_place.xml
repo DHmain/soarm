@@ -1,0 +1,19 @@
+<mujoco model="so101_pick_place">
+  <include file="../SO-ARM100/Simulation/SO101/so101_new_calib.xml"/>
+  <compiler meshdir="../SO-ARM100/Simulation/SO101/assets"/>
+  <option timestep="0.002"/>
+  <visual><global offwidth="256" offheight="256"/></visual>
+  <worldbody>
+    <light pos="0 -0.3 1" dir="0 0 -1"/>
+    <!-- Table top is z=0, matching the unmodified robot mounting origin. -->
+    <geom name="table" type="box" pos="0 -0.1 -0.025" size="0.4 0.4 0.025" rgba="0.45 0.42 0.38 1"/>
+    <geom name="target" type="cylinder" pos="0.22 0.09 0.0302" size="0.035 0.0002" contype="0" conaffinity="0" rgba="0.1 0.8 0.2 0.5"/>
+    <camera name="overview" pos="0.5 -0.65 0.55" xyaxes="0.793 0.61 0 -0.326 0.424 0.845"/>
+    <geom name="pick_riser" type="box" pos="0.22 0 0.015" size="0.018 0.018 0.015" rgba="0.3 0.3 0.3 1"/>
+    <geom name="place_riser" type="box" pos="0.22 0.09 0.015" size="0.035 0.035 0.015" rgba="0.3 0.3 0.3 1"/>
+    <body name="cube" pos="0.22 0 0.0425">
+      <freejoint name="cube_free"/>
+      <geom name="cube" type="box" size="0.0125 0.0125 0.0125" mass="0.025" friction="3 0.02 0.002" priority="1" solref="0.004 1" solimp="0.99 0.999 0.001" condim="4" rgba="0.85 0.15 0.08 1"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "fps": 30,
+  "episodes": [
+    {
+      "episode": 0,
+      "frames": 15,
+      "max_quantization_s": 0.0013333335518836975
+    },
+    {
+      "episode": 1,
+      "frames": 15,
+      "max_quantization_s": 0.0013333335518836975
+    }
+  ],
+  "total_frames": 30,
+  "videos": {
+    "front": {
+      "decoded_frames": 30,
+      "max_mean_rgb_compression_difference": 2.0
+    },
+    "wrist": {
+      "decoded_frames": 30,
+      "max_mean_rgb_compression_difference": 2.0
+    }
+  },
+  "lerobot_readback_samples": [
+    0,
+    15,
+    29
+  ],
+  "scope": "Temporary synthetic recorder API test only, NOT a vision-controlled demonstration",
+  "proofs": [
+    {
+      "frames": 15,
+      "nominal_fps": 30,
+      "physics_hz": 500,
+      "max_sampling_quantization_s": 0.0013333400090535519,
+      "camera_state_sim_time_matched": true,
+      "held_action_steps_verified": 250
+    },
+    {
+      "frames": 15,
+      "nominal_fps": 30,
+      "physics_hz": 500,
+      "max_sampling_quantization_s": 0.0013333400090535519,
+      "camera_state_sim_time_matched": true,
+      "held_action_steps_verified": 250
+    }
+  ]
+}

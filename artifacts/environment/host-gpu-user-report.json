@@ -1,0 +1,12 @@
+{
+  "source": "User supplied ordinary desktop terminal nvidia-smi output",
+  "reported_at": "2026-11-03 14:45:04",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop (name truncated in supplied output)",
+  "memory_total_mib": 6141,
+  "driver_version": "580.178.04",
+  "nvidia_smi_version": "580.178.04",
+  "reported_cuda_version": "13.0",
+  "host_gpu_enumeration": "passed_user_reported",
+  "pytorch_cuda_compute": "not_verified_in_host_terminal",
+  "note": "Host GPU visibility is confirmed by supplied output; agent-session GPU device visibility must be checked independently."
+}

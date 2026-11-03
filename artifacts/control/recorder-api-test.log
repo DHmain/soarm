@@ -1,0 +1,108 @@
+Map:   0%|          | 0/15 [00:00<?, ? examples/s]Map: 100%|██████████| 15/15 [00:00<00:00, 1567.34 examples/s]
+[libx264 @ 0x630c9a24e940] frame I:11    Avg QP: 8.73  size:    39
+[libx264 @ 0x630c9a24e940] frame P:4     Avg QP: 9.00  size:    27
+[libx264 @ 0x630c9a24e940] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 0x630c9a24e940] mb P  I16..4: 68.8%  0.0%  0.0%  P16..4:  6.2%  0.0%  0.0%  0.0%  0.0%    skip:25.0%
+[libx264 @ 0x630c9a24e940] 8x8 transform intra:0.0%
+[libx264 @ 0x630c9a24e940] coded y,uvDC,uvAC intra: 0.0% 7.3% 1.2% inter: 0.0% 20.0% 0.0%
+[libx264 @ 0x630c9a24e940] i16 v,h,dc,p: 68%  0% 32%  0%
+[libx264 @ 0x630c9a24e940] i8c dc,h,v,p: 96%  4%  0%  0%
+[libx264 @ 0x630c9a24e940] Weighted P-Frames: Y:25.0% UV:25.0%
+[libx264 @ 0x630c9a24e940] kb/s:8.58
+[libx264 @ 0x630c9a222700] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0x630c9a222700] profile High, level 1.0, 4:2:0, 8-bit
+[libx264 @ 0x630c9a222700] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=2 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=6 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=1 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=1 b_pyramid=0 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=2 keyint_min=1 scenecut=40 intra_refresh=0 rc_lookahead=2 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+[libx264 @ 0x630c9a222700] frame I:11    Avg QP: 8.73  size:    39
+[libx264 @ 0x630c9a222700] frame P:4     Avg QP: 9.00  size:    27
+[libx264 @ 0x630c9a222700] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 0x630c9a222700] mb P  I16..4: 68.8%  0.0%  0.0%  P16..4:  6.2%  0.0%  0.0%  0.0%  0.0%    skip:25.0%
+[libx264 @ 0x630c9a222700] 8x8 transform intra:0.0%
+[libx264 @ 0x630c9a222700] coded y,uvDC,uvAC intra: 0.0% 7.3% 1.2% inter: 0.0% 20.0% 0.0%
+[libx264 @ 0x630c9a222700] i16 v,h,dc,p: 68%  0% 32%  0%
+[libx264 @ 0x630c9a222700] i8c dc,h,v,p: 96%  4%  0%  0%
+[libx264 @ 0x630c9a222700] Weighted P-Frames: Y:25.0% UV:25.0%
+[libx264 @ 0x630c9a222700] kb/s:8.58
+Map:   0%|          | 0/15 [00:00<?, ? examples/s]Map: 100%|██████████| 15/15 [00:00<00:00, 1374.01 examples/s]
+[libx264 @ 0x630c9a276300] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0x630c9a276300] profile High, level 1.0, 4:2:0, 8-bit
+[libx264 @ 0x630c9a276300] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=2 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=6 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=1 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=1 b_pyramid=0 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=2 keyint_min=1 scenecut=40 intra_refresh=0 rc_lookahead=2 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+[libx264 @ 0x630c9a276300] frame I:11    Avg QP: 8.73  size:    39
+[libx264 @ 0x630c9a276300] frame P:4     Avg QP: 9.00  size:    27
+[libx264 @ 0x630c9a276300] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 0x630c9a276300] mb P  I16..4: 68.8%  0.0%  0.0%  P16..4:  6.2%  0.0%  0.0%  0.0%  0.0%    skip:25.0%
+[libx264 @ 0x630c9a276300] 8x8 transform intra:0.0%
+[libx264 @ 0x630c9a276300] coded y,uvDC,uvAC intra: 0.0% 7.3% 1.2% inter: 0.0% 20.0% 0.0%
+[libx264 @ 0x630c9a276300] i16 v,h,dc,p: 68%  0% 32%  0%
+[libx264 @ 0x630c9a276300] i8c dc,h,v,p: 96%  4%  0%  0%
+[libx264 @ 0x630c9a276300] Weighted P-Frames: Y:25.0% UV:25.0%
+[libx264 @ 0x630c9a276300] kb/s:8.58
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x630c9a2731c0] Auto-inserting h264_mp4toannexb bitstream filter
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x630c9a2731c0] Auto-inserting h264_mp4toannexb bitstream filter
+[mp4 @ 0x630c9a23ebc0] Starting second pass: moving the moov atom to the beginning of the file
+[libx264 @ 0x630c9a276300] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0x630c9a276300] profile High, level 1.0, 4:2:0, 8-bit
+[libx264 @ 0x630c9a276300] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=2 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=6 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=1 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=1 b_pyramid=0 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=2 keyint_min=1 scenecut=40 intra_refresh=0 rc_lookahead=2 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+[libx264 @ 0x630c9a276300] frame I:11    Avg QP: 8.73  size:    39
+[libx264 @ 0x630c9a276300] frame P:4     Avg QP: 9.00  size:    27
+[libx264 @ 0x630c9a276300] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 0x630c9a276300] mb P  I16..4: 68.8%  0.0%  0.0%  P16..4:  6.2%  0.0%  0.0%  0.0%  0.0%    skip:25.0%
+[libx264 @ 0x630c9a276300] 8x8 transform intra:0.0%
+[libx264 @ 0x630c9a276300] coded y,uvDC,uvAC intra: 0.0% 7.3% 1.2% inter: 0.0% 20.0% 0.0%
+[libx264 @ 0x630c9a276300] i16 v,h,dc,p: 68%  0% 32%  0%
+[libx264 @ 0x630c9a276300] i8c dc,h,v,p: 96%  4%  0%  0%
+[libx264 @ 0x630c9a276300] Weighted P-Frames: Y:25.0% UV:25.0%
+[libx264 @ 0x630c9a276300] kb/s:8.58
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x630c9a2731c0] Auto-inserting h264_mp4toannexb bitstream filter
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x630c9a2731c0] Auto-inserting h264_mp4toannexb bitstream filter
+[mp4 @ 0x630c9747f9c0] Starting second pass: moving the moov atom to the beginning of the file
+{
+  "passed": true,
+  "fps": 30,
+  "episodes": [
+    {
+      "episode": 0,
+      "frames": 15,
+      "max_quantization_s": 0.0013333335518836975
+    },
+    {
+      "episode": 1,
+      "frames": 15,
+      "max_quantization_s": 0.0013333335518836975
+    }
+  ],
+  "total_frames": 30,
+  "videos": {
+    "front": {
+      "decoded_frames": 30,
+      "max_mean_rgb_compression_difference": 2.0
+    },
+    "wrist": {
+      "decoded_frames": 30,
+      "max_mean_rgb_compression_difference": 2.0
+    }
+  },
+  "lerobot_readback_samples": [
+    0,
+    15,
+    29
+  ],
+  "scope": "Temporary synthetic recorder API test only, NOT a vision-controlled demonstration",
+  "proofs": [
+    {
+      "frames": 15,
+      "nominal_fps": 30,
+      "physics_hz": 500,
+      "max_sampling_quantization_s": 0.0013333400090535519,
+      "camera_state_sim_time_matched": true,
+      "held_action_steps_verified": 250
+    },
+    {
+      "frames": 15,
+      "nominal_fps": 30,
+      "physics_hz": 500,
+      "max_sampling_quantization_s": 0.0013333400090535519,
+      "camera_state_sim_time_matched": true,
+      "held_action_steps_verified": 250
+    }
+  ]
+}

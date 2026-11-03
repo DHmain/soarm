@@ -1,0 +1,29 @@
+{
+  "steps": 8500,
+  "finite": true,
+  "commands_within_ctrlrange": true,
+  "max_abs_qvel": 0.7173726924845283,
+  "final_qpos": [
+    5.712036313189711e-19,
+    0.0005394450900668283,
+    0.0004531450969575112,
+    0.00011691976262467978,
+    -4.614297886098031e-08,
+    0.4999968057132022
+  ],
+  "mujoco_warning_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "method": "Execute unchanged control_robot.py with viewer and sleep mocked; mj_step wrapped for numerical checks.",
+  "limitations": [
+    "No GUI observation",
+    "No full per-pose tracking-error or oscillation acceptance threshold evaluated",
+    "Gripper open/close direction not visually verified"
+  ]
+}

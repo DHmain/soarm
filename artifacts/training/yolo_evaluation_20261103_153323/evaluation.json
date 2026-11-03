@@ -1,0 +1,5 @@
+{
+  "checkpoint": "/home/ssafy/robotics/soarm_mujoco/artifacts/training/yolo_cube_box_20261103_152602/weights/best.pt",
+  "source": "data/detection/cube_box_v1/images/test",
+  "predicted_images": 60
+}

@@ -1,0 +1,6 @@
+{
+  "run": "artifacts/training/yolo_cube_box_20261103_152602",
+  "checkpoint": "artifacts/training/yolo_cube_box_20261103_152602/weights/best.pt",
+  "report": "artifacts/training/yolo_cube_box_20261103_152602/run.json",
+  "status": "trained_requires_3d_and_closed_loop_validation"
+}

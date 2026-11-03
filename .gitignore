@@ -1,0 +1,45 @@
+# Python environments, dependencies, and caches
+/.deps/
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+/build/
+/dist/
+.coverage
+htmlcov/
+
+# Generated datasets and model checkpoints (store separately from source)
+/data/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+/runs/
+/wandb/
+
+# Local runtime caches; retain reports and other verification evidence
+/artifacts/environment/hf_datasets_cache/
+/artifacts/environment/ultralytics/
+/MUJOCO_LOG.TXT
+
+# Local credentials and machine-specific settings
+.env
+.env.*
+!.env.example
+/.aws/
+/.codex/
+/.agents/
+
+# Editor and operating-system temporary files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

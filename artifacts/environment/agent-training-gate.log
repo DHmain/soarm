@@ -1,0 +1,3 @@
+usage: train_yolo_sim.py [-h] [--epochs EPOCHS] [--batch BATCH] [--data DATA]
+                         [--model MODEL] [--run-name RUN_NAME]
+train_yolo_sim.py: error: CUDA is required by user; CPU fallback is disabled. Run in a GPU-enabled terminal.

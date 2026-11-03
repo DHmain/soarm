@@ -1,0 +1,469 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-03",
+  "objective": "SO101 simulated pick-and-place -> 1000 successful demonstrations -> LeRobot dataset -> ACT training -> real robot evaluation",
+  "current_stage": "V05_V06_implemented_waiting_host_CUDA_execution",
+  "constraints": [
+    "Never modify, move, or generate files inside SO-ARM100/",
+    "Reuse existing lerobot environment; do not reinstall based only on decord pip-check warning",
+    "Align above object, then descend vertically before gripping; lift before lateral transfer",
+    "Reject singularity margins and IK branch changes; stop on violation"
+  ],
+  "sources": {
+    "historical_summary": "docs/SO101_MuJoCo_실습_진행요약.md",
+    "historical_model_output": "artifacts/inspection/joints.txt",
+    "current_model_output": "artifacts/inspection/2026-11-03-inspect.txt",
+    "training_workflow": "docs/vision_training_workflow.md",
+    "real_camera_practice": "docs/camera.md",
+    "wrist_camera_estimate": "camera_rel.txt",
+    "wrist_mount_sketch": "image.png",
+    "training_commands": "docs/training_commands.md",
+    "position_estimation": "docs/position_estimation.md",
+    "real_demonstration_inspection": "artifacts/environment/real-demonstrations-inspection.json",
+    "simulation_collection": "docs/simulation_collection.md"
+  },
+  "environment": {
+    "python": "/home/ssafy/miniforge3/envs/lerobot/bin/python",
+    "reported_versions": {
+      "python": "3.12.16",
+      "mujoco": "3.8.1",
+      "lerobot": "0.6.0"
+    },
+    "version_evidence": "historical_summary; versions not rechecked during restructuring",
+    "known_issue": "pip check reported decord 0.6.0 unsupported platform; imports reportedly worked; full video decoding unverified",
+    "training_gate": {
+      "status": "host_cuda_yolo_training_verified_agent_gpu_still_hidden",
+      "latest_user_requirement": "CUDA and official YOLO must work before continuing",
+      "diagnostics": "artifacts/environment/agent-after-yolo-install.json",
+      "setup_instructions": "environment/TRAINING_SETUP.md",
+      "setup_script": "scripts/setup_training_environment.sh",
+      "cuda_compute_verified": true,
+      "ultralytics_installed": true,
+      "blockers": [
+        "Agent sandbox still cannot access GPU; GPU execution uses ordinary terminal"
+      ],
+      "no_cpu_fallback": true,
+      "host_cuda_compute_verified": true,
+      "agent_cuda_compute_verified": false,
+      "ultralytics_version": "8.4.199",
+      "host_evidence": "artifacts/environment/host-ready.json",
+      "cuda_compute_verification_scope": "host desktop terminal"
+    },
+    "required_shell_initialization": [
+      "source ~/miniforge3/bin/activate",
+      "conda activate lerobot"
+    ],
+    "shell_initialization_policy": "User requires both commands before project commands in every new shell session; absolute Python path alone is not a substitute.",
+    "host_gpu_report": {
+      "status": "nvidia_smi_passed_user_reported",
+      "evidence": "artifacts/environment/host-gpu-user-report.json",
+      "gpu": "RTX 4050",
+      "vram_mib": 6141,
+      "driver": "580.178.04",
+      "host_torch_cuda_compute": "verified_by_host_training"
+    }
+  },
+  "model": {
+    "path": "SO-ARM100/Simulation/SO101/scene.xml",
+    "bodies": 8,
+    "joints": 6,
+    "actuators": 6,
+    "physics_timestep_seconds": 0.002,
+    "joint_order": [
+      "shoulder_pan",
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex",
+      "wrist_roll",
+      "gripper"
+    ]
+  },
+  "milestones": [
+    {
+      "id": "00_environment",
+      "status": "completed_reported",
+      "evidence": "historical_summary"
+    },
+    {
+      "id": "01_model_inspection",
+      "status": "verified",
+      "evidence": "current_model_output"
+    },
+    {
+      "id": "02_joint_gripper_control",
+      "status": "headless_verified_gui_pending",
+      "artifact": "scripts/control_robot.py",
+      "evidence": "artifacts/control/2026-11-03-headless.json"
+    },
+    {
+      "id": "03_table_cube_camera",
+      "status": "verified_headless",
+      "artifact": "scenes/pick_place.xml",
+      "evidence": [
+        "artifacts/preflight/initial.png",
+        "artifacts/preflight/placed.png"
+      ]
+    },
+    {
+      "id": "04_expert_policy",
+      "status": "verified_fixed_pose_only",
+      "artifact": "src/soarm/pick_place.py",
+      "evidence": "artifacts/preflight/pick-place.json"
+    },
+    {
+      "id": "05_collect_10",
+      "status": "planned"
+    },
+    {
+      "id": "06_collect_100_analyze",
+      "status": "planned"
+    },
+    {
+      "id": "07_collect_1000_successes",
+      "status": "planned"
+    },
+    {
+      "id": "08_act_and_real_evaluation",
+      "status": "planned"
+    }
+  ],
+  "next_actions": [
+    {
+      "action": "From a CUDA-enabled ordinary terminal run bash scripts/collect_simulation.sh --episodes 10 --max-attempts 30; script performs live positions, 3 live control trials, success-only collection and dataset validation"
+    },
+    {
+      "action": "If any gate rejects, inspect artifacts/control/collection-console-* and per-trial errors/failure images; do not relax constraints or replace perception with truth"
+    },
+    {
+      "action": "Only after validated simulation dataset and training_contract.json exist, run ACT CLI on the reported real root/repo_id"
+    }
+  ],
+  "initial_experiment_plan": {
+    "environments": 1,
+    "rgb_cameras": 2,
+    "image_size_pixels": [
+      128,
+      256
+    ],
+    "recording_hz": 30,
+    "note": "Recording rate is separate from 500 Hz physics; verify video/state/action alignment on first 10 episodes. Two cameras are the target plan; current scene still has one overview camera.",
+    "camera_keys": [
+      "front",
+      "wrist"
+    ]
+  },
+  "verification": {
+    "inspection_from_external_cwd": "passed",
+    "python_syntax": "passed",
+    "SO-ARM100_content_hash_comparison": "passed_again_during_preflight",
+    "gui_control": "failed_to_launch: X11 Failed to open display :0",
+    "headless_control": {
+      "status": "passed_numerical_checks",
+      "evidence": "artifacts/control/2026-11-03-headless.json",
+      "output": "artifacts/control/2026-11-03-headless.txt",
+      "command": "/home/ssafy/miniforge3/envs/lerobot/bin/python scripts/check_control_headless.py"
+    },
+    "pick_place_preflight": {
+      "status": "passed",
+      "successes": 3,
+      "trials": 3,
+      "randomized": false,
+      "report": "artifacts/preflight/pick-place.json",
+      "command": "python scripts/preflight_pick_place.py --repeats 3",
+      "motion_rules": "vertical_descent_and_singularity_guards_passed",
+      "max_vertical_xy_error_m": 0.0009734585889835757,
+      "min_scaled_spatial_sigma": 0.03072305172079792,
+      "max_scaled_spatial_condition": 15.055743523234266
+    },
+    "camera_render": {
+      "status": "passed_egl_and_image_inspected",
+      "resolution": [
+        256,
+        256
+      ],
+      "artifacts": [
+        "artifacts/preflight/initial.png",
+        "artifacts/preflight/placed.png"
+      ]
+    },
+    "motion_guard_negative_tests": {
+      "status": "passed",
+      "tests": 5,
+      "command": "python -m unittest discover -s tests",
+      "artifact": "tests/test_motion_guards.py"
+    },
+    "training_entrypoints": {
+      "status": "cli_contract_and_untrained_act_forward_checks_passed",
+      "documentation": "docs/training_commands.md",
+      "note": "No GPU training performed by this refactor; CLI readiness is not trained-policy success",
+      "tests_passed": 12,
+      "evidence": "artifacts/training/entrypoint-validation.json",
+      "gpu_training_verified": false
+    },
+    "yolo_training": {
+      "status": "completed_checkpoint_hash_verified",
+      "epochs": 40,
+      "report": "artifacts/training/yolo_cube_box_20261103_152602/run.json",
+      "test_metrics": {
+        "metrics/precision(B)": 0.9983154773768685,
+        "metrics/recall(B)": 1.0,
+        "metrics/mAP50(B)": 0.995,
+        "metrics/mAP50-95(B)": 0.9577546355027697,
+        "fitness": 0.9577546355027697
+      },
+      "prediction_report": "artifacts/training/yolo_evaluation_20261103_153323/evaluation.json",
+      "visual_check": "One held-out front and one held-out wrist prediction inspected; not an exhaustive visual audit"
+    },
+    "positions_3d": {
+      "status": "passed_static_replay",
+      "report": "artifacts/perception/positions_20261103_161636/report.json",
+      "latest_pointer": "artifacts/perception/latest_positions.json",
+      "summary": {
+        "passed": true,
+        "groups": {
+          "front_cube": {
+            "expected": 30,
+            "estimated": 30,
+            "within_tolerance": 30,
+            "max_xy_m": 0.001423975298891819,
+            "mean_3d_m": 0.0005658481577371353,
+            "max_3d_m": 0.0014239752989900383,
+            "max_z_m": 7.581276722373742e-08,
+            "max_yaw_deg_mod90": 1.2865849964077076,
+            "safe_regions_contained": true
+          },
+          "front_box": {
+            "expected": 30,
+            "estimated": 30,
+            "within_tolerance": 30,
+            "max_xy_m": 0.0007471450424766731,
+            "mean_3d_m": 0.0005338158023097388,
+            "max_3d_m": 0.0007471450428992846,
+            "max_z_m": 4.9612060949028036e-08,
+            "max_yaw_deg_mod90": 0.6654943368134927,
+            "safe_regions_contained": true
+          },
+          "wrist_cube": {
+            "expected": 18,
+            "estimated": 18,
+            "within_tolerance": 18,
+            "max_xy_m": 0.001209491453788225,
+            "mean_3d_m": 0.0002591601779917015,
+            "max_3d_m": 0.0012094914537931958,
+            "max_z_m": 2.2666463157794414e-08,
+            "max_yaw_deg_mod90": 1.260937701769309,
+            "safe_regions_contained": true
+          }
+        },
+        "negative_wrist_frames": 12,
+        "negative_wrist_false_poses": 0,
+        "paired_camera_count": 18,
+        "max_front_wrist_xy_disagreement_m": 0.00105082315139934,
+        "xy_tolerance_m": 0.004,
+        "z_tolerance_m": 0.002,
+        "source_unchanged_during_validation": true
+      },
+      "unit_tests_passed": 23,
+      "live_cuda_inference_verified": false,
+      "limitations": [
+        "Static scenes only; no vision-controlled robot rollout",
+        "Replay uses exact-image stored GPU predictions without rerunning YOLO in this session",
+        "Cached labels have no saved confidence; no confidence values are fabricated",
+        "Detector held-out scenes reused for geometry development; independent new-seed testing remains pending"
+      ],
+      "runtime_priors": "Simulated calibrated RGB-D; upright red 25mm cube, blue square box with known geometry. No truth pose/segmentation input to estimator."
+    },
+    "vision_control_mechanics": {
+      "status": "passed_fixture_only",
+      "report": "artifacts/control/mechanics-fixture-report.json",
+      "trials": 3,
+      "max_vertical_xy_error_m": 0.0005104571722374789,
+      "live_vision_verified": false
+    },
+    "recording_api": {
+      "status": "passed_temporary_synthetic_test",
+      "report": "artifacts/control/recorder-api-test.json",
+      "test_episodes": 2,
+      "test_frames": 30,
+      "trainable_demonstrations": 0
+    },
+    "collection_entrypoints": {
+      "unit_tests_passed": 29,
+      "render_compatibility": "artifacts/control/render-compatibility.json",
+      "launch_attempt": "artifacts/control/agent-launch-attempt.log",
+      "actual_live_execution": "blocked_before_start: CUDA device nodes absent from agent session"
+    }
+  },
+  "layout": {
+    "scripts/": "Executable practice scripts",
+    "docs/": "Historical source documents; original summary preserved verbatim",
+    "environment/": "Activation notes and historical package snapshot, not a portable install specification",
+    "artifacts/": "Observed outputs; attach commands and dates to new evidence",
+    "context/": "Machine-readable current state and relocation map",
+    "scenes/": "Project-owned task MJCF referencing unmodified upstream robot",
+    "src/": "Reusable project simulation and IK/contact-based expert controller",
+    "data/": "Reserved future generated episodes; create when needed"
+  },
+  "hardware": {
+    "status": "user_reported_not_device_verified",
+    "source": "User supplied port mapping and chose existing IDs; calibration paths found in local LeRobot cache.",
+    "leader": {
+      "port": "/dev/ttyACM0",
+      "robot_id": "my_leader_arm",
+      "calibration_file": "/home/ssafy/.cache/huggingface/lerobot/calibration/teleoperators/so_leader/my_leader_arm.json",
+      "calibration_file_status": "exists_valid_json; physical_arm_match_not_independently_verified"
+    },
+    "follower": {
+      "port": "/dev/ttyACM1",
+      "robot_id": "my_follower_arm",
+      "calibration_file": "/home/ssafy/.cache/huggingface/lerobot/calibration/robots/so_follower/my_follower_arm.json",
+      "calibration_file_status": "exists_valid_json; physical_arm_match_not_independently_verified"
+    },
+    "calibration_path_convention": "Existing LeRobot cache files are active references; calibration/so101_<role>/<robot_id>/calibration.json is an optional project archive convention only.",
+    "note": "Use existing IDs and cached calibration files. No hardware connection or calibration executed.",
+    "cameras": {
+      "status": "practice_reported_format_support_observed_not_current_device_verified",
+      "front": {
+        "reported_index": 0,
+        "role": "Full view; cube and box pose estimation"
+      },
+      "wrist": {
+        "reported_index": 2,
+        "role": "Grasp alignment",
+        "attached_body": "gripper",
+        "servo": 5,
+        "joint": "wrist_roll",
+        "mount_status": "approximate; source-frame/orientation pending"
+      },
+      "reported_capture": {
+        "width": 640,
+        "height": 480,
+        "fps": 30,
+        "fourcc": "MJPG"
+      },
+      "evidence": [
+        "docs/camera.md",
+        "/home/ssafy/ssafy_results/DAY2/cam_top_formats.txt",
+        "/home/ssafy/ssafy_results/DAY2/cam_arm_formats.txt"
+      ],
+      "note": "Port/index names from practice, re-identify devices after reconnection. Practice includes ball-in-box recording; current project target remains cube."
+    },
+    "real_demonstrations": {
+      "status": "metadata_and_tabular_structure_verified",
+      "root": "/home/ssafy/.cache/huggingface/lerobot/ssafy_task/so101_task001_20261103_163858",
+      "repo_id": "ssafy_task/so101_task001_20261103_163858",
+      "verified_episode_count": 10,
+      "frames": 5381,
+      "fps": 30,
+      "cameras": [
+        "front",
+        "wrist"
+      ],
+      "resolution": [
+        640,
+        480
+      ],
+      "task_label": "Pick up the ball and place it into the box",
+      "object_in_video": "not_independently_reviewed; task metadata says ball",
+      "success_status": "All 10 successful per user; full behavioral review not performed",
+      "evidence": "artifacts/environment/real-demonstrations-inspection.json",
+      "limitations": [
+        "Only first frame of each video decoded, full alignment unverified",
+        "State/action units not established from metadata",
+        "No image-estimated environment_state or simulation recording contract"
+      ],
+      "usage": "Keep separate from simulated cube demonstrations. A real-image/state ACT baseline is a different experiment; do not fabricate environment features or mark V06 simulation collection complete."
+    }
+  },
+  "collection_boundary": {
+    "user_instruction": "Start learning in simulation; supersedes previous stop-before-collection boundary",
+    "status": "authorized_implementation_ready_agent_GPU_blocked",
+    "dataset_created": false,
+    "training_started": true,
+    "validation_rollouts_only": true,
+    "scope": "Project simulation episode generation and training; does not deny user-reported real DAY2 practice.",
+    "detection_dataset_created": true,
+    "note": "The 3 mechanics trials and 2 temporary serialization test episodes are NOT live-vision training demonstrations. No successful action dataset was generated.",
+    "simulation_episodes": 0
+  },
+  "simulation_task": {
+    "scene": "scenes/pick_place.xml",
+    "implementation": "src/soarm/pick_place.py",
+    "documentation": "docs/preflight.md",
+    "cube_size_m": 0.025,
+    "support_height_m": 0.03,
+    "target_xy_m": [
+      0.22,
+      0.09
+    ],
+    "project_only_modifications": [
+      "Flat rubber collision pads added with MjSpec",
+      "Gripper force limit +/-0.5 Nm",
+      "Cube contact friction and solver parameters",
+      "Pick/place risers to avoid table/finger interference"
+    ],
+    "limitations": [
+      "Fixed start pose only",
+      "Interactive X11 GUI unverified",
+      "Simulated pads and contact settings not calibrated to real hardware",
+      "No recording schema or 30Hz video/state/action synchronization yet"
+    ],
+    "grasp_tcp_z_m": 0.035
+  },
+  "motion_principles": {
+    "source": "User instruction: vertical top-down grasp; do not cross singularity",
+    "sequence": [
+      "align grasp center above object with clearance",
+      "descend at fixed XY with downward approach",
+      "close only after descent and settling",
+      "lift vertically before lateral transfer"
+    ],
+    "alignment_xy_tolerance_m": 0.004,
+    "vertical_actual_xy_tolerance_m": 0.002,
+    "grasp_tcp_z_m": 0.035,
+    "clearance_tcp_z_m": 0.07,
+    "singularity_guard": {
+      "implementation": "src/soarm/pick_place.py: Task.guard/guard_segment",
+      "scaled_spatial_jacobian_shape": [
+        6,
+        5
+      ],
+      "rotation_scale_m": 0.1,
+      "minimum_singular_value": 0.005,
+      "maximum_condition_number": 100,
+      "task_determinant_sign": "must match reset branch",
+      "minimum_abs_task_determinant": 1e-08,
+      "joint_path_sample_spacing_rad": 0.005,
+      "actual_state_check_period_s": 0.002,
+      "violation_response": "raise MotionRejected and terminate simulation rollout",
+      "limitation": "Numerical sampled margins, not formal continuous-path proof or hardware safety certification"
+    }
+  },
+  "training_extension": {
+    "status": "vision_control_and_recorder_implemented_pending_live_gpu_validation",
+    "plan": "context/training_plan.json",
+    "workflow": "docs/vision_training_workflow.md",
+    "current_implementation": "Trained YOLO and static RGB-D geometry verified. Vision-targeted guarded controller and true 30Hz held-action recording are implemented. Three mechanical sensor-double trials and temporary video/dataset API tests passed. Live closed-loop vision and actual simulation action dataset remain unverified.",
+    "next_phase": "V05_live_gate_then_V06_collection",
+    "target": "YOLO cube/box detection with front-estimated box pose; wrist alignment; guarded ACT cube-in-box policy",
+    "preparation_artifacts": [
+      "scenes/cube_box.xml",
+      "src/soarm/box_task.py"
+    ],
+    "preparation_evidence": "artifacts/training/box-teacher-preflight.json",
+    "run_instructions": "docs/training_commands.md",
+    "detector_dataset": "data/detection/cube_box_v1/manifest.json",
+    "detector_validation": "data/detection/cube_box_v1/validation.json",
+    "gpu_entrypoint": "scripts/train_simulation.sh",
+    "code_directory": "src/soarm/training/",
+    "act_entrypoint": {
+      "path": "src/soarm/training/train_act.py",
+      "status": "implemented_not_run",
+      "prerequisite": "Validated local dual-camera action LeRobotDataset with estimated cube/box environment features, 30Hz synchronization and training_contract.json; V04/V05/V06 are not yet complete"
+    },
+    "latest_detector_run": "artifacts/training/yolo_cube_box_20261103_152602/run.json",
+    "assessment": "docs/current_status_assessment.md",
+    "collection_entrypoint": "scripts/collect_simulation.sh",
+    "collection_instructions": "docs/simulation_collection.md"
+  }
+}

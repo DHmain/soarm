@@ -1,0 +1,22 @@
+/home/ssafy/miniforge3/envs/lerobot/lib/python3.12/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+{
+  "python": "/home/ssafy/miniforge3/envs/lerobot/bin/python",
+  "gpu_nodes": [],
+  "cuda_visible_devices": null,
+  "cuda_compute_verified": false,
+  "yolo_import_verified": true,
+  "nvidia_smi": {
+    "returncode": 9,
+    "stdout": "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.",
+    "stderr": ""
+  },
+  "torch_version": "2.11.0+cu128",
+  "torch_cuda_build": "12.8",
+  "cuda_available": false,
+  "device_count": 0,
+  "pypi_dns_resolves": false,
+  "pypi_dns_error": "[Errno -3] Temporary failure in name resolution",
+  "ultralytics_version": "8.4.199",
+  "ready": false
+}

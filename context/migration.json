@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-03",
+  "moves": {
+    "control_robot.py": "scripts/control_robot.py",
+    "inspect_robot.py": "scripts/inspect_robot.py",
+    "SO101_MuJoCo_실습_진행요약.md": "docs/SO101_MuJoCo_실습_진행요약.md",
+    "source.txt": "environment/source.txt",
+    "lerobot_requirements_backup.txt": "environment/lerobot_requirements_backup.txt",
+    "joints.txt": "artifacts/inspection/joints.txt"
+  },
+  "code_change": "Resolve model from script location, independent of cwd and home directory.",
+  "training_implementation_moves": {
+    "scripts/prepare_detection_data.py": "src/soarm/training/prepare_detection.py",
+    "scripts/validate_detection_data.py": "src/soarm/training/validate_detection.py",
+    "scripts/train_yolo_sim.py": "src/soarm/training/train_yolo.py"
+  },
+  "training_move_note": "Old script paths remain compatibility wrappers; new implementation paths are canonical."
+}

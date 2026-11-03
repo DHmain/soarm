@@ -1,0 +1,12 @@
+#손목서보에 대한 카메라의 추정 상대 위치 (m)
+camera_offset = [0.0161, 0.0464, 0.0]
+<body name="wrist_roll_link" ...>
+    ...
+
+    <camera
+        name="wrist_camera"
+        pos="0.0161 0.0464 0"
+        quat="1 0 0 0"
+        fovy="60"
+    />
+</body>
