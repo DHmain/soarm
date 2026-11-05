@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-04",
+  "source": "user measurement in conversation",
+  "measurement": {
+    "status": "user_reported_dimensions_orientation_pending",
+    "left_offset_m": 0.21,
+    "height_m": 0.54,
+    "reported_tilt_deg_from_xy_plane": 20,
+    "height_reference": "assumed table surface; not confirmed",
+    "left_reference": "pending robot-left versus observer-left",
+    "fore_aft_offset_m": null,
+    "tilt_reference": "pending optical axis versus camera face",
+    "yaw_and_optical_roll": "not measured",
+    "implementation_status": "not applied to camera pose until orientation clarified",
+    "historical_camera_pose_preserved": true
+  },
+  "geometry_note": "If optical axis is 20 degrees below horizontal, table intersection is 0.54/tan(20 degrees) = 1.484 m horizontally from camera; if camera face is 20 degrees from horizontal, optical axis is 20 degrees from vertical and intersection is 0.54*tan(20 degrees) = 0.197 m horizontally.",
+  "camera_pose_changed": false
+}

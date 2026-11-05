@@ -1,0 +1,22 @@
+{
+  "source": "artifacts/control/shoulder_lift_capture_20261105.json",
+  "saved_pairs": 3,
+  "scope": "Operator visually matched pairs; precision and control mapping not independently verified",
+  "real_span": [
+    0.35164835164835173,
+    91.60439560439559,
+    0.26373626373626635,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "sim_span_deg": [
+    0.3516483516483518,
+    90.60439560439555,
+    0.263736263736261,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "motor_commands_sent": 0
+}

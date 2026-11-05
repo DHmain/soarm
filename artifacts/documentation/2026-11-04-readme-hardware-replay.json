@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-04",
+  "task": "Add simulation-to-real replay usage to README.md",
+  "verification": "README local link targets exist; commands and limitations compared with docs/sim_to_real_replay.md and context/state.json",
+  "local_links_checked": 16,
+  "missing_links": [],
+  "runtime_or_hardware_executed": false
+}

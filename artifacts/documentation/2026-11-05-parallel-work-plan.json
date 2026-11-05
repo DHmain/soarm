@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-05",
+  "document": "PARALLEL_WORK_PLAN.md",
+  "scope": "Planning documentation only; no hardware, collection, training or runtime verification performed",
+  "validation": {
+    "local_links_checked": 7,
+    "missing_links": []
+  },
+  "command_context": "Activated lerobot; Python checked Markdown local targets and parsed updated state JSON"
+}

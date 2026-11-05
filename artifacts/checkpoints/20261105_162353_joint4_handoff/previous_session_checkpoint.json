@@ -1,0 +1,10 @@
+{
+  "status": "paused_by_user",
+  "paused_at": "2026-11-05T12:18:14.456728",
+  "directory": "artifacts/checkpoints/20261105_121814_paused",
+  "summary": "artifacts/checkpoints/20261105_121814_paused/summary.json",
+  "resume_guide": "docs/resume_2026-11-05.md",
+  "next_step": "Affine control mapping validation before any low-speed motor command",
+  "motor_position_commands_sent": 0,
+  "followup": "User resumed work and requested local USB web control; server running with no connected USB detected. Prior paused checkpoint retained as history."
+}

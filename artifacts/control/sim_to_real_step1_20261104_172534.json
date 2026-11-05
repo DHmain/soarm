@@ -1,0 +1,222 @@
+{
+  "checked_at": "2026-11-04T17:25:34.416318",
+  "mode": "step1_read_only",
+  "ports": [
+    {
+      "device": "/dev/ttyACM1",
+      "serial_number": "5B14111556"
+    },
+    {
+      "device": "/dev/ttyACM0",
+      "serial_number": "5B14111663"
+    }
+  ],
+  "motor_commands_sent": 0,
+  "calibration_written": false,
+  "roles": {
+    "follower": {
+      "port": "/dev/ttyACM1",
+      "robot_id": "my_follower_arm",
+      "cache_equals_motor": false,
+      "is_calibrated": false,
+      "cached": {
+        "shoulder_pan": {
+          "id": 1,
+          "drive_mode": 0,
+          "homing_offset": -1831,
+          "range_min": 835,
+          "range_max": 3291
+        },
+        "shoulder_lift": {
+          "id": 2,
+          "drive_mode": 0,
+          "homing_offset": -1468,
+          "range_min": 885,
+          "range_max": 3247
+        },
+        "elbow_flex": {
+          "id": 3,
+          "drive_mode": 0,
+          "homing_offset": -1802,
+          "range_min": 836,
+          "range_max": 3065
+        },
+        "wrist_flex": {
+          "id": 4,
+          "drive_mode": 0,
+          "homing_offset": 1804,
+          "range_min": 881,
+          "range_max": 3219
+        },
+        "wrist_roll": {
+          "id": 5,
+          "drive_mode": 0,
+          "homing_offset": -1345,
+          "range_min": 0,
+          "range_max": 4095
+        },
+        "gripper": {
+          "id": 6,
+          "drive_mode": 0,
+          "homing_offset": 1569,
+          "range_min": 2020,
+          "range_max": 3477
+        }
+      },
+      "motor_readback": {
+        "shoulder_pan": {
+          "id": 1,
+          "drive_mode": 0,
+          "homing_offset": -1853,
+          "range_min": 1706,
+          "range_max": 2420
+        },
+        "shoulder_lift": {
+          "id": 2,
+          "drive_mode": 0,
+          "homing_offset": 1457,
+          "range_min": 2046,
+          "range_max": 4018
+        },
+        "elbow_flex": {
+          "id": 3,
+          "drive_mode": 0,
+          "homing_offset": -795,
+          "range_min": 351,
+          "range_max": 2053
+        },
+        "wrist_flex": {
+          "id": 4,
+          "drive_mode": 0,
+          "homing_offset": -1500,
+          "range_min": 1270,
+          "range_max": 2047
+        },
+        "wrist_roll": {
+          "id": 5,
+          "drive_mode": 0,
+          "homing_offset": -1348,
+          "range_min": 0,
+          "range_max": 4095
+        },
+        "gripper": {
+          "id": 6,
+          "drive_mode": 0,
+          "homing_offset": 1569,
+          "range_min": 2046,
+          "range_max": 2047
+        }
+      },
+      "torque_enabled": {
+        "shoulder_pan": 0,
+        "shoulder_lift": 0,
+        "elbow_flex": 0,
+        "wrist_flex": 0,
+        "wrist_roll": 0,
+        "gripper": 0
+      }
+    },
+    "leader": {
+      "port": "/dev/ttyACM0",
+      "robot_id": "my_leader_arm",
+      "cache_equals_motor": true,
+      "is_calibrated": true,
+      "cached": {
+        "shoulder_pan": {
+          "id": 1,
+          "drive_mode": 0,
+          "homing_offset": -1851,
+          "range_min": 775,
+          "range_max": 3291
+        },
+        "shoulder_lift": {
+          "id": 2,
+          "drive_mode": 0,
+          "homing_offset": -1954,
+          "range_min": 851,
+          "range_max": 3225
+        },
+        "elbow_flex": {
+          "id": 3,
+          "drive_mode": 0,
+          "homing_offset": 1868,
+          "range_min": 797,
+          "range_max": 3089
+        },
+        "wrist_flex": {
+          "id": 4,
+          "drive_mode": 0,
+          "homing_offset": -1684,
+          "range_min": 830,
+          "range_max": 3113
+        },
+        "wrist_roll": {
+          "id": 5,
+          "drive_mode": 0,
+          "homing_offset": 1954,
+          "range_min": 0,
+          "range_max": 4095
+        },
+        "gripper": {
+          "id": 6,
+          "drive_mode": 0,
+          "homing_offset": 1694,
+          "range_min": 2041,
+          "range_max": 3223
+        }
+      },
+      "motor_readback": {
+        "shoulder_pan": {
+          "id": 1,
+          "drive_mode": 0,
+          "homing_offset": -1851,
+          "range_min": 775,
+          "range_max": 3291
+        },
+        "shoulder_lift": {
+          "id": 2,
+          "drive_mode": 0,
+          "homing_offset": -1954,
+          "range_min": 851,
+          "range_max": 3225
+        },
+        "elbow_flex": {
+          "id": 3,
+          "drive_mode": 0,
+          "homing_offset": 1868,
+          "range_min": 797,
+          "range_max": 3089
+        },
+        "wrist_flex": {
+          "id": 4,
+          "drive_mode": 0,
+          "homing_offset": -1684,
+          "range_min": 830,
+          "range_max": 3113
+        },
+        "wrist_roll": {
+          "id": 5,
+          "drive_mode": 0,
+          "homing_offset": 1954,
+          "range_min": 0,
+          "range_max": 4095
+        },
+        "gripper": {
+          "id": 6,
+          "drive_mode": 0,
+          "homing_offset": 1694,
+          "range_min": 2041,
+          "range_max": 3223
+        }
+      },
+      "torque_enabled": {
+        "shoulder_pan": 0,
+        "shoulder_lift": 0,
+        "elbow_flex": 0,
+        "wrist_flex": 0,
+        "wrist_roll": 0,
+        "gripper": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-04",
+  "command": "python scripts/generate_motion.py --episodes 2 --max-attempts 3 --root data/motion/teacher_validation_20261104",
+  "source": "privileged_simulator_teacher",
+  "live_vision_verified": false,
+  "episodes": [
+    {
+      "file": "data/motion/teacher_validation_20261104/episode_000000.npz",
+      "frames": 1260,
+      "duration_s": 42.000000000005365,
+      "max_command_rate_rad_s": 0.5000000000000034
+    },
+    {
+      "file": "data/motion/teacher_validation_20261104/episode_000001.npz",
+      "frames": 1260,
+      "duration_s": 42.000000000005365,
+      "max_command_rate_rad_s": 0.5000000000000034
+    }
+  ],
+  "regression_tests": 29,
+  "regression_log": "artifacts/control/2026-11-04-generator-regression.txt",
+  "successes": 2,
+  "attempts": 2,
+  "min_sigma": 0.030561600735868315,
+  "max_condition": 15.053972388309196,
+  "max_vertical_xy_error_m": 0.0005079453282712877
+}

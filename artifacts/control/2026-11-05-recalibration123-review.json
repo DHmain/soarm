@@ -1,0 +1,28 @@
+{
+  "source": "artifacts/control/recalibration_joints123_20261105.json",
+  "samples": 5,
+  "joint_results": [
+    {
+      "joint": "elbow_flex",
+      "count": 4,
+      "real_values": [
+        -82.5934065934066,
+        -82.94505494505495,
+        7.076923076923077,
+        9.098901098901099
+      ],
+      "sim_deg": [
+        -92.49585109319797,
+        -92.85342340730732,
+        -1.814910995315163,
+        -0.7588701891864335
+      ],
+      "scale": 1.0057203477962928,
+      "offset_sim_deg": -9.426503022220908,
+      "max_fit_residual_deg": 0.49418648865505777,
+      "max_leave_one_out_deg": 0.9887515126912979
+    }
+  ],
+  "scope": "Provisional fitting-data review only; independent validation still required",
+  "motor_commands_sent": 0
+}

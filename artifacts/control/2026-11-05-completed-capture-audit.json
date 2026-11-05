@@ -1,0 +1,11 @@
+{
+  "source": "artifacts/control/elbow_capture_limitsfix_20261105.json",
+  "saved_pairs": 18,
+  "user_report": "3 per joint, some 4",
+  "verification_scope": "File count verified; per-joint classification not stored by capture tool; independent calibration fit not yet performed",
+  "limitations": [
+    "Selected/edited joint IDs absent in existing records",
+    "Historical joint1 file uses different calibration hash; do not merge without coordinate reconciliation"
+  ],
+  "next_action": "Review selected joint per sample, then fit mapping offline and validate on independent poses; no hardware execution"
+}

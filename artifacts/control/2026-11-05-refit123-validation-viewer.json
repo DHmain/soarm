@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-11-05T13:57:34.053298",
+  "mode": "observe_only",
+  "hardware_connected": false,
+  "hardware_was_connected": true,
+  "hardware_control_verified": false,
+  "pipeline": "leader -> guarded follower command -> post-command follower feedback -> coordinate conversion -> MuJoCo follower display",
+  "control_mode": "relative joint changes from activation anchors",
+  "follower_only": true,
+  "check_only": false,
+  "commands_sent": 0,
+  "post_command_feedback_reads": 0,
+  "frames": 9323,
+  "physics_steps": 0,
+  "completed": false,
+  "preflight_passed": true,
+  "mapping_verified": false,
+  "coordinate_interpretation": "display_only_affine_candidate_unverified",
+  "finger_visualization": "bare_fingers_added_pads_hidden_physics_off",
+  "calibration_mismatch": false,
+  "display_candidate": "artifacts/control/2026-11-05-display-mapping-refit123.json",
+  "initial_torque_state": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "pose_pair_file": "artifacts/control/independent_validation_refit123_20261105.json",
+  "last_candidate_warning": "OUTSIDE CAPTURE RANGE: shoulder_lift, elbow_flex MODEL LIMIT: shoulder_lift",
+  "last_follower_state": [
+    -2.7252747252747254,
+    -103.6923076923077,
+    97.53846153846153,
+    37.53846153846154,
+    1.8021978021978022,
+    7.981220657276995
+  ],
+  "last_displayed_qpos_rad": [
+    -0.008105593066181535,
+    -1.775880664069591,
+    1.5599345727504736,
+    0.6572486913498639,
+    -0.01414150783339936,
+    -0.034243552074986486
+  ],
+  "display_mode": "measured_follower_conversion",
+  "saved_pose_pairs": 3,
+  "exit_policy": "Follower retains last goal and torque; leader torque remains disabled if teleoperation was armed",
+  "error": "Interrupted"
+}

@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-05",
+  "command": "PYTHONPATH=src python analytic grid (seed 20261105; recorded in this report)",
+  "scope": "Analytic pinhole geometry fixtures only; exact calibration/heights/keypoints. No detector, image accuracy, CUDA, robot motion or training evidence.",
+  "seed": 20261105,
+  "samples": 1000,
+  "max_xy_calculation_error_m": 1.1443916996305594e-16,
+  "mean_xy_calculation_error_m": 3.555661446312828e-17,
+  "unit_tests_passed": 6,
+  "test_log": "artifacts/perception/2026-11-05-planar-alignment-tests.txt",
+  "limitations": [
+    "P01 gripper visual keypoint estimator absent",
+    "Real intrinsics, distortion correction, extrinsics and keypoint heights unverified",
+    "No controller integration or uncertainty/convergence validation"
+  ],
+  "next_actions": [
+    "Define and implement P01 visually observed grasp-center keypoints",
+    "Validate P02 with independently measured image keypoints and heights",
+    "Integrate guarded front alignment only after perception validation"
+  ]
+}

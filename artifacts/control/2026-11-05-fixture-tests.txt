@@ -1,0 +1,16 @@
+Command: PYTHONPATH=src python -m unittest discover -s tests -p test_fit_display_mapping.py -v
+test_bare_endpoint_replacement_preserves_arms (test_fit_display_mapping.FitDisplayMappingTests.test_bare_endpoint_replacement_preserves_arms) ... ok
+test_display_candidate_cannot_enable_control (test_fit_display_mapping.FitDisplayMappingTests.test_display_candidate_cannot_enable_control) ... ok
+test_display_context_hash_required (test_fit_display_mapping.FitDisplayMappingTests.test_display_context_hash_required) ... ok
+test_display_conversion_and_range_warning (test_fit_display_mapping.FitDisplayMappingTests.test_display_conversion_and_range_warning) ... ok
+test_fixture_compiled_at_base_center (test_fit_display_mapping.FitDisplayMappingTests.test_fixture_compiled_at_base_center) ... ok
+test_missing_samples_and_bad_identity_rejected (test_fit_display_mapping.FitDisplayMappingTests.test_missing_samples_and_bad_identity_rejected) ... ok
+test_mount_diagnostic_is_local_and_preserves_joint_limits (test_fit_display_mapping.FitDisplayMappingTests.test_mount_diagnostic_is_local_and_preserves_joint_limits) ... ok
+test_nonfinite_or_small_span_rejected (test_fit_display_mapping.FitDisplayMappingTests.test_nonfinite_or_small_span_rejected) ... ok
+test_offline_inverse_roundtrip_and_no_extrapolation (test_fit_display_mapping.FitDisplayMappingTests.test_offline_inverse_roundtrip_and_no_extrapolation) ... ok
+test_recovers_scale_offset_and_no_execution_verification (test_fit_display_mapping.FitDisplayMappingTests.test_recovers_scale_offset_and_no_execution_verification) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.751s
+
+OK

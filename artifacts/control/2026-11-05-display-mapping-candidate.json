@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "scope": "display_only_affine_candidate",
+  "verified": false,
+  "formula": "sim_rad = radians(scale * real + offset_sim_deg)",
+  "joints": [
+    {
+      "joint": "shoulder_pan",
+      "count": 3,
+      "real_unit": "deg",
+      "sim_deg_per_real_unit": 1.0000000000000002,
+      "offset_sim_deg": 2.792810004680868,
+      "observed_real_range": [
+        -91.51648351648352,
+        90.98901098901099
+      ],
+      "max_training_residual_deg": 2.842170943040401e-14,
+      "leave_one_out_residual_deg": [
+        -2.220446049250313e-15,
+        1.2789769243681803e-13,
+        1.4210854715202004e-14
+      ],
+      "max_leave_one_out_residual_deg": 1.2789769243681803e-13
+    },
+    {
+      "joint": "shoulder_lift",
+      "count": 3,
+      "real_unit": "deg",
+      "sim_deg_per_real_unit": 0.972718535131204,
+      "offset_sim_deg": 0.0814151048957787,
+      "observed_real_range": [
+        -93.58241758241758,
+        91.20879120879121
+      ],
+      "max_training_residual_deg": 1.2789702678072543,
+      "leave_one_out_residual_deg": [
+        3.9665683382498003,
+        -1.9191246431969757,
+        3.7179723502305393
+      ],
+      "max_leave_one_out_residual_deg": 3.9665683382498003
+    },
+    {
+      "joint": "elbow_flex",
+      "count": 3,
+      "real_unit": "deg",
+      "sim_deg_per_real_unit": 1.0168462682484478,
+      "offset_sim_deg": -9.511053816765717,
+      "observed_real_range": [
+        -79.78021978021978,
+        97.36263736263736
+      ],
+      "max_training_residual_deg": 1.6760462738965958,
+      "leave_one_out_residual_deg": [
+        -2.5141439205955596,
+        5.076152304609238,
+        4.9813176007866105
+      ],
+      "max_leave_one_out_residual_deg": 5.076152304609238
+    },
+    {
+      "joint": "wrist_flex",
+      "count": 3,
+      "real_unit": "deg",
+      "sim_deg_per_real_unit": 1.013560156082145,
+      "offset_sim_deg": -0.3899128311629712,
+      "observed_real_range": [
+        -89.31868131868131,
+        64.35164835164835
+      ],
+      "max_training_residual_deg": 0.5633511917552061,
+      "leave_one_out_residual_deg": [
+        -2.000000000000412,
+        0.8512585812358657,
+        -1.4820717131477323
+      ],
+      "max_leave_one_out_residual_deg": 2.000000000000412
+    },
+    {
+      "joint": "wrist_roll",
+      "count": 3,
+      "real_unit": "deg",
+      "sim_deg_per_real_unit": 0.9957034616301209,
+      "offset_sim_deg": -2.6047033049955237,
+      "observed_real_range": [
+        -136.4835164835165,
+        91.47252747252747
+      ],
+      "max_training_residual_deg": 0.08196473197921783,
+      "leave_one_out_residual_deg": [
+        0.1255302738141122,
+        -0.20067817509249153,
+        -0.3352214212151807
+      ],
+      "max_leave_one_out_residual_deg": 0.3352214212151807
+    },
+    {
+      "joint": "gripper",
+      "count": 3,
+      "real_unit": "gripper_0_100",
+      "sim_deg_per_real_unit": 1.1224517449256888,
+      "offset_sim_deg": -6.8707793443236875,
+      "observed_real_range": [
+        1.5425888665325285,
+        99.26224010731053
+      ],
+      "max_training_residual_deg": 5.771288244802562,
+      "leave_one_out_residual_deg": [
+        -48.55498281786895,
+        9.697666437886,
+        -12.117924528301742
+      ],
+      "max_leave_one_out_residual_deg": 48.55498281786895
+    }
+  ],
+  "calibration_sha256": "2651cc7c35ad71507d501b514e2418cdc53b6a5ef65335e51e4ac94e32e80109",
+  "motor_readback_sha256": "41954f5f7302f7f7b84713b57bfb8097fd4e78b50df2447304b797b8088e4bb4",
+  "limitations": [
+    "Visual alignment only; no independent physical angle reference",
+    "Leave-one-out reuses collected poses; independent validation still required",
+    "No robot commands; not an execution mapping; do not extrapolate observed ranges"
+  ],
+  "source": "artifacts/control/joint_labeled_capture_20261105.json",
+  "source_sha256": "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec"
+}

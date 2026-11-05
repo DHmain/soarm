@@ -1,0 +1,42 @@
+Command: PYTHONPATH=src python -m unittest discover -s tests -p test_web_controller.py -v
+test_demo_transport_executes_saved_pose (test_web_controller.WebControllerTests.test_demo_transport_executes_saved_pose) ... ok
+test_guard_rejection_sends_no_motion_command (test_web_controller.WebControllerTests.test_guard_rejection_sends_no_motion_command) ... ok
+test_move_requires_connection_torque_and_saved_slot (test_web_controller.WebControllerTests.test_move_requires_connection_torque_and_saved_slot) ... ok
+test_moving_arm_and_stale_pose_signature_rejected (test_web_controller.WebControllerTests.test_moving_arm_and_stale_pose_signature_rejected) ... ok
+test_read_failure_does_not_write_goal (test_web_controller.WebControllerTests.test_read_failure_does_not_write_goal) ... ok
+test_save_three_measured_poses_persist_and_never_send_goal (test_web_controller.WebControllerTests.test_save_three_measured_poses_persist_and_never_send_goal) ... ok
+test_startup_does_not_connect_or_enable_torque (test_web_controller.WebControllerTests.test_startup_does_not_connect_or_enable_torque) ... ok
+test_stop_holds_and_preserves_torque (test_web_controller.WebControllerTests.test_stop_holds_and_preserves_torque) ... ok
+test_torque_off_during_preflight_prevents_later_motion_writes (test_web_controller.WebControllerTests.test_torque_off_during_preflight_prevents_later_motion_writes) ... ok
+test_torque_on_sets_current_goal_before_enable_and_off_cancels (test_web_controller.WebControllerTests.test_torque_on_sets_current_goal_before_enable_and_off_cancels) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.057s
+
+OK
+
+Command: PYTHONPATH=src python -m unittest discover -s tests -p test_floor_clearance.py -v
+test_fit_and_padding (test_floor_clearance.FloorClearanceTests.test_fit_and_padding) ... ok
+test_mapping_binding_rejects_changed_candidate (test_floor_clearance.FloorClearanceTests.test_mapping_binding_rejects_changed_candidate) ... ok
+test_reject_collinear_and_bad_padding (test_floor_clearance.FloorClearanceTests.test_reject_collinear_and_bad_padding) ... ok
+test_surface_clearance_rejects_and_does_not_change_target (test_floor_clearance.FloorClearanceTests.test_surface_clearance_rejects_and_does_not_change_target) ... ok
+test_tilt_uses_normal_distance (test_floor_clearance.FloorClearanceTests.test_tilt_uses_normal_distance) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.014s
+
+OK
+
+Command: PYTHONPATH=src python -m unittest discover -s tests -p test_affine_control_mapping.py -v
+test_draft_conversion_matches_display_and_cannot_execute (test_affine_control_mapping.AffineControlTests.test_draft_conversion_matches_display_and_cannot_execute) ... ok
+test_independent_evidence_required_even_if_flag_set (test_affine_control_mapping.AffineControlTests.test_independent_evidence_required_even_if_flag_set) ... ok
+test_independent_pose_evaluation_detects_residual_and_range (test_affine_control_mapping.AffineControlTests.test_independent_pose_evaluation_detects_residual_and_range) ... ok
+test_invalid_scale_rejected (test_affine_control_mapping.AffineControlTests.test_invalid_scale_rejected) ... ok
+test_limits_and_unverified_execution_still_rejected (test_affine_control_mapping.AffineControlTests.test_limits_and_unverified_execution_still_rejected) ... ok
+test_nonunit_scales_roundtrip_with_sign_and_offset (test_affine_control_mapping.AffineControlTests.test_nonunit_scales_roundtrip_with_sign_and_offset) ... ok
+test_whole_pose_refit_preserves_other_joints_and_rejects_heldout (test_affine_control_mapping.AffineControlTests.test_whole_pose_refit_preserves_other_joints_and_rejects_heldout) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.014s
+
+OK

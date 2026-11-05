@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-03",
+  "updated_at": "2026-11-05",
   "document": "docs/vision_training_workflow.md",
   "status": "V05_V06_implemented_waiting_host_gpu_execution",
   "active_phase": "V05",
@@ -24,10 +24,14 @@
         "src/soarm/vision.py",
         "artifacts/training/checked_front.png",
         "artifacts/training/checked_wrist.png",
-        "tests/test_box_cameras.py"
+        "tests/test_box_cameras.py",
+        "artifacts/control/2026-11-05-wrist-right/report.json",
+        "artifacts/sim_to_real/2026-11-05-offline-progress.json"
       ],
       "unresolved": [
-        "Camera placement uses provisional local axes; real calibration remains pending"
+        "Camera placement uses provisional local axes; real calibration remains pending",
+        "2026-11-05 wrist mount corrected from local +Y to -Y following user right-side correction. Historical detector/data/replay verification remains for old left mount; new-view detector and geometry compatibility unverified.",
+        "2026-11-05 offline audit: New isolated bare-finger/mount/table geometry rendered and tested; camera intrinsics/extrinsics remain uncalibrated. Legacy dataset scenes unchanged."
       ]
     },
     {
@@ -40,10 +44,20 @@
       "acceptance_reference": "docs/vision_training_workflow.md#v02",
       "evidence": [
         "src/soarm/box_task.py",
-        "artifacts/training/box-teacher-preflight.json"
+        "artifacts/training/box-teacher-preflight.json",
+        "artifacts/control/2026-11-04-floor-box032-validation.json",
+        "artifacts/control/2026-11-04-pilot50-complete.json",
+        "artifacts/control/2026-11-04-real-start-pose-validation.json",
+        "artifacts/control/2026-11-05-p04/report.json",
+        "artifacts/control/2026-11-05-p04-dual/report.json",
+        "artifacts/sim_to_real/2026-11-05-offline-progress.json",
+        "artifacts/sim_to_real/2026-11-05-zero-padding-workspace-low/report.json"
       ],
       "unresolved": [
-        "Only one initial privileged teacher success; randomized positions/collision margins still require validation"
+        "Standalone floor-cube/aligned-box teacher succeeded 50/50 at X ±1mm. Broad workspace/yaw robustness, camera housing/cable collision modeling and real calibration remain unverified.",
+        "P04 latest operator-adjusted start completed one physical teacher rollout including return on 2026-11-05 after return target fix; broad robustness and camera/cable collision modeling still unverified. Does not verify V05/V06.",
+        "2026-11-05 offline audit: Real-condition teacher trials rejected for floor clearance, grasp/lift failure or calibrated-range IK. No new successful demonstrations admitted.",
+        "2026-11-05 zero-padding review: 2/156 downward endpoints; original x220mm low approach collides with box, x200mm descent/close passes but65mm lift IK rejected by calibrated limits. Zero successful picks/accepted demonstrations; no USB commands. Phase status unchanged."
       ]
     },
     {
@@ -61,7 +75,8 @@
         "artifacts/training/yolo_evaluation_20261103_153323/evaluation.json"
       ],
       "unresolved": [
-        "Verified on limited synthetic held-out scenes only; real imagery and broad scene robustness unverified"
+        "Verified on limited synthetic held-out scenes only; real imagery and broad scene robustness unverified",
+        "2026-11-05 wrist mount corrected from local +Y to -Y following user right-side correction. Historical detector/data/replay verification remains for old left mount; new-view detector and geometry compatibility unverified."
       ]
     },
     {
@@ -78,11 +93,21 @@
         "src/soarm/perception/detector.py",
         "src/soarm/perception/estimate_scene.py",
         "tests/test_perception_geometry.py",
-        "docs/position_estimation.md"
+        "docs/position_estimation.md",
+        "src/soarm/perception/planar_alignment.py",
+        "artifacts/perception/2026-11-05-planar-alignment.json",
+        "src/soarm/perception/front_keypoints.py",
+        "docs/front_keypoints.md",
+        "artifacts/perception/2026-11-05-front-keypoints.json",
+        "artifacts/sim_to_real/2026-11-05-offline-progress.json"
       ],
       "unresolved": [
         "Verification is static RGB-D replay of exact-image official GPU detections; live CUDA inference not run in agent session",
-        "Red/blue color and known upright square geometry priors; no real RGB-only or independent-seed generalization claim"
+        "Red/blue color and known upright square geometry priors; no real RGB-only or independent-seed generalization claim",
+        "New front gripper/object XY geometry analytically tested only; visual grasp-center detection, real calibration and controller integration pending. Existing V04 verified status applies to historical static RGB-D replay only.",
+        "P01 landmark contract and P02 adapter passed synthetic input tests (8 new + 6 geometry). Image keypoint model/dataset and held-out image evaluation remain absent; no new V04 visual verification claimed.",
+        "2026-11-05 wrist mount corrected from local +Y to -Y following user right-side correction. Historical detector/data/replay verification remains for old left mount; new-view detector and geometry compatibility unverified.",
+        "2026-11-05 offline audit: Reference real videos fully decoded but no new detector/position inference; new camera/layout geometry requires fresh validation."
       ]
     },
     {
@@ -118,11 +143,18 @@
         "src/soarm/recording/collect.py",
         "src/soarm/recording/validate_dataset.py",
         "artifacts/control/recorder-api-test.json",
-        "docs/simulation_collection.md"
+        "docs/simulation_collection.md",
+        "artifacts/control/2026-11-04-reference-collection-validation.json",
+        "docs/reference_simulation_collection.md",
+        "artifacts/control/2026-11-05-p04-dual/report.json",
+        "artifacts/sim_to_real/2026-11-05-offline-progress.json",
+        "artifacts/sim_to_real/2026-11-05-zero-padding-workspace-low/report.json"
       ],
       "unresolved": [
-        "Only temporary synthetic serialization/clock test performed; no accepted live-vision action episodes",
-        "Collection requires live 30-scene geometry and 3 live physical-trial gates"
+        "Standalone teacher 50-episode reference-format dataset fully validated; not live-vision V06 acceptance.",
+        "Official CUDA/live position and live physics V05 gates and image-estimate recording contract remain pending/paused.",
+        "2026-11-05 offline audit: Only failed diagnostic NPZ under artifacts; no new live-vision recording contract or accepted episode.",
+        "2026-11-05 zero-padding review: 2/156 downward endpoints; original x220mm low approach collides with box, x200mm descent/close passes but65mm lift IK rejected by calibrated limits. Zero successful picks/accepted demonstrations; no USB commands. Phase status unchanged."
       ]
     },
     {
@@ -168,13 +200,24 @@
     {
       "id": "V10",
       "name": "real_device_transfer",
-      "status": "planned",
+      "status": "implemented_unverified",
       "depends_on": [
         "V09"
       ],
       "acceptance_reference": "docs/vision_training_workflow.md#v10",
-      "evidence": [],
-      "unresolved": []
+      "evidence": [
+        "scripts/replay_sim_on_real.py",
+        "src/soarm/control/replay_hardware.py",
+        "artifacts/control/2026-11-04-hardware-replay-implementation.json",
+        "artifacts/sim_to_real/2026-11-05-offline-progress.json",
+        "artifacts/sim_to_real/2026-11-05-zero-padding-workspace-low/report.json"
+      ],
+      "unresolved": [
+        "Full replay blocked by observed-state joint limit at frame 814 and action/table collision at frame 305.",
+        "Camera calibration and preceding learned-policy evaluation remain pending.",
+        "2026-11-05 offline audit: Joint/gripper visual mapping validation and limited real pan10deg commissioning completed historically; broader policy transfer, bare TCP/contact, wrist range and camera calibration remain pending.",
+        "2026-11-05 zero-padding review: 2/156 downward endpoints; original x220mm low approach collides with box, x200mm descent/close passes but65mm lift IK rejected by calibrated limits. Zero successful picks/accepted demonstrations; no USB commands. Phase status unchanged."
+      ]
     }
   ],
   "notes": [
@@ -186,7 +229,14 @@
     "YOLO11n GPU training completed for 40 epochs; checkpoint hash matches report and 60 test prediction images exist. No robot action episodes or trained ACT policy yet.",
     "V04: 30 static reconstructed scenes passed XY/Z/yaw and safe interior checks; 60 original JPEG hashes matched cached YOLO predictions. Ground truth is evaluator-only. V05 motion and action collection remain pending.",
     "Real user demonstrations located and structurally inspected: ssafy_task/so101_task001_20261103_163858, 10 episodes/5381 frames. Success is user-reported; task label says ball. Simulation task remains cube.",
-    "V05/V06 implemented with fail-closed CUDA gates. Three mechanics-only fixture trials succeeded; recorder API saved/decoded/reloaded temporary synthetic 2x15 frames. Fixture exports are forbidden. No actual simulated vision action dataset yet."
+    "V05/V06 implemented with fail-closed CUDA gates. Three mechanics-only fixture trials succeeded; recorder API saved/decoded/reloaded temporary synthetic 2x15 frames. Fixture exports are forbidden. No actual simulated vision action dataset yet.",
+    "2026-11-04: User requested standalone teacher collection matching so101_task001_20261104_111247 (LeRobot v3, dual 640x480 AV1 at 30Hz). New collector implemented; actual run and validation tracked in context/state.json motion_generator.reference_collection. This is separate from paused V05/V06 live vision acceptance and creates no live-vision training contract.",
+    "2026-11-04: Reference-format recorder collected 841 actual simulation frames per camera; AV1 full decode, reference feature schema, timing, raw state/action equality and LeRobot readback passed (artifacts/control/2026-11-04-reference-collection-validation.json). Outcome was failed/guard-rejected, stored only in rejected/. No successful V06/live-vision milestone or ACT readiness claimed; 32 tests passed.",
+    "2026-11-04: User requested 50 pilot episodes referring to lectures, then specified floor cube and box +3cm. Collected 50/50 actual teacher successes with two 640x480 AV1 cameras at 30Hz; 63,000 frames per camera, 45/5 episode split. Full decode/schema/sync/LeRobot readback, video copy hashes, indexed phase readback and 34 tests passed. Evidence artifacts/control/2026-11-04-pilot50-complete.json. No ACT/YOLO training, live vision or hardware motion claimed.",
+    "2026-11-04: New default simulator starting pose approximates real reference episode-0 observation.state, projected within existing actuator/contact constraints. It differs from exact real values (notably elbow 97.54 -> 88.62 model degrees); physical sign/zero/gripper mapping remains unverified. Guarded elbow preparation avoids direct-approach self-contact. One full physical rollout/1320 frames and 36 tests passed. Legacy --start-pose zero retained; old pilot50 not rewritten. Evidence artifacts/control/2026-11-04-real-start-pose-validation.json",
+    "2026-11-05 P04 latest adjusted initial pose: one 68s privileged teacher episode including full return recorded as dual 640x480 AV1/30Hz, 2040 frames each. Full decode/schema/state/action/timing and LeRobot readback passed. Evidence: artifacts/control/2026-11-05-p04-dual/report.json. V05/V06 live-vision acceptance and ACT readiness unchanged.",
+    "2026-11-05 standalone teacher front moved to user-approved world (-0.04,+0.12,+0.55)m, XY heading +X and 20deg from down retained. Pose/render verified only; old saved detector scene preserved. Evidence: artifacts/control/2026-11-05-front-adjust/report.json",
+    "2026-11-05 USB-free reference audit: 50 episodes/18044 state rows and36088 decoded video frames/100 clips validated. Metadata says ball but sampled images show red cube. Isolated bare-finger/mount model remains unverified for collection: grasp failure and wrist_flex calibration span insufficient (needed~84.91deg vs max64.35deg). No new accepted episodes, YOLO inference or ACT training. Evidence artifacts/sim_to_real/2026-11-05-offline-progress.json"
   ],
   "decisions": {
     "object": "cube",
@@ -194,7 +244,7 @@
       "cube",
       "box"
     ],
-    "front_role": "Detect cube and box; estimate box pose and usable interior from image. No externally supplied box pose at student runtime.",
+    "front_role": "Visually estimate gripper grasp center, cube and box; align gripper/object XY with height correction; box pose remains image-estimated.",
     "wrist_role": "Grasp alignment refinement before vertical descent",
     "policy": "ACT imitation learning; YOLO detection trained separately",
     "ground_truth": "Permitted for explicit teacher, synthetic labels and evaluation only; not student runtime pose inputs",
@@ -247,5 +297,12 @@
     "simulation_collector": "src/soarm/recording/collect.py",
     "simulation_dataset_validation": "src/soarm/recording/validate_dataset.py",
     "collection_launcher": "scripts/collect_simulation.sh"
+  },
+  "standalone_teacher_pilot": {
+    "status": "complete",
+    "episodes": 50,
+    "dataset": "data/episodes/so101_floor_pilot50_20261104/dataset",
+    "evidence": "artifacts/control/2026-11-04-pilot50-complete.json",
+    "scope": "Privileged teacher, floor cube and box X=.32 m, dual 640x480 AV1 at 30 Hz; distinct from paused live-vision V05/V06 acceptance"
   }
 }

@@ -1,0 +1,15 @@
+{
+  "saved_pose_display_passed": true,
+  "values_clipped": false,
+  "physics_steps": 0,
+  "hardware_connected": false,
+  "adjust_mode": true,
+  "qpos_deg": [
+    -5.487409775538919,
+    -99.999469011686,
+    87.83770574434475,
+    67.9063858882417,
+    3.209251807932565,
+    1.3726835964310227
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "checked_at": "2026-11-05T14:18:56.586183",
+  "port": "/dev/ttyACM1",
+  "motor_commands_sent": 0,
+  "candidate": "artifacts/control/2026-11-05-display-mapping-refit123.json",
+  "mode": "read_only_then_offline_audit",
+  "paths": [
+    {
+      "joint": "shoulder_pan",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.77588066 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "shoulder_pan",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.77588066 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "shoulder_lift",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.77588066 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "shoulder_lift",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.77588066 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "elbow_flex",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.77588066 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "elbow_flex",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.77588066 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "wrist_flex",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.77588066 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "wrist_flex",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.77588066 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "wrist_roll",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.77588066 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "wrist_roll",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.77588066 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "gripper",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.77588066 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "gripper",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.77588066 rad outside [-1.74532925, 1.74532925]"
+    }
+  ],
+  "floor_plane": "context/floor_plane_refit123.json",
+  "floor_candidate_binding_checked": true,
+  "calibration_matches_cache": true,
+  "torque": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "operating_mode": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "samples": [
+    [
+      -4.923076923076923,
+      -103.6923076923077,
+      97.18681318681318,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ],
+    [
+      -4.923076923076923,
+      -103.6923076923077,
+      97.18681318681318,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ],
+    [
+      -4.923076923076923,
+      -103.6923076923077,
+      97.18681318681318,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ],
+    [
+      -4.923076923076923,
+      -103.6923076923077,
+      97.18681318681318,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ],
+    [
+      -4.923076923076923,
+      -103.6923076923077,
+      97.18681318681318,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ],
+    [
+      -4.923076923076923,
+      -103.6923076923077,
+      97.18681318681318,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ],
+    [
+      -4.923076923076923,
+      -103.6923076923077,
+      97.18681318681318,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ],
+    [
+      -4.923076923076923,
+      -103.6923076923077,
+      97.18681318681318,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ],
+    [
+      -4.923076923076923,
+      -103.6923076923077,
+      97.18681318681318,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ],
+    [
+      -4.923076923076923,
+      -103.6923076923077,
+      97.18681318681318,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ]
+  ],
+  "max_sample_drift": 0.0,
+  "max_read_seconds": 0.0021545009985857178,
+  "real": [
+    -4.923076923076923,
+    -103.6923076923077,
+    97.18681318681318,
+    57.40659340659341,
+    2.1538461538461537,
+    13.145539906103288
+  ],
+  "sim_deg": [
+    -2.6549421185656112,
+    -101.7504669700775,
+    89.02235092034968,
+    57.795122942168085,
+    -0.46011123379218644,
+    4.613070724413735
+  ],
+  "capture_range_warning": "OUTSIDE CAPTURE RANGE: shoulder_lift, elbow_flex",
+  "current_guard": "rejected",
+  "current_guard_error": "shoulder_lift exceeds model limits: -1.77588066 rad outside [-1.74532925, 1.74532925]",
+  "passing_paths": 0,
+  "limitations": [
+    "Fixture centered assumption; physical scene registration pending",
+    "Display candidate not verified for hardware control",
+    "Snapshot valid only at measured time; no motion executed"
+  ]
+}

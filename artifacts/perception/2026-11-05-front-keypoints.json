@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-05",
+  "task": "P01 landmark contract and P02 adapter",
+  "status": "implemented_contract_tests_passed_detector_not_implemented",
+  "tests_passed": 14,
+  "log": "artifacts/perception/2026-11-05-front-keypoints-tests.txt",
+  "commands": [
+    [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_front_keypoints.py",
+      "-v"
+    ],
+    [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_planar_alignment.py",
+      "-v"
+    ]
+  ],
+  "scope": "Synthetic keypoint input validation and geometry integration only; no image inference or control rollout",
+  "P04": "User reported running; control and scene files untouched",
+  "unresolved": [
+    "No trained visual grasp-center keypoint estimator",
+    "No annotation dataset or held-out image accuracy evaluation",
+    "Real calibration and height validation pending"
+  ]
+}

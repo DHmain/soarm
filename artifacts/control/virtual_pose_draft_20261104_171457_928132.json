@@ -1,0 +1,24 @@
+{
+  "joint_names": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll",
+    "gripper"
+  ],
+  "qpos_rad": [
+    -0.008506905389560669,
+    -1.7453199844999607,
+    1.5330571726367523,
+    1.1851900168796319,
+    0.05601201057400393,
+    0.023957848345838428
+  ],
+  "source": "operator_adjusted_virtual_pose_only",
+  "verified": false,
+  "physical_calibration_verified": false,
+  "physics_validated": false,
+  "hardware_connected": false,
+  "motor_commands_sent": 0
+}

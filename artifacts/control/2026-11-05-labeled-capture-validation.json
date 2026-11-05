@@ -1,0 +1,8 @@
+{
+  "schema_version": 2,
+  "tests_passed": 6,
+  "command": "PYTHONPATH=src python -m unittest discover -s tests -p test_pose_pairs.py -v",
+  "change": "Save selected joint ID/name, edited joints, initial virtual pose and edit delta; per-joint and total counts; reject unedited selection",
+  "motor_commands_sent": 0,
+  "existing_records_preserved": true
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "source": "operator_visual_pose_pairs",
+  "verified": false,
+  "scene_registration_verified": false,
+  "metadata": {
+    "robot_id": "my_follower_arm",
+    "cached_calibration_sha256": "1edcb54503b5ecd5762d3e168d1c0574e9ffa1d414540a2b6dfc919788c048c9",
+    "motor_readback_sha256": "063b6ff89f3156bdb7244d235ad6476a025528b22eea050ae9382842be7bb529",
+    "starting_display_alignment": "context/follower_display_alignment_v3.json"
+  },
+  "paired_joint_samples": [
+    {
+      "captured_at": "2026-11-04T17:35:29.505820",
+      "real_pos": [
+        -29.45054945054945,
+        -102.24175824175825,
+        97.53846153846153,
+        51.16483516483517,
+        -0.3076923076923077,
+        1.7844886753603295
+      ],
+      "sim_rad": [
+        -0.497486787582917,
+        -1.7130985213862193,
+        1.5679637576766385,
+        0.8361241664807678,
+        0.05601201057400393,
+        -0.10694184555373627
+      ],
+      "reference_source": "operator_adjusted_virtual_pose_visually_confirmed",
+      "measurement_precision_verified": false
+    },
+    {
+      "captured_at": "2026-11-04T17:37:23.513904",
+      "real_pos": [
+        -4.571428571428571,
+        -102.24175824175825,
+        97.53846153846153,
+        51.16483516483517,
+        -0.3076923076923077,
+        1.7844886753603295
+      ],
+      "sim_rad": [
+        -0.06326421324059155,
+        -1.7130985213862193,
+        1.5679637576766385,
+        0.8361241664807678,
+        0.05601201057400393,
+        -0.10694184555373627
+      ],
+      "reference_source": "operator_adjusted_virtual_pose_visually_confirmed",
+      "measurement_precision_verified": false
+    }
+  ],
+  "hardware_commands_sent": 0
+}

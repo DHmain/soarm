@@ -1,0 +1,24 @@
+{
+  "action": "user_requested_remove5mm_padding_only",
+  "changes": [
+    {
+      "config": "context/floor_plane.json",
+      "before_padding_m": 0.005,
+      "after_padding_m": 0.0,
+      "plane_offset_unchanged": 0.017979097899070446
+    },
+    {
+      "config": "context/floor_plane_refit123.json",
+      "before_padding_m": 0.005,
+      "after_padding_m": 0.0,
+      "plane_offset_unchanged": 0.014363258933623922
+    }
+  ],
+  "hardware_connected": false,
+  "motor_commands_sent": 0,
+  "verification": {
+    "floor_clearance_tests_passed": 6,
+    "web_controller_tests_passed": 10,
+    "scope": "Zero-padding plane contact accepted; below-plane rejected. Fake-transport web regressions only; no robot/HTTP server started."
+  }
+}

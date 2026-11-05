@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-04",
+  "scope": "Leader -> follower command -> post-command measured follower feedback -> coordinate conversion -> MuJoCo follower display",
+  "status": "implemented_mock_integration_and_offline_checks_passed_hardware_gui_unverified",
+  "tests_command": "python -m unittest discover -s tests",
+  "tests_passed": 54,
+  "tests_log": "artifacts/control/2026-11-04-teleop-feedback-pipeline-final-tests.txt",
+  "mock_integration_checks": [
+    "post-command feedback reaches display, not leader or target",
+    "hold command precedes follower torque enable",
+    "observe mode sends no motor/torque commands",
+    "guard failure sends no goals and disconnects both devices",
+    "check mode does not construct drivers"
+  ],
+  "calibration_file_check": "artifacts/control/2026-11-04-teleop-feedback-preflight.json",
+  "missing_mapping_gate_check": "artifacts/control/2026-11-04-teleop-feedback-mapping-gate.json",
+  "hardware_connected": false,
+  "real_commands_sent": 0,
+  "gui_verified": false,
+  "blockers": [
+    "Measured context/sim_to_real_mapping.json absent",
+    "Actual leader/follower and GUI trial pending"
+  ],
+  "source_sha256": {
+    "src/soarm/control/teleop_mujoco.py": "0df442aee4c37bde482f99f5accb756b780e1f5110d5fd89038346b5e7ef7bdd",
+    "tests/test_teleop_pipeline.py": "bb280494a706791f39c754bea73b027cb9522982333c03d90e700684387b759b",
+    "docs/leader_follower_mujoco.md": "8225578560d988c8348baba3270a9c17ac4d65536947d28d4a196660fbe0590c",
+    "README.md": "81aa12b6167cbfe67a3712bf4d9c16f149b0484c85a533148b940c8fc16bd303"
+  },
+  "local_doc_links_passed": true
+}

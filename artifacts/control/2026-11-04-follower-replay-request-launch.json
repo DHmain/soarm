@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-04",
+  "request_interpretation": "Recorded follower episode replay in MuJoCo",
+  "command": "python -u scripts/replay_real_in_sim.py --episode 0 --loop",
+  "dataset": "so101_task001_20261104_111247",
+  "check_report": "artifacts/control/2026-11-04-follower-replay-request-check.json",
+  "viewer_session": 49215,
+  "hardware_connected": false,
+  "motor_commands_sent": 0,
+  "mode": "recorded observation.state animation; no physics integration",
+  "current_initial_display_alignment_applied": false,
+  "physical_mapping_verified": false
+}

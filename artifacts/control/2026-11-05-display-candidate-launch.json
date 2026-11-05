@@ -1,0 +1,13 @@
+{
+  "status": "display_candidate_gui_launched_feedback_loop_running",
+  "candidate": "artifacts/control/2026-11-05-display-mapping-candidate.json",
+  "command": "python -u scripts/teleop_mujoco.py --follower-only --follower-port /dev/ttyACM1 --follower-id my_follower_arm --display-candidate artifacts/control/2026-11-05-display-mapping-candidate.json --report artifacts/control/2026-11-05-affine-preview-viewer.json",
+  "observed_stdout": "Follower feedback mirror ready",
+  "calibration_checks": "Current file hash and live motor readback digest matched candidate before viewer launch; all follower torque registers were OFF",
+  "tests_passed": 16,
+  "tests": "artifacts/control/2026-11-05-display-candidate-tests.txt",
+  "scope": "Measured real joints mapped to simulated display only; no physics or motor commands. Visual alignment and independent validation pending.",
+  "previous_viewer_issue": "Previous capture viewer report records Present_Position no-status-packet failure; new connection passed startup checks",
+  "motor_commands_sent": 0,
+  "report_pending_close": "artifacts/control/2026-11-05-affine-preview-viewer.json"
+}

@@ -1,0 +1,18 @@
+{
+  "created_at": "2026-11-04T15:46:38.656728",
+  "mode": "observe_only",
+  "hardware_connected": false,
+  "hardware_was_connected": false,
+  "hardware_control_verified": false,
+  "pipeline": "leader -> guarded follower command -> post-command follower feedback -> coordinate conversion -> MuJoCo follower display",
+  "control_mode": "relative joint changes from activation anchors",
+  "check_only": true,
+  "commands_sent": 0,
+  "post_command_feedback_reads": 0,
+  "frames": 0,
+  "physics_steps": 0,
+  "completed": true,
+  "preflight_passed": true,
+  "mapping_verified": false,
+  "coordinate_interpretation": "approximate_degrees_gripper_100deg"
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-04",
+  "status": "independent_pose_measurement_viewer_ready_waiting_operator",
+  "scope": "read_only_follower_manual_virtual_reference_alignment",
+  "observed_stdout": "Follower feedback mirror ready. SPACE arm/pause (--execute only). Close window to stop.",
+  "calibration_match_gate_passed": true,
+  "follower_torque_off_gate_passed": true,
+  "motor_commands_sent": 0,
+  "torque_or_calibration_modified": false,
+  "source_alignment": "context/follower_display_alignment_v2.json",
+  "output": "artifacts/control/2026-11-04-independent-pose-pairs.json",
+  "saved_pairs_at_inspection": 0,
+  "tests_passed": 62,
+  "tests_log": "artifacts/control/2026-11-04-pose-pairs-tests.txt",
+  "viewer_session": 38664,
+  "operator_visual_estimate_precision_verified": false,
+  "actual_full_range_mapping_verified": false,
+  "pending": "User physically places arm at independent poses and visually matches virtual joints before Enter"
+}

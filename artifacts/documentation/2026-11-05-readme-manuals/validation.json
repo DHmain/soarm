@@ -1,0 +1,1132 @@
+{
+  "scope": "Documentation links, inventory, fenced syntax and safe CLI help only; no physics/training/USB/server run",
+  "links": [
+    {
+      "document": "README.md",
+      "target": "context/state.json",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "context/training_plan.json",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "artifacts/control/2026-11-04-pilot50-complete.json",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "artifacts/control/2026-11-05-p04-dual/report.json",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "scripts/README.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "src/README.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "RESUME.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "scripts/README.md#3-권장-첫-실행-모델--초기자세--물리-동작",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "src/README.md#8-sim_to_real-실물-조건-오프라인-분석",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/resume_joint4_2026-11-05.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/motion_generator.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/zero_padding_review_2026-11-05.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "scripts/README.md#4-두-영상까지-기록하기",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/vision_training_workflow.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "src/README.md#6-training-데이터-생성yoloact",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/resume_joint4_2026-11-05.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/zero_padding_review_2026-11-05.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/sim_to_real_offline_report_2026-11-05.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/vision_training_workflow.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/training_commands.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/simulation_collection.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/motion_generator.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/reference_simulation_collection.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/position_estimation.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/front_keypoints.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/real_data_animation.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/affine_control_mapping.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/floor_clearance.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/leader_follower_mujoco.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/display_candidate_preview.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/sim_to_real_replay.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/follower_web_controller.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "FOLLOWER_WEB_GUIDE.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/preflight.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/camera.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "src/README.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "scripts/README.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "RESUME.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "AGENTS.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "target": "PARALLEL_WORK_PLAN.md",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "../scripts/README.md",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "../context/state.json",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "../docs/resume_joint4_2026-11-05.md",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/pick_place.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/box_task.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/vision.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/progress.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/perception/detector.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/perception/geometry.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/perception/observer.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/perception/estimate_scene.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/perception/validate_positions.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/perception/planar_alignment.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/perception/front_keypoints.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "../docs/front_keypoints.md",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "../docs/position_estimation.md",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/vision_expert.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/validate_vision.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/check_mechanics.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/initial_transition.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/teleop_mujoco.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/replay_hardware.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/display_alignment.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/pose_pairs.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/fit_display_mapping.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/refit_whole_pose.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/control_mapping_draft.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/validate_mapping_poses.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/audit_display_mapping.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/floor_probe.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/floor_clearance.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/check_current_pose.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/preview_slow_motion.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/short_motor_test.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/web_controller.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/web_server.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/control/web/",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "../scripts/README.md",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "../docs/sim_to_real_replay.md",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/recording/generate_motion.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/recording/collect_reference.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/recording/reference_episode.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/recording/collect_pilot.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/recording/collect.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/recording/episode.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/recording/validate_dataset.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/recording/check_api.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/recording/initial_pose.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/recording/initial_pose_viewer.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/recording/camera_mount.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/recording/replay_real.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "../scripts/README.md",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "../docs/simulation_collection.md",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/training/common.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/training/prepare_detection.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/training/validate_detection.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/training/train_yolo.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/training/evaluate_yolo.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/training/train_act.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "../docs/training_commands.md",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/sim_to_real/reference_audit.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/sim_to_real/adapted_teacher.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/sim_to_real/validate_adapted_scene.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "soarm/sim_to_real/review_workspace.py",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "../docs/zero_padding_review_2026-11-05.md",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "../docs/floor_clearance.md",
+      "passed": true
+    },
+    {
+      "document": "src/README.md",
+      "target": "../FOLLOWER_WEB_GUIDE.md",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "../src/README.md",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "../context/state.json",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "../src/README.md",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "../RESUME.md",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "inspect_robot.py",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "control_robot.py",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "check_control_headless.py",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "preflight_pick_place.py",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "preview_scene.py",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "show_initial_pose.py",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "generate_motion.py",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "collect_reference_sim.py",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "collect_pilot_sim.py",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "replay_real_in_sim.py",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "replay_sim_on_real.py",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "follower_web.py",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "teleop_mujoco.py",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "check_training_environment.py",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "install_yolo_runtime.py",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "prepare_detection_data.py",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "validate_detection_data.py",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "train_yolo_sim.py",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "../src/README.md",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "../docs/sim_to_real_replay.md",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "../docs/leader_follower_mujoco.md",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "../src/README.md",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "../docs/training_commands.md",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "setup_training_environment.sh",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "train_simulation.sh",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "../docs/training_commands.md",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "collect_simulation.sh",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "../RESUME.md",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "../FOLLOWER_WEB_GUIDE.md",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "../src/README.md",
+      "passed": true
+    },
+    {
+      "document": "scripts/README.md",
+      "target": "../docs/resume_joint4_2026-11-05.md",
+      "passed": true
+    },
+    {
+      "document": "RESUME.md",
+      "target": "README.md",
+      "passed": true
+    },
+    {
+      "document": "RESUME.md",
+      "target": "docs/resume_joint4_2026-11-05.md",
+      "passed": true
+    },
+    {
+      "document": "RESUME.md",
+      "target": "docs/resume_2026-11-04.md",
+      "passed": true
+    },
+    {
+      "document": "RESUME.md",
+      "target": "docs/simulation_collection.md",
+      "passed": true
+    },
+    {
+      "document": "RESUME.md",
+      "target": "docs/training_commands.md",
+      "passed": true
+    },
+    {
+      "document": "docs/resume_joint4_2026-11-05.md",
+      "target": "../README.md",
+      "passed": true
+    },
+    {
+      "document": "docs/resume_joint4_2026-11-05.md",
+      "target": "../src/README.md",
+      "passed": true
+    },
+    {
+      "document": "docs/resume_joint4_2026-11-05.md",
+      "target": "../scripts/README.md",
+      "passed": true
+    },
+    {
+      "document": "docs/resume_joint4_2026-11-05.md",
+      "target": "zero_padding_review_2026-11-05.md",
+      "passed": true
+    },
+    {
+      "document": "docs/resume_joint4_2026-11-05.md",
+      "target": "sim_to_real_offline_report_2026-11-05.md",
+      "passed": true
+    }
+  ],
+  "code_blocks": [
+    {
+      "document": "README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "src/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "src/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "src/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "src/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "src/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "src/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "src/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "src/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "src/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "src/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "src/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "src/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "src/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "src/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "src/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "scripts/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "scripts/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "scripts/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "scripts/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "scripts/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "scripts/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "scripts/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "scripts/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "scripts/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "scripts/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "scripts/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "scripts/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "document": "scripts/README.md",
+      "language": "bash",
+      "passed": true,
+      "error": ""
+    }
+  ],
+  "cli_help": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "soarm.sim_to_real.validate_adapted_scene",
+        "--help"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.79,
+      "help_output": "usage: validate_adapted_scene.py [-h] --output OUTPUT\n                                 [--start-pose {measured,real,zero}]\n                                 [--render-only]\n\nRender and physically test an isolated bare-finger/mount teacher variant.\n\noptions:\n  -h, --help            show this help message and exit\n  --output OUTPUT\n  --start-pose {measured,real,zero}\n  --render-only\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "soarm.sim_to_real.review_workspace",
+        "--help"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.82,
+      "help_output": "usage: review_workspace.py [-h] --output OUTPUT\n\nOffline bounded workspace search and guarded pick probes; never hardware IO.\nEndpoint feasibility is reported separately from physical guarded motion. Cube\nrelocation is reset-only and diagnostic, never an admitted demonstration.\n\noptions:\n  -h, --help       show this help message and exit\n  --output OUTPUT\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "soarm.sim_to_real.reference_audit",
+        "--help"
+      ],
+      "returncode": 0,
+      "elapsed_s": 1.0,
+      "help_output": "usage: reference_audit.py [-h] [--dataset DATASET] --output OUTPUT\n\nRead-only reference audit; never connects USB or changes recorded data.\n\noptions:\n  -h, --help         show this help message and exit\n  --dataset DATASET\n  --output OUTPUT\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "soarm.control.control_mapping_draft",
+        "--help"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.87,
+      "help_output": "usage: control_mapping_draft.py [-h] --candidate CANDIDATE --output OUTPUT\n                                [--robot-id ROBOT_ID]\n\nConvert a display candidate into an UNVERIFIED hardware mapping draft offline.\n\noptions:\n  -h, --help            show this help message and exit\n  --candidate CANDIDATE\n  --output OUTPUT\n  --robot-id ROBOT_ID\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "soarm.control.audit_display_mapping",
+        "--help"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.85,
+      "help_output": "usage: audit_display_mapping.py [-h] --candidate CANDIDATE --pairs PAIRS\n                                --output OUTPUT\n                                [--mount-height-m MOUNT_HEIGHT_M]\n                                [--bare-fingers]\n                                [--fixture-xy-m FIXTURE_XY_M FIXTURE_XY_M]\n\nOffline inverse/guard diagnostics only. Never imports or commands hardware.\n\noptions:\n  -h, --help            show this help message and exit\n  --candidate CANDIDATE\n  --pairs PAIRS\n  --output OUTPUT\n  --mount-height-m MOUNT_HEIGHT_M\n  --bare-fingers\n  --fixture-xy-m FIXTURE_XY_M FIXTURE_XY_M\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "soarm.control.validate_mapping_poses",
+        "--help"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.86,
+      "help_output": "usage: validate_mapping_poses.py [-h] --mapping MAPPING --poses POSES --output\n                                 OUTPUT\n\nEvaluate held-out visual poses without refitting or enabling hardware.\n\noptions:\n  -h, --help         show this help message and exit\n  --mapping MAPPING\n  --poses POSES\n  --output OUTPUT\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "soarm.training.train_act",
+        "--help"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.06,
+      "help_output": "usage: train_act.py [-h] --root ROOT --repo-id REPO_ID [--steps STEPS]\n                    [--batch BATCH] [--chunk-size CHUNK_SIZE] [--seed SEED]\n                    [--run-name RUN_NAME]\n\nGPU-only ACT offline training on a validated local dual-camera LeRobotDataset.\nRequires action episodes from a separately validated vision-driven collector.\nIt does not generate episodes, execute a policy, or move any hardware.\n\noptions:\n  -h, --help            show this help message and exit\n  --root ROOT           Existing local LeRobot action dataset, NOT the YOLO\n                        image directory\n  --repo-id REPO_ID     Local dataset identity written by the collector\n  --steps STEPS\n  --batch BATCH\n  --chunk-size CHUNK_SIZE\n  --seed SEED\n  --run-name RUN_NAME\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "soarm.training.train_yolo",
+        "--help"
+      ],
+      "returncode": 0,
+      "elapsed_s": 1.8,
+      "help_output": "usage: train_yolo.py [-h] [--epochs EPOCHS] [--batch BATCH] [--data DATA]\n                     [--model MODEL] [--run-name RUN_NAME]\n\nGPU-only official Ultralytics training on generated cube/box data.\n\noptions:\n  -h, --help           show this help message and exit\n  --epochs EPOCHS\n  --batch BATCH\n  --data DATA\n  --model MODEL        Official pretrained checkpoint; YAML may be used for\n                       explicit from-scratch training\n  --run-name RUN_NAME\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "soarm.perception.estimate_scene",
+        "--help"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.2,
+      "help_output": "usage: estimate_scene.py [-h] [--weights WEIGHTS]\n                         [--camera {front,wrist,both}]\n                         [--pose {initial,approach}] [--confidence CONFIDENCE]\n\nLive CUDA YOLO + simulated RGB-D position estimate in a static scene. No robot\nrollout.\n\noptions:\n  -h, --help            show this help message and exit\n  --weights WEIGHTS\n  --camera {front,wrist,both}\n  --pose {initial,approach}\n  --confidence CONFIDENCE\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "scripts/generate_motion.py",
+        "--help"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.74,
+      "help_output": "usage: generate_motion.py [-h] [--episodes EPISODES]\n                          [--max-attempts MAX_ATTEMPTS] [--seed SEED]\n                          [--box-xy X Y] [--start-pose {real,zero}]\n                          [--start-pan-deg START_PAN_DEG] [--viewer]\n                          [--view {free,front}] [--jitter-mm JITTER_MM]\n                          [--root ROOT]\n\nStandalone privileged MuJoCo teacher episodes; no vision gates or hardware IO.\n\noptions:\n  -h, --help            show this help message and exit\n  --episodes EPISODES\n  --max-attempts MAX_ATTEMPTS\n  --seed SEED\n  --box-xy X Y          Box centre in world metres; support moves with box\n  --start-pose {real,zero}\n                        Approximate real episode-0 pose, or legacy zero\n                        arm/open gripper\n  --start-pan-deg START_PAN_DEG\n                        Optional override of initial shoulder pan in degrees\n  --viewer              Watch collection in MuJoCo; press Space in the window\n                        to start\n  --view {free,front}   Viewer starts in free orbit or measured front camera\n                        view\n  --jitter-mm JITTER_MM\n                        Cube X randomization along the aligned row (0–2 mm); Y\n                        stays zero\n  --root ROOT\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "scripts/collect_reference_sim.py",
+        "--help"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.59,
+      "help_output": "usage: collect_reference_sim.py [-h] [--reference REFERENCE] [--root ROOT]\n                                [--repo-id REPO_ID] [--episodes EPISODES]\n                                [--max-attempts MAX_ATTEMPTS] [--seed SEED]\n                                [--box-xy BOX_XY BOX_XY]\n                                [--start-pose {real,zero}]\n                                [--start-pan-deg START_PAN_DEG]\n                                [--jitter-mm JITTER_MM] [--viewer]\n                                [--view {free,front}]\n\nCollect actual MuJoCo movements and two videos in the user's LeRobot v3\nformat.\n\noptions:\n  -h, --help            show this help message and exit\n  --reference REFERENCE\n  --root ROOT\n  --repo-id REPO_ID\n  --episodes EPISODES   Requested successful episodes\n  --max-attempts MAX_ATTEMPTS\n  --seed SEED\n  --box-xy BOX_XY BOX_XY\n  --start-pose {real,zero}\n  --start-pan-deg START_PAN_DEG\n  --jitter-mm JITTER_MM\n  --viewer\n  --view {free,front}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "scripts/collect_pilot_sim.py",
+        "--help"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.15,
+      "help_output": "usage: collect_pilot_sim.py [-h] [--episodes EPISODES]\n                            [--max-attempts MAX_ATTEMPTS] [--workers WORKERS]\n                            [--seed SEED] [--start-pose {real,zero}] --root\n                            ROOT [--reference REFERENCE]\n\nCollect a successful dual-camera pilot batch using isolated simulator\nprocesses.\n\noptions:\n  -h, --help            show this help message and exit\n  --episodes EPISODES\n  --max-attempts MAX_ATTEMPTS\n  --workers WORKERS\n  --seed SEED\n  --start-pose {real,zero}\n  --root ROOT\n  --reference REFERENCE\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "scripts/replay_real_in_sim.py",
+        "--help"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.7,
+      "help_output": "usage: replay_real_in_sim.py [-h] [--dataset DATASET] [--episode EPISODE]\n                             [--speed SPEED] [--camera {free,front,wrist}]\n                             [--arm-units {degrees,radians}]\n                             [--gripper-open-deg GRIPPER_OPEN_DEG] [--loop]\n                             [--check] [--report REPORT]\n\nRecorded-state animation only: no physics stepping, actions, or hardware IO.\n\noptions:\n  -h, --help            show this help message and exit\n  --dataset DATASET\n  --episode EPISODE\n  --speed SPEED\n  --camera {free,front,wrist}\n  --arm-units {degrees,radians}\n  --gripper-open-deg GRIPPER_OPEN_DEG\n  --loop\n  --check               Verify all animation frames without opening a window\n  --report REPORT\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "scripts/follower_web.py",
+        "--help"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.73,
+      "help_output": "usage: follower_web.py [-h] [--port PORT] [--demo]\n\nLoopback-only follower controller HTTP server; no hardware on startup.\n\noptions:\n  -h, --help   show this help message and exit\n  --port PORT\n  --demo       No hardware; separate pose file\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "scripts/show_initial_pose.py",
+        "--help"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.7,
+      "help_output": "usage: show_initial_pose.py [-h] [--profile PROFILE] [--check] [--adjust]\n\nDisplay saved follower reference and separately projected physics start. No\nhardware IO.\n\noptions:\n  -h, --help         show this help message and exit\n  --profile PROFILE\n  --check            Validate saved pose display without opening GUI\n  --adjust           Edit virtual pose only: 1..6 joint, Q/E +/-0.5deg, ENTER\n                     save draft\n",
+      "stderr": ""
+    }
+  ],
+  "coverage": {
+    "docs_missing": [],
+    "src_missing": [],
+    "scripts_missing": []
+  },
+  "errors": [],
+  "created_at": "2026-11-05T17:04:56.162852",
+  "command_context": "Activated lerobot; checked local Markdown links/anchors and source inventory, bash -n/Python AST for fenced examples,15 safe subprocess --help calls; no test suite or task execution",
+  "documents_sha256": {
+    "README.md": "5dda687235d9a11914ecd9d0e4f1dc3ffea793322b8b269a3f840d074b4aca9b",
+    "src/README.md": "237f37bed57ecf975dbd9438ad7eecb6f141b50997694739e3a5f1af0fe6a0b6",
+    "scripts/README.md": "93c1ff6d3452fa7b1924975dab11e90cf96937a8a8129bf66975893ebca698ca",
+    "RESUME.md": "1f849362e897439c3e748244f2ad942db357fd3dd5966954422374b629ff49a9",
+    "docs/resume_joint4_2026-11-05.md": "02ebe7b2fb5dd7b88675f85eeee1b982de0be2a741956cdb4f9557cef47bc3f0"
+  }
+}

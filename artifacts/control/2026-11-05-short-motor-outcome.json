@@ -1,0 +1,31 @@
+{
+  "report": "artifacts/control/short_motor_test_20261105_142807.json",
+  "completed": true,
+  "motor_commands_sent": 241,
+  "measured_span_deg": [
+    0.08762103381691616,
+    0.3441376002402236,
+    0.17765820739787985,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "peak_from_initial_deg": [
+    0.08762103381691616,
+    0.3441376002402236,
+    0.17765820739787985,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "final_target_error_deg": [
+    0.08762103381691616,
+    0.3441376002402236,
+    0.17765820739787985,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "torque": "ON retained at last goal; not disabled",
+  "scope": "Actual goal writes and measured feedback observed; small motion affected by resolution/deadband; not general replay verification"
+}

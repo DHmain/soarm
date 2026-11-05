@@ -1,0 +1,8 @@
+{
+  "cause": "Unselected shoulder_lift at -101.054 deg below -100 deg blocked elbow editing",
+  "change": "Allow independent virtual edit and monotonic recovery of out-of-range selected joint; forbid saving any out-of-range posture; identify offending joints",
+  "tests_passed": 5,
+  "command": "PYTHONPATH=src python -m unittest discover -s tests -p test_pose_pairs.py -v",
+  "scope": "Read-only virtual pose editing only; hardware motion guards and limits unchanged",
+  "evidence": "artifacts/control/2026-11-05-fkeys-capture-viewer.json"
+}

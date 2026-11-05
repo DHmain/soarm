@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-04",
+  "calibration_sync": "artifacts/control/sim_to_real_step1_sync_20261104_172628.json",
+  "calibration_reconnect_passed": true,
+  "torque_off": true,
+  "position_commands_sent": 0,
+  "user_confirmed_physical_initial_pose_ready": true,
+  "new_initial_alignment": "context/follower_display_alignment_v3.json",
+  "target_profile": "context/simulation_start_pose.json",
+  "stationary_sample_count": 10,
+  "initial_anchor_error_rad": 0.0,
+  "measurement_viewer_session": 38027,
+  "observed_stdout": [
+    "Initial-pose display alignment saved: context/follower_display_alignment_v3.json",
+    "Follower feedback mirror ready. SPACE arm/pause (--execute only). Close window to stop."
+  ],
+  "independent_pair_output": "artifacts/control/2026-11-04-sequential-independent-pose-pairs.json",
+  "current_independent_pairs": 0,
+  "full_mapping_verified": false,
+  "tests_passed": 62,
+  "test_log": "artifacts/control/2026-11-04-sequential-preparation-tests.txt"
+}

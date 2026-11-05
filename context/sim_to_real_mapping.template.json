@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "robot_id": "my_follower_arm",
+  "verified": false,
+  "calibration_sha256": null,
+  "evidence_file": null,
+  "arm_sign": [1, 1, 1, 1, 1],
+  "arm_offset_deg": [null, null, null, null, null],
+  "real_min": [null, null, null, null, null, null],
+  "real_max": [null, null, null, null, null, null],
+  "gripper_sim_closed_open_rad": [0.0, 0.8],
+  "gripper_real_closed_open": [null, null],
+  "note": "Draft only. Signs, zeros, limits and aperture endpoints must be measured. Do not mark verified using simulator fixtures."
+}

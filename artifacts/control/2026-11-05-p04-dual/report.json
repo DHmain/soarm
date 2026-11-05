@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-05",
+  "task": "P04 dual-camera latest-start validation",
+  "status": "one_teacher_episode_physics_and_serialization_verified",
+  "command": "MUJOCO_GL=egl python -u scripts/collect_reference_sim.py --episodes 1 --max-attempts 1 --seed 20261105 --start-pose real --repo-id local/p04_latest_start_dual --root data/episodes/p04_latest_start_dual_20261105",
+  "manifest": "data/episodes/p04_latest_start_dual_20261105/collection_manifest.json",
+  "dataset": "data/episodes/p04_latest_start_dual_20261105/accepted",
+  "validation_report": "data/episodes/p04_latest_start_dual_20261105/accepted/validation_report.json",
+  "console": "artifacts/control/2026-11-05-p04-dual/collection.log",
+  "source": "privileged_simulator_teacher",
+  "counts": {
+    "accepted": 1,
+    "rejected": 0
+  },
+  "physics": {
+    "success": true,
+    "return_completed": true,
+    "collision_checks": 34001,
+    "max_vertical_xy_error_m": 0.001562151895295002,
+    "min_sigma": 0.017972920780115524,
+    "max_condition": 21.214109762967833
+  },
+  "recording": {
+    "frames": 2040,
+    "held_action_steps": 34000,
+    "max_sampling_quantization_s": 0.001333333365543865
+  },
+  "validation": {
+    "passed": true,
+    "reference": "so101_task001_20261104_111247",
+    "frames": 2040,
+    "episodes": 1,
+    "fps": 30,
+    "videos": {
+      "front": {
+        "frames": 2040,
+        "codec": "av1",
+        "max_rgb_mean_error": 1.1825748697916652
+      },
+      "wrist": {
+        "frames": 2040,
+        "codec": "av1",
+        "max_rgb_mean_error": 1.6618033854166683
+      }
+    },
+    "schema_matches_reference": true,
+    "units": "MuJoCo radians, not verified real-motor calibration",
+    "scope": "Serialization/synchronization only; success is separately recorded in collection manifest"
+  },
+  "initial_pose": {
+    "mode": "real_reference_approximation",
+    "profile": "context/simulation_start_pose.json",
+    "profile_sha256": "87286de6fe76bda71ff1b1c4d7322ab8cd6212458abf7c0e27c44dc6018a113e",
+    "source_dataset": null,
+    "source_episode": null,
+    "source_raw": null,
+    "difference_deg": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "physical_calibration_verified": false,
+    "source_reference": "artifacts/control/virtual_pose_draft_20261104_171806_597328.json",
+    "source_kind": "operator_adjusted_virtual_pose_only",
+    "qpos_rad": [
+      -0.017233551649532317,
+      -1.7453199844999607,
+      1.5679637576766385,
+      0.8361241664807678,
+      0.05601201057400393,
+      -0.10694184555373627
+    ]
+  },
+  "tests": {
+    "passed": 7,
+    "command": "python -m unittest discover -s tests -p test_reference_recording.py",
+    "log": "artifacts/control/2026-11-05-p04-dual/recorder-tests.log"
+  },
+  "visual_review": {
+    "image": "artifacts/control/2026-11-05-p04-dual/review.png",
+    "frames_each_camera": [
+      0,
+      300,
+      900,
+      1200,
+      2039
+    ],
+    "scope": "Five paired decoded samples inspected; not exhaustive behavioral review",
+    "observed": "Final front sample shows cube in box and arm returned; wrist view changes with arm and has occlusion"
+  },
+  "videos_sha256": {
+    "data/episodes/p04_latest_start_dual_20261105/accepted/videos/observation.images.front/chunk-000/file-000.mp4": "b751123a73f95552e00816aec53c9c4191e564a98430a1c6ee2665b51e722d7c",
+    "data/episodes/p04_latest_start_dual_20261105/accepted/videos/observation.images.wrist/chunk-000/file-000.mp4": "eb6c56ef35d40381e0e766dae0713ad80514410f19d16dcdbfbce5d6164416ee"
+  },
+  "limitations": [
+    "One fixed-layout privileged teacher episode only",
+    "No live vision, P01/P02/P03 integration, GUI or hardware verification",
+    "V05/V06 live-vision gates and ACT training contract remain pending",
+    "Camera housing/cable collisions unmodeled"
+  ]
+}

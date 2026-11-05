@@ -1,0 +1,37 @@
+{
+  "paused_at": "2026-11-05T12:18:14.456728",
+  "status": "paused_by_user",
+  "latest_request_before_pause": "Proceed through short low-speed hardware movement",
+  "actual_low_speed_motion_executed": false,
+  "motor_position_commands_sent_this_sequence": 0,
+  "hardware_torque_writes_this_sequence": 0,
+  "completed": [
+    "18 labeled visual captures: 3 for each joint",
+    "All joints real-to-sim display follow user-confirmed",
+    "Bare-finger closed/open endpoint captures and display fit; user confirmed intermediate following",
+    "100x100x10mm centered mounting fixture modeled offline",
+    "Four tabletop contact samples fitted; 5mm normal clearance rejects endpoints and sampled paths",
+    "Last read-only current pose and 12 hypothetical +/-0.5deg return paths passed with floor guard"
+  ],
+  "latest_pose_check": "artifacts/control/current_pose_recheck_20261105_121608.json",
+  "candidate": "artifacts/control/2026-11-05-display-mapping-bare-gripper.json",
+  "arm_captures": "artifacts/control/joint_labeled_capture_20261105.json",
+  "gripper_captures": "artifacts/control/gripper_bare_endpoints_20261105.json",
+  "floor_captures": "artifacts/control/floor_contact_20261105.json",
+  "floor_config": "context/floor_plane.json",
+  "execution_blockers": [
+    "Display affine candidate remains unverified for hardware control",
+    "Existing hardware JointMapping supports sign/offset, not fitted nonunit scales",
+    "Independent mapping accuracy and physical scene registration pending",
+    "Floor plane tilt may include kinematic bias; mounting fixture XY centering assumed"
+  ],
+  "next_actions": [
+    "Read current state, this checkpoint and docs/resume_2026-11-05.md",
+    "Do not start hardware, collection or training until explicit resume",
+    "On resume reidentify follower USB serial 5B14111556, read calibration/torque/current posture; stale pose checks are not live approval",
+    "Complete separate affine control mapping support and independent validation without weakening guards",
+    "Recheck current posture and full short path including captured-plane 5mm margin before any motor goal/torque command"
+  ],
+  "last_user_authorization": "Short low-speed physical movement requested, now superseded by explicit pause",
+  "note": "No new motor motion runner implemented in interrupted turn; do not assume low-speed hardware work completed. Prior GUI processes exited with GL/serial errors; no currently healthy viewer claimed."
+}

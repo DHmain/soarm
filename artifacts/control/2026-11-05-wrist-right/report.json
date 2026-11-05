@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-05",
+  "status": "right_side_mount_rendered_kinematics_verified_only",
+  "local_position_m": [
+    0.0161,
+    -0.0464,
+    0.0
+  ],
+  "local_quaternion_wxyz": [
+    0.9847251720950538,
+    0.15303359394341098,
+    0.08206344333385607,
+    -0.012753267633072345
+  ],
+  "attached_body": "gripper",
+  "servo": 5,
+  "joint": "wrist_roll",
+  "fovy_deg": 60,
+  "source": "User corrected physical mount to right of gripper; local Y sign flipped; distances/tilt remain estimates",
+  "render_reference": "data/episodes/p04_latest_start_dual_20261105/accepted/simulation/episode_000000.npz",
+  "render_scope": "Forward-kinematic replay of two saved poses; no new physics rollout or detector inference",
+  "poses": [
+    {
+      "reference_frame": 0,
+      "gripper_world": [
+        0.13368271315028832,
+        0.0014568843207795681,
+        0.11614473049872623
+      ],
+      "camera_world": [
+        0.1445422648972219,
+        -0.044643522420298225,
+        0.12914444719421075
+      ]
+    },
+    {
+      "reference_frame": 300,
+      "gripper_world": [
+        0.20290119144960114,
+        0.0009340971753675695,
+        0.14124940165599698
+      ],
+      "camera_world": [
+        0.21704335034165534,
+        -0.046099605286221125,
+        0.1412361870187808
+      ]
+    }
+  ],
+  "preview": "artifacts/control/2026-11-05-wrist-right/preview.png",
+  "limitations": [
+    "Real camera calibration unverified",
+    "Historical datasets/cached detections retain old left mount and are not compatible with new wrist images without evaluation",
+    "No new live vision success or camera housing collision validation"
+  ],
+  "tests": {
+    "passed": 2,
+    "command": "python -m unittest discover -s tests -p test_box_cameras.py",
+    "log": "artifacts/control/2026-11-05-wrist-right/tests.log"
+  },
+  "visual_review": "Two poses inspected: cube visible; gripper body occludes upper wrist view. Real optical equivalence unverified."
+}

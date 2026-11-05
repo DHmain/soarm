@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-11-05T12:11:00.792113",
+  "mode": "observe_only",
+  "hardware_connected": false,
+  "hardware_was_connected": true,
+  "hardware_control_verified": false,
+  "pipeline": "leader -> guarded follower command -> post-command follower feedback -> coordinate conversion -> MuJoCo follower display",
+  "control_mode": "relative joint changes from activation anchors",
+  "follower_only": true,
+  "check_only": false,
+  "commands_sent": 0,
+  "post_command_feedback_reads": 0,
+  "frames": 8416,
+  "physics_steps": 0,
+  "completed": false,
+  "preflight_passed": true,
+  "mapping_verified": false,
+  "coordinate_interpretation": "display_only_affine_candidate_unverified",
+  "finger_visualization": "bare_fingers_added_pads_hidden_physics_off",
+  "calibration_mismatch": false,
+  "display_candidate": "artifacts/control/2026-11-05-display-mapping-bare-gripper.json",
+  "initial_torque_state": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "floor_sample_file": "artifacts/control/floor_contact_20261105.json",
+  "last_candidate_warning": "",
+  "last_follower_state": [
+    1.934065934065934,
+    -79.95604395604396,
+    91.91208791208791,
+    42.72527472527472,
+    3.912087912087912,
+    3.2193158953722336
+  ],
+  "last_displayed_qpos_rad": [
+    0.08249954846442951,
+    -1.356004081054064,
+    1.4651936058291344,
+    0.7490032189585674,
+    0.022524803436474505,
+    -0.14005828667081752
+  ],
+  "display_mode": "measured_follower_conversion",
+  "floor_samples_saved": 4,
+  "exit_policy": "Follower retains last goal and torque; leader torque remains disabled if teleoperation was armed",
+  "error": "SerialException: device reports readiness to read but returned no data (device disconnected or multiple access on port?)"
+}

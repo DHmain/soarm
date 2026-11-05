@@ -1,0 +1,197 @@
+{
+  "ports": [
+    {
+      "device": "/dev/ttyS31",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS30",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS29",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS28",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS27",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS26",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS25",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS24",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS23",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS22",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS21",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS20",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS19",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS18",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS17",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS16",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS15",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS14",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS13",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS12",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS11",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS10",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS9",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS8",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS7",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS6",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS5",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS4",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS3",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS2",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS1",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    },
+    {
+      "device": "/dev/ttyS0",
+      "description": "n/a",
+      "serial_number": null,
+      "hwid": "n/a"
+    }
+  ],
+  "opens_serial": false
+}

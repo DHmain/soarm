@@ -1,0 +1,55 @@
+Pilot: 1/50 successful episodes; 1 attempts finished; 3 running
+Pilot: 2/50 successful episodes; 2 attempts finished; 2 running
+Pilot: 3/50 successful episodes; 3 attempts finished; 1 running
+Pilot: 4/50 successful episodes; 4 attempts finished; 0 running
+Pilot: 5/50 successful episodes; 5 attempts finished; 3 running
+Pilot: 6/50 successful episodes; 6 attempts finished; 2 running
+Pilot: 7/50 successful episodes; 7 attempts finished; 1 running
+Pilot: 8/50 successful episodes; 8 attempts finished; 3 running
+Pilot: 9/50 successful episodes; 9 attempts finished; 3 running
+Pilot: 10/50 successful episodes; 10 attempts finished; 2 running
+Pilot: 11/50 successful episodes; 11 attempts finished; 1 running
+Pilot: 12/50 successful episodes; 12 attempts finished; 0 running
+Pilot: 13/50 successful episodes; 13 attempts finished; 3 running
+Pilot: 14/50 successful episodes; 14 attempts finished; 2 running
+Pilot: 15/50 successful episodes; 15 attempts finished; 1 running
+Pilot: 16/50 successful episodes; 16 attempts finished; 3 running
+Pilot: 17/50 successful episodes; 17 attempts finished; 3 running
+Pilot: 18/50 successful episodes; 18 attempts finished; 2 running
+Pilot: 19/50 successful episodes; 19 attempts finished; 1 running
+Pilot: 20/50 successful episodes; 20 attempts finished; 0 running
+Pilot: 21/50 successful episodes; 21 attempts finished; 3 running
+Pilot: 22/50 successful episodes; 22 attempts finished; 2 running
+Pilot: 23/50 successful episodes; 23 attempts finished; 1 running
+Pilot: 24/50 successful episodes; 24 attempts finished; 0 running
+Pilot: 25/50 successful episodes; 25 attempts finished; 3 running
+Pilot: 26/50 successful episodes; 26 attempts finished; 2 running
+Pilot: 27/50 successful episodes; 27 attempts finished; 1 running
+Pilot: 28/50 successful episodes; 28 attempts finished; 0 running
+Pilot: 29/50 successful episodes; 29 attempts finished; 3 running
+Pilot: 30/50 successful episodes; 30 attempts finished; 2 running
+Pilot: 31/50 successful episodes; 31 attempts finished; 1 running
+Pilot: 32/50 successful episodes; 32 attempts finished; 0 running
+Pilot: 33/50 successful episodes; 33 attempts finished; 3 running
+Pilot: 34/50 successful episodes; 34 attempts finished; 2 running
+Pilot: 35/50 successful episodes; 35 attempts finished; 1 running
+Pilot: 36/50 successful episodes; 36 attempts finished; 0 running
+Pilot: 37/50 successful episodes; 37 attempts finished; 3 running
+Pilot: 38/50 successful episodes; 38 attempts finished; 2 running
+Pilot: 39/50 successful episodes; 39 attempts finished; 1 running
+Pilot: 40/50 successful episodes; 40 attempts finished; 0 running
+Pilot: 41/50 successful episodes; 41 attempts finished; 3 running
+Pilot: 42/50 successful episodes; 42 attempts finished; 2 running
+Pilot: 43/50 successful episodes; 43 attempts finished; 1 running
+Pilot: 44/50 successful episodes; 44 attempts finished; 0 running
+Pilot: 45/50 successful episodes; 45 attempts finished; 3 running
+Pilot: 46/50 successful episodes; 46 attempts finished; 2 running
+Pilot: 47/50 successful episodes; 47 attempts finished; 1 running
+Pilot: 48/50 successful episodes; 48 attempts finished; 0 running
+Pilot: 49/50 successful episodes; 49 attempts finished; 1 running
+Pilot: 50/50 successful episodes; 50 attempts finished; 0 running
+Aggregating validated successful episodes...
+Validate all meta data:   0%|          | 0/50 [00:00<?, ?it/s]Validate all meta data: 100%|██████████| 50/50 [00:00<00:00, 98735.97it/s]
+Copy data and videos:   0%|          | 0/50 [00:00<?, ?it/s]Copy data and videos:   6%|▌         | 3/50 [00:00<00:01, 23.73it/s]Copy data and videos:  12%|█▏        | 6/50 [00:00<00:01, 22.49it/s]Copy data and videos:  18%|█▊        | 9/50 [00:00<00:01, 22.82it/s]Copy data and videos:  24%|██▍       | 12/50 [00:00<00:01, 23.11it/s]Copy data and videos:  30%|███       | 15/50 [00:00<00:01, 23.17it/s]Copy data and videos:  36%|███▌      | 18/50 [00:00<00:01, 21.79it/s]Copy data and videos:  42%|████▏     | 21/50 [00:00<00:01, 21.96it/s]Copy data and videos:  48%|████▊     | 24/50 [00:01<00:01, 22.04it/s]Copy data and videos:  54%|█████▍    | 27/50 [00:01<00:01, 21.66it/s]Copy data and videos:  60%|██████    | 30/50 [00:01<00:00, 21.90it/s]Copy data and videos:  66%|██████▌   | 33/50 [00:01<00:00, 21.99it/s]Copy data and videos:  72%|███████▏  | 36/50 [00:01<00:00, 21.61it/s]Copy data and videos:  78%|███████▊  | 39/50 [00:01<00:00, 19.70it/s]Copy data and videos:  84%|████████▍ | 42/50 [00:01<00:00, 19.89it/s]Copy data and videos:  90%|█████████ | 45/50 [00:02<00:00, 19.56it/s]Copy data and videos:  96%|█████████▌| 48/50 [00:02<00:00, 20.06it/s]Copy data and videos: 100%|██████████| 50/50 [00:02<00:00, 21.16it/s]
+Validating merged table, videos and LeRobot readback...
+Completed 50 successful episodes: /home/ssafy/robotics/soarm_mujoco/data/episodes/so101_floor_pilot50_20261104/dataset

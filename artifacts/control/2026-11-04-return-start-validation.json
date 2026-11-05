@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-04",
+  "scope": "Headless physical teacher + NPZ; dual-camera export and GUI not rerun",
+  "command": "python scripts/generate_motion.py --episodes 1 --max-attempts 1 --root <trial-root> [--start-pose zero]",
+  "trials": [
+    {
+      "root": "data/motion/return_start_check_v3_20261104",
+      "success": true,
+      "frames": 2040,
+      "duration_s": 68.00000000002292,
+      "final_joint_error_rad": 0.00039752320503261274,
+      "return_phases": [
+        "return_clearance",
+        "return_fold",
+        "return_start",
+        "return_unfolded"
+      ],
+      "min_sigma": 0.01693556933783114,
+      "max_condition": 21.74114592616264
+    },
+    {
+      "root": "data/motion/return_zero_check_20261104",
+      "success": true,
+      "frames": 1620,
+      "duration_s": 54.00000000002003,
+      "final_joint_error_rad": 0.0005388495505232159,
+      "return_phases": [
+        "return_clearance",
+        "return_start"
+      ],
+      "min_sigma": 0.017972920792256826,
+      "max_condition": 20.089490621766892
+    }
+  ],
+  "failed_attempts_preserved": [
+    "data/motion/return_start_check_20261104",
+    "data/motion/return_start_check_v2_20261104"
+  ],
+  "layout_changes": false,
+  "deadline_30s": false
+}

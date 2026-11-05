@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-04",
+  "command": "python scripts/generate_motion.py --episodes 1 --max-attempts 1 --root data/motion/real_start_pose_preparation_check_20261104",
+  "source_real_dataset": "so101_task001_20261104_111247",
+  "source_episode": 0,
+  "source_feature": "first observation.state, not first action",
+  "source_raw": [
+    -5.8021979331970215,
+    -99.47252655029297,
+    97.53845977783203,
+    65.4945068359375,
+    6.1978020668029785,
+    1.0731053352355957
+  ],
+  "arm_degree_encoding": "inferred from installed degree FK API and encoder lattice; metadata itself has no unit declaration",
+  "encoder_half_tick_max_residual": 8.58306884765625e-05,
+  "applied_qpos_rad": [
+    -0.1012678108559262,
+    -1.7250286527167622,
+    1.5466853490941668,
+    1.1430947785272811,
+    0.10817239731972633,
+    0.018729221320578665
+  ],
+  "applied_model_degrees": [
+    -5.802218162573673,
+    -98.83686133980906,
+    88.61854273781414,
+    65.49450639305476,
+    6.197821826232577,
+    1.0731053352355957
+  ],
+  "difference_model_degrees": [
+    -2.022937665106971e-05,
+    0.6356652104839,
+    -8.919917040017886,
+    -4.4288273589640647e-07,
+    1.9759429598163305e-05,
+    0.0
+  ],
+  "profile": "context/simulation_start_pose.json",
+  "profile_sha256": "78070843ac5b0d6cb99d77008cdf4607c6dd4865095da9661b01532295ca981d",
+  "profile_projection": {
+    "method": "nearest joint vector within original limits; grasp >=25mm; shoulder/lower-arm hull clearance >=4mm",
+    "minimum_grasp_height_m": 0.025,
+    "solver_succeeded": true,
+    "minimum_self_clearance_m": 0.004
+  },
+  "physical_zero_sign_calibration_verified": false,
+  "gripper_mapping_verified": false,
+  "headless_physical_success": true,
+  "frames": 1320,
+  "simulation_duration_s": 44,
+  "prepare_frames": 60,
+  "min_sigma": 0.01714307571009153,
+  "max_condition": 21.474619346195094,
+  "max_vertical_xy_error_m": 0.0015621518951916234,
+  "motion_guards_unchanged": true,
+  "tests": 36,
+  "test_log": "artifacts/control/2026-11-04-real-start-tests.txt",
+  "preview_free": "artifacts/control/2026-11-04-real-start-verified-free.png",
+  "preview_front": "artifacts/control/2026-11-04-real-start-verified-front.png",
+  "old_pilot50_episodes_rewritten": false,
+  "GUI_verified": false,
+  "hardware_connected": false,
+  "prior_rejected_paths": [
+    "data/motion/real_start_pose_check_20261104/manifest.json",
+    "data/motion/real_start_pose_clearance_check_20261104/manifest.json"
+  ]
+}

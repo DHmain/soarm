@@ -26,7 +26,9 @@ class Task:
         if scene == 'scenes/cube_box.xml':
             # Initial estimate: local -Z tilted 20 degrees toward the grasp site.
             # User measurement frame is unresolved; do not claim physical calibration.
-            offset = np.array([0.0161,0.0464,0.])
+            # User-confirmed right-side mount: local -Y is robot right
+            # at the nominal downward grasp pose. Distances remain provisional.
+            offset = np.array([0.0161,-0.0464,0.])
             horizontal = np.array([-0.0079,-0.000218121])-offset[:2]
             horizontal /= np.linalg.norm(horizontal)
             angle = np.deg2rad(20.)
@@ -36,6 +38,7 @@ class Task:
             quat = np.zeros(4)
             mujoco.mju_mat2Quat(quat,np.column_stack([right,up,-forward]).ravel())
             spec.body('gripper').add_camera(name='wrist', pos=offset, quat=quat, fovy=60)
+        self.configure_scene_spec(spec)
         self.model = spec.compile()
         self.model.actuator_forcerange[5] = [-0.5, 0.5]
         self.data = mujoco.MjData(self.model)
@@ -48,6 +51,9 @@ class Task:
         self.after_step = None
         self.control_fps = None
         self.reset()
+
+    def configure_scene_spec(self, spec):
+        """Subclass scene customization before static collision bounds are compiled."""
 
     def reset(self):
         mujoco.mj_resetData(self.model, self.data)

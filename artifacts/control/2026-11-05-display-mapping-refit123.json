@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "scope": "display_only_affine_candidate",
+  "verified": false,
+  "formula": "sim_rad = radians(scale * real + offset_sim_deg)",
+  "joints": [
+    {
+      "joint": "shoulder_pan",
+      "count": 5,
+      "real_unit": "deg",
+      "sim_deg_per_real_unit": 0.9966892596674217,
+      "offset_sim_deg": 2.251835775181696,
+      "observed_real_range": [
+        -41.67032967032967,
+        89.67032967032966
+      ],
+      "max_training_residual_deg": 0.46106314916702984,
+      "fit_method": "user_confirmed_whole_pose_123",
+      "source": "artifacts/control/recalibration_joints123_20261105.json",
+      "explicit_edit_count": 5,
+      "limitation": "Unedited coordinates retain previous display estimate; not independent metrology"
+    },
+    {
+      "joint": "shoulder_lift",
+      "count": 5,
+      "real_unit": "deg",
+      "sim_deg_per_real_unit": 0.9786413006831326,
+      "offset_sim_deg": -0.27289209924190644,
+      "observed_real_range": [
+        -47.956043956043956,
+        91.64835164835165
+      ],
+      "max_training_residual_deg": 0.36166039071268585,
+      "fit_method": "user_confirmed_whole_pose_123",
+      "source": "artifacts/control/recalibration_joints123_20261105.json",
+      "explicit_edit_count": 2,
+      "limitation": "Unedited coordinates retain previous display estimate; not independent metrology"
+    },
+    {
+      "joint": "elbow_flex",
+      "count": 5,
+      "real_unit": "deg",
+      "sim_deg_per_real_unit": 1.010431054575435,
+      "offset_sim_deg": -9.17822321882776,
+      "observed_real_range": [
+        -82.94505494505495,
+        97.01098901098901
+      ],
+      "max_training_residual_deg": 0.7744592031988943,
+      "fit_method": "user_confirmed_whole_pose_123",
+      "source": "artifacts/control/recalibration_joints123_20261105.json",
+      "explicit_edit_count": 4,
+      "limitation": "Unedited coordinates retain previous display estimate; not independent metrology"
+    },
+    {
+      "joint": "wrist_flex",
+      "count": 3,
+      "real_unit": "deg",
+      "sim_deg_per_real_unit": 1.013560156082145,
+      "offset_sim_deg": -0.3899128311629712,
+      "observed_real_range": [
+        -89.31868131868131,
+        64.35164835164835
+      ],
+      "max_training_residual_deg": 0.5633511917552061,
+      "leave_one_out_residual_deg": [
+        -2.000000000000412,
+        0.8512585812358657,
+        -1.4820717131477323
+      ],
+      "max_leave_one_out_residual_deg": 2.000000000000412
+    },
+    {
+      "joint": "wrist_roll",
+      "count": 3,
+      "real_unit": "deg",
+      "sim_deg_per_real_unit": 0.9957034616301209,
+      "offset_sim_deg": -2.6047033049955237,
+      "observed_real_range": [
+        -136.4835164835165,
+        91.47252747252747
+      ],
+      "max_training_residual_deg": 0.08196473197921783,
+      "leave_one_out_residual_deg": [
+        0.1255302738141122,
+        -0.20067817509249153,
+        -0.3352214212151807
+      ],
+      "max_leave_one_out_residual_deg": 0.3352214212151807
+    },
+    {
+      "joint": "gripper",
+      "count": 2,
+      "real_unit": "gripper_0_100",
+      "sim_deg_per_real_unit": 1.2731749175539926,
+      "offset_sim_deg": -12.123500961742039,
+      "observed_real_range": [
+        1.676727028839705,
+        87.92756539235413
+      ],
+      "fit_method": "two_bare_finger_endpoints",
+      "endpoint_sim_deg": [
+        -9.988734165038498,
+        99.82366985739172
+      ],
+      "endpoint_real": [
+        1.676727028839705,
+        87.92756539235413
+      ],
+      "independent_validation": false,
+      "note": "Zero endpoint residual by construction; not intermediate gap accuracy"
+    }
+  ],
+  "calibration_sha256": "2651cc7c35ad71507d501b514e2418cdc53b6a5ef65335e51e4ac94e32e80109",
+  "motor_readback_sha256": "41954f5f7302f7f7b84713b57bfb8097fd4e78b50df2447304b797b8088e4bb4",
+  "limitations": [
+    "Visual alignment only; no independent physical angle reference",
+    "Leave-one-out reuses collected poses; independent validation still required",
+    "No robot commands; not an execution mapping; do not extrapolate observed ranges",
+    "Gripper uses two bare-finger endpoints; independent middle-gap validation pending",
+    "Joints1-3 refitted on user-confirmed whole poses; fresh validation and floor reprojection required"
+  ],
+  "source": "artifacts/control/joint_labeled_capture_20261105.json",
+  "source_sha256": "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec",
+  "gripper_endpoint_source": "artifacts/control/gripper_bare_endpoints_20261105.json",
+  "gripper_endpoint_sha256": "46acb097f887cc8854166a291442ba25f4d488b4fa5d5378c95d2292f396e219",
+  "parent_candidate": "artifacts/control/2026-11-05-display-mapping-candidate.json",
+  "fit_source_files": [
+    "artifacts/control/joint_labeled_capture_20261105.json",
+    "artifacts/control/gripper_bare_endpoints_20261105.json",
+    "artifacts/control/recalibration_joints123_20261105.json"
+  ],
+  "whole_pose_refit_source": "artifacts/control/recalibration_joints123_20261105.json",
+  "refit_source_sha256": "f910b7e5f05c3b04bd2ca6caa07e80d1bdb43dc376ae3f749f29f1827df5ca4d"
+}

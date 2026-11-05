@@ -11,6 +11,7 @@ class BoxCameras(unittest.TestCase):
     def test_wrist_is_rigidly_attached_and_front_is_fixed(self):
         task=BoxTask();m,d=task.model,task.data
         self.assertEqual(m.cam_bodyid[m.camera('wrist').id],m.body('gripper').id)
+        np.testing.assert_allclose(m.camera('wrist').pos,[.0161,-.0464,0.])
         front=d.cam('front').xpos.copy();wrist=d.cam('wrist').xmat.copy()
         d.qpos[4]=.3;mujoco.mj_forward(m,d)
         np.testing.assert_allclose(d.cam('front').xpos,front)

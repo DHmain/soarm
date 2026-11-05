@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "frame": "robot_base",
+  "source": "operator_contact_model_coordinates",
+  "normal": [
+    -0.0600902680275486,
+    0.005347731784836607,
+    0.9981786220176903
+  ],
+  "offset_m": 0.017979097899070446,
+  "padding_m": 0.005,
+  "equation": "normal dot point_base_m + offset_m = 0; positive above floor",
+  "max_residual_m": 6.35445397995267e-05,
+  "tilt_deg": 3.458626074481605,
+  "contacts": 4,
+  "calibration_sha256": "2651cc7c35ad71507d501b514e2418cdc53b6a5ef65335e51e4ac94e32e80109",
+  "motor_readback_sha256": "41954f5f7302f7f7b84713b57bfb8097fd4e78b50df2447304b797b8088e4bb4",
+  "verified_physical_plane": false,
+  "scope": "Bare-finger surfaces; other robot/environment checks remain required",
+  "limitations": [
+    "Tight fit does not separate mapping bias from actual floor tilt",
+    "Finite mesh/path sampling; not continuous-path or hardware certification"
+  ],
+  "source_file": "artifacts/control/floor_contact_20261105.json",
+  "source_sha256": "14b90eebc53c6a34b3ee40bfd2e22cd7c80413d9d3c501eb8eaefa2b4d83ea73"
+}

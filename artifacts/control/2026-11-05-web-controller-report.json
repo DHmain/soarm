@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-05",
+  "task": "Local USB follower web controller",
+  "url": "http://127.0.0.1:8765",
+  "implemented": [
+    "Real USB transport with explicit connection and motor/cache calibration checks",
+    "Torque ON: measured hold target before enable; OFF: cancel then disable and readback",
+    "Three persistent measured pose slots and guarded slow transitions",
+    "Motion stop holds latest measured pose without automatic torque OFF",
+    "Loopback-only HTTP with Origin/Host/custom-header checks",
+    "Separate demo transport/storage"
+  ],
+  "verification": {
+    "service_unit_guard_tests": 22,
+    "http_integration_tests": 2,
+    "real_model_with_demo_transport": "save/torque/move completed",
+    "http_page": "200 OK",
+    "actual_USB_attempt": "Blocked: follower USB serial 5B14111556 absent",
+    "browser_visual_QA": "Not run; browser automation unavailable",
+    "new_real_pose_moves": "Not executed"
+  },
+  "motor_commands_sent_to_real_hardware_by_this_task": 0,
+  "torque_register_writes_to_real_hardware_by_this_task": 0,
+  "logs": [
+    "artifacts/control/2026-11-05-web-controller-tests.txt",
+    "artifacts/control/2026-11-05-web-http-tests.txt"
+  ],
+  "entrypoint": "scripts/follower_web.py",
+  "documentation": "docs/follower_web_controller.md",
+  "server": "Running at loopback; requires user to reconnect USB and click USB 연결"
+}

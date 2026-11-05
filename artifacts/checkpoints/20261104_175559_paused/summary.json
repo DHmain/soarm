@@ -1,0 +1,32 @@
+{
+  "paused_at": "2026-11-04T17:55:59.851396",
+  "status": "paused_by_user_until_explicit_resume",
+  "checkpoint": "artifacts/checkpoints/20261104_175559_paused",
+  "completed": [
+    "50 privileged-teacher simulation episodes collected and validated historically; existing dataset preserved",
+    "Latest manually adjusted simulation initial pose applied exactly; guarded reset/preparation checks passed",
+    "Replay, read-only live follower display and visual pose-pair tools implemented; latest regression suite 62 tests passed",
+    "Follower calibration synchronization matched after reconnect during session; later motor communication failed",
+    "Two operator-confirmed shoulder_pan pose pairs saved"
+  ],
+  "pending": [
+    "Check motor power/cabling and re-establish response on both USB ports",
+    "Recheck calibration after restoring communication; no current calibration match inferred from silent motors",
+    "Resume shoulder_lift (joint 2), then other arm joints and gripper independent pose measurements",
+    "Fit and independently validate physical control mapping and scene registration",
+    "Validate new initial pose full task/return/two-camera collection before new bulk generation",
+    "Repair/retarget guarded replay path: old state episode 0 fails wrist_flex limit at frame 814; raw actions collide with table at frame 305"
+  ],
+  "saved_pose_pairs": 2,
+  "pose_pair_file": "artifacts/control/2026-11-04-sequential-independent-pose-pairs.json",
+  "latest_initial_alignment": "context/follower_display_alignment_v3.json",
+  "simulation_initial_pose": "context/simulation_start_pose.json",
+  "simulation_dataset": "data/episodes/so101_floor_pilot50_20261104/dataset",
+  "control_mapping_exists": false,
+  "actual_episode_replay_completed": false,
+  "real_position_commands_sent_in_session": 0,
+  "latest_hardware_evidence": "artifacts/control/2026-11-04-shoulder-lift-motor-ping-diagnostic.json",
+  "last_test_log": "artifacts/control/2026-11-04-sequential-preparation-tests.txt",
+  "next_step": "R03 shoulder_lift after restoring motor response; read-only checks first",
+  "no_background_collection_or_training_started": true
+}

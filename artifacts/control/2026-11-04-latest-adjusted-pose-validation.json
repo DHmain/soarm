@@ -1,0 +1,65 @@
+{
+  "source": "artifacts/control/virtual_pose_draft_20261104_171806_597328.json",
+  "qpos_deg": [
+    -0.9874097755389197,
+    -99.999469011686,
+    89.83770574434472,
+    47.90638588824181,
+    3.209251807932565,
+    -6.127316403568977
+  ],
+  "hardware_connected": false,
+  "motor_commands_sent": 0,
+  "physical_mapping_verified": false,
+  "checks": {
+    "actuator_limits": true,
+    "jacobian_and_branch": true,
+    "contacts": true
+  },
+  "grasp_height_m": 0.0695993933613662,
+  "reset_candidate_passed": true,
+  "applied_profile": "context/simulation_start_pose.json",
+  "values_clipped": false,
+  "guarded_reset_passed": true,
+  "physical_preparation_passed": true,
+  "initial_qpos_rad": [
+    -0.017233551649532317,
+    -1.7453199844999607,
+    1.5679637576766385,
+    0.8361241664807678,
+    0.05601201057400393,
+    -0.10694184555373627
+  ],
+  "preparation": {
+    "phase": "prepare",
+    "vertical": false,
+    "max_xy_error_m": 0.0,
+    "cube": [
+      0.2199999999999945,
+      1.080702749511862e-15,
+      0.01248801615200115
+    ],
+    "qpos": [
+      -0.017233551649535963,
+      -1.7453700096920233,
+      0.8729883747268583,
+      0.836241234278678,
+      0.05601217865679898,
+      -0.10694536422291948
+    ],
+    "target": [
+      -0.017233551649532317,
+      -1.7453199844999607,
+      0.8726646259971648,
+      0.8361241664807678,
+      0.05601201057400393,
+      -0.10694184555373627
+    ],
+    "tcp": [
+      0.1947580430187575,
+      0.0024167918327671614,
+      0.254124062550472
+    ]
+  },
+  "full_task_rollout_with_new_pose_verified": false
+}

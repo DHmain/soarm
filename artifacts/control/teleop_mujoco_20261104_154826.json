@@ -1,0 +1,16 @@
+{
+  "created_at": "2026-11-04T15:48:26.065139",
+  "mode": "teleop",
+  "hardware_connected": false,
+  "hardware_was_connected": false,
+  "hardware_control_verified": false,
+  "pipeline": "leader -> guarded follower command -> post-command follower feedback -> coordinate conversion -> MuJoCo follower display",
+  "control_mode": "relative joint changes from activation anchors",
+  "check_only": false,
+  "commands_sent": 0,
+  "post_command_feedback_reads": 0,
+  "frames": 0,
+  "physics_steps": 0,
+  "completed": false,
+  "error": "ValueError: Measured mapping file does not exist: context/sim_to_real_mapping.json. See docs/leader_follower_mujoco.md; the unverified template cannot enable control."
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "name": "operator_adjusted_simulation_initial_pose",
+  "source_kind": "operator_adjusted_virtual_pose_only",
+  "source_reference": "artifacts/control/virtual_pose_draft_20261104_171806_597328.json",
+  "source_dataset": null,
+  "source_episode": null,
+  "source_feature": "qpos_rad",
+  "source_raw": null,
+  "source_units": {
+    "model": "radians",
+    "hardware": "not measured in virtual adjustment"
+  },
+  "requested_qpos_rad": [
+    -0.017233551649532317,
+    -1.7453199844999607,
+    1.5679637576766385,
+    0.8361241664807678,
+    0.05601201057400393,
+    -0.10694184555373627
+  ],
+  "qpos_rad": [
+    -0.017233551649532317,
+    -1.7453199844999607,
+    1.5679637576766385,
+    0.8361241664807678,
+    0.05601201057400393,
+    -0.10694184555373627
+  ],
+  "difference_deg": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "mapping_assumptions": [
+    "Saved virtual pose applied exactly; no physical coordinate correspondence inferred"
+  ],
+  "physical_calibration_verified": false,
+  "joint_names": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll",
+    "gripper"
+  ],
+  "validation_report": "artifacts/control/2026-11-04-latest-adjusted-pose-validation.json"
+}

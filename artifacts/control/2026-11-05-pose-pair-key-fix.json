@@ -1,0 +1,11 @@
+{
+  "change": "Pose-pair virtual adjustment moved from Q/E to F7/F8 to avoid viewer camera shortcut conflict",
+  "tests_passed": 4,
+  "command": "PYTHONPATH=src python -m unittest discover -s tests -p test_pose_pairs.py -v",
+  "gui_launch": "Follower feedback mirror ready observed; user key interaction pending",
+  "motor_commands_sent": 0,
+  "preserved_pairs": {
+    "joint1": 2,
+    "joint2": 3
+  }
+}

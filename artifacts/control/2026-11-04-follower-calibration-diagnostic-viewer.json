@@ -1,0 +1,131 @@
+{
+  "created_at": "2026-11-04T15:52:26.627534",
+  "mode": "observe_only",
+  "hardware_connected": false,
+  "hardware_was_connected": true,
+  "hardware_control_verified": false,
+  "pipeline": "leader -> guarded follower command -> post-command follower feedback -> coordinate conversion -> MuJoCo follower display",
+  "control_mode": "relative joint changes from activation anchors",
+  "follower_only": true,
+  "check_only": false,
+  "commands_sent": 0,
+  "post_command_feedback_reads": 0,
+  "frames": 4861,
+  "physics_steps": 0,
+  "completed": false,
+  "preflight_passed": true,
+  "mapping_verified": false,
+  "coordinate_interpretation": "approximate_degrees_gripper_100deg",
+  "calibration_diagnostics": {
+    "my_follower_arm SOFollower": {
+      "matches_cache": false,
+      "cached": {
+        "shoulder_pan": {
+          "id": 1,
+          "drive_mode": 0,
+          "homing_offset": -1831,
+          "range_min": 835,
+          "range_max": 3291
+        },
+        "shoulder_lift": {
+          "id": 2,
+          "drive_mode": 0,
+          "homing_offset": -1468,
+          "range_min": 885,
+          "range_max": 3247
+        },
+        "elbow_flex": {
+          "id": 3,
+          "drive_mode": 0,
+          "homing_offset": -1802,
+          "range_min": 836,
+          "range_max": 3065
+        },
+        "wrist_flex": {
+          "id": 4,
+          "drive_mode": 0,
+          "homing_offset": 1804,
+          "range_min": 881,
+          "range_max": 3219
+        },
+        "wrist_roll": {
+          "id": 5,
+          "drive_mode": 0,
+          "homing_offset": -1345,
+          "range_min": 0,
+          "range_max": 4095
+        },
+        "gripper": {
+          "id": 6,
+          "drive_mode": 0,
+          "homing_offset": 1569,
+          "range_min": 2020,
+          "range_max": 3477
+        }
+      },
+      "motor_readback": {
+        "shoulder_pan": {
+          "id": 1,
+          "drive_mode": 0,
+          "homing_offset": -1791,
+          "range_min": 799,
+          "range_max": 3251
+        },
+        "shoulder_lift": {
+          "id": 2,
+          "drive_mode": 0,
+          "homing_offset": -1421,
+          "range_min": 833,
+          "range_max": 3206
+        },
+        "elbow_flex": {
+          "id": 3,
+          "drive_mode": 0,
+          "homing_offset": -1859,
+          "range_min": 887,
+          "range_max": 3126
+        },
+        "wrist_flex": {
+          "id": 4,
+          "drive_mode": 0,
+          "homing_offset": 1751,
+          "range_min": 937,
+          "range_max": 3267
+        },
+        "wrist_roll": {
+          "id": 5,
+          "drive_mode": 0,
+          "homing_offset": -1391,
+          "range_min": 0,
+          "range_max": 4095
+        },
+        "gripper": {
+          "id": 6,
+          "drive_mode": 0,
+          "homing_offset": 1547,
+          "range_min": 2020,
+          "range_max": 3511
+        }
+      }
+    }
+  },
+  "calibration_mismatch": true,
+  "last_follower_state": [
+    -1.4945054945054945,
+    -107.6043956043956,
+    89.36263736263736,
+    70.94505494505495,
+    3.208791208791209,
+    1.3726835964310227
+  ],
+  "last_displayed_qpos_rad": [
+    -0.026084041568266905,
+    -1.8780509929152172,
+    1.559672250243724,
+    1.2382247967994937,
+    0.05600397160245541,
+    0.023957848345838428
+  ],
+  "exit_policy": "Follower retains last goal and torque; leader torque remains disabled if teleoperation was armed",
+  "error": "Interrupted"
+}

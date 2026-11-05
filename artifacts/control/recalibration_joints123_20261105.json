@@ -1,0 +1,247 @@
+{
+  "schema_version": 2,
+  "source": "operator_visual_pose_pairs",
+  "verified": false,
+  "scene_registration_verified": false,
+  "metadata": {
+    "robot_id": "my_follower_arm",
+    "cached_calibration_sha256": "2651cc7c35ad71507d501b514e2418cdc53b6a5ef65335e51e4ac94e32e80109",
+    "motor_readback_sha256": "41954f5f7302f7f7b84713b57bfb8097fd4e78b50df2447304b797b8088e4bb4",
+    "starting_display_alignment": "artifacts/control/2026-11-05-display-mapping-bare-gripper.json",
+    "finger_visualization": "bare_fingers_added_pads_hidden"
+  },
+  "paired_joint_samples": [
+    {
+      "captured_at": "2026-11-05T13:48:02.114324",
+      "sample_id": "5ac958c1-1783-4314-986d-eea1cba03d57",
+      "purpose": "fitting",
+      "real_pos": [
+        -0.6153846153846154,
+        -0.04395604395604396,
+        97.01098901098901,
+        -53.45054945054945,
+        2.5054945054945055,
+        4.627766599597585
+      ],
+      "sim_rad": [
+        0.02054994973979561,
+        0.0006747136793883046,
+        1.5556854116592946,
+        -0.952343445514681,
+        -0.0019194040767747376,
+        -0.10876097080444497
+      ],
+      "selected_joint_index": 1,
+      "selected_joint_name": "shoulder_pan",
+      "edited_joint_names": [
+        "shoulder_pan"
+      ],
+      "visually_reviewed_joint_names": [],
+      "initial_sim_rad": [
+        0.038003242259738904,
+        0.0006747136793883046,
+        1.5556854116592946,
+        -0.952343445514681,
+        -0.0019194040767747376,
+        -0.10876097080444497
+      ],
+      "adjustment_rad": [
+        -0.017453292519943292,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_source": "operator_adjusted_virtual_pose_visually_confirmed",
+      "measurement_precision_verified": false
+    },
+    {
+      "captured_at": "2026-11-05T13:49:22.553079",
+      "sample_id": "343bca35-4963-41e4-a585-1c941fe0893f",
+      "purpose": "fitting",
+      "real_pos": [
+        43.604395604395606,
+        91.64835164835165,
+        -82.5934065934066,
+        30.681318681318682,
+        2.4175824175824174,
+        4.560697518443997
+      ],
+      "sim_rad": [
+        0.7923307090832223,
+        1.5573479622019304,
+        -1.614357146010701,
+        0.5359460955281882,
+        -0.0034471670463528193,
+        -0.11025131917903412
+      ],
+      "selected_joint_index": 3,
+      "selected_joint_name": "elbow_flex",
+      "edited_joint_names": [
+        "shoulder_pan",
+        "elbow_flex"
+      ],
+      "visually_reviewed_joint_names": [],
+      "initial_sim_rad": [
+        0.8097840016031657,
+        1.5573479622019304,
+        -1.631810438530644,
+        0.5359460955281882,
+        -0.0034471670463528193,
+        -0.11025131917903412
+      ],
+      "adjustment_rad": [
+        -0.01745329251994332,
+        0.0,
+        0.017453292519943098,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_source": "operator_adjusted_virtual_pose_visually_confirmed",
+      "measurement_precision_verified": false
+    },
+    {
+      "captured_at": "2026-11-05T13:50:21.205336",
+      "sample_id": "4f38401b-0d58-48f5-992e-dc23a122b513",
+      "purpose": "fitting",
+      "real_pos": [
+        89.67032967032966,
+        0.5714285714285714,
+        -82.94505494505495,
+        1.054945054945055,
+        2.5054945054945055,
+        4.560697518443997
+      ],
+      "sim_rad": [
+        1.6050595778003622,
+        0.011122185145982547,
+        -1.6205979602058844,
+        0.011856675119152763,
+        -0.0019194040767747376,
+        -0.11025131917903412
+      ],
+      "selected_joint_index": 3,
+      "selected_joint_name": "elbow_flex",
+      "edited_joint_names": [
+        "shoulder_pan",
+        "elbow_flex"
+      ],
+      "visually_reviewed_joint_names": [],
+      "initial_sim_rad": [
+        1.6137862240603338,
+        0.011122185145982547,
+        -1.6380512527258275,
+        0.011856675119152763,
+        -0.0019194040767747376,
+        -0.11025131917903412
+      ],
+      "adjustment_rad": [
+        -0.008726646259971549,
+        0.0,
+        0.017453292519943098,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_source": "operator_adjusted_virtual_pose_visually_confirmed",
+      "measurement_precision_verified": false
+    },
+    {
+      "captured_at": "2026-11-05T13:53:15.437535",
+      "sample_id": "83bec5f8-fd0e-48cb-9df3-f7ac71509d2b",
+      "purpose": "fitting",
+      "real_pos": [
+        -41.67032967032967,
+        1.6263736263736264,
+        7.076923076923077,
+        91.95604395604396,
+        2.4175824175824174,
+        8.249496981891348
+      ],
+      "sim_rad": [
+        -0.6785407231744168,
+        0.020305489971601032,
+        -0.031676172498896975,
+        1.6198936504988042,
+        -0.0034471670463528193,
+        -0.028282158576629822
+      ],
+      "selected_joint_index": 3,
+      "selected_joint_name": "elbow_flex",
+      "edited_joint_names": [
+        "shoulder_pan",
+        "shoulder_lift",
+        "elbow_flex"
+      ],
+      "visually_reviewed_joint_names": [],
+      "initial_sim_rad": [
+        -0.6785407231744168,
+        0.029032136231572674,
+        -0.04040281875886862,
+        1.6198936504988042,
+        -0.0034471670463528193,
+        -0.028282158576629822
+      ],
+      "adjustment_rad": [
+        0.0,
+        -0.008726646259971643,
+        0.008726646259971646,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_source": "operator_adjusted_virtual_pose_visually_confirmed",
+      "measurement_precision_verified": false
+    },
+    {
+      "captured_at": "2026-11-05T13:54:17.607447",
+      "sample_id": "765cd52c-3c19-4b47-8144-da13226640b2",
+      "purpose": "fitting",
+      "real_pos": [
+        -1.8461538461538463,
+        -47.956043956043956,
+        9.098901098901099,
+        92.21978021978022,
+        2.5054945054945055,
+        7.981220657276995
+      ],
+      "sim_rad": [
+        0.007795620590606267,
+        -0.8301888573111067,
+        -0.013244783396535533,
+        1.624559134953484,
+        -0.0019194040767747376,
+        -0.034243552074986486
+      ],
+      "selected_joint_index": 3,
+      "selected_joint_name": "elbow_flex",
+      "edited_joint_names": [
+        "shoulder_pan",
+        "shoulder_lift",
+        "elbow_flex"
+      ],
+      "visually_reviewed_joint_names": [],
+      "initial_sim_rad": [
+        0.016522266850577914,
+        -0.8127355647911634,
+        -0.004518137136563886,
+        1.624559134953484,
+        -0.0019194040767747376,
+        -0.034243552074986486
+      ],
+      "adjustment_rad": [
+        -0.008726646259971648,
+        -0.01745329251994332,
+        -0.008726646259971646,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_source": "operator_adjusted_virtual_pose_visually_confirmed",
+      "measurement_precision_verified": false
+    }
+  ],
+  "hardware_commands_sent": 0
+}

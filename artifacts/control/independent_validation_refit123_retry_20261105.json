@@ -1,0 +1,377 @@
+{
+  "schema_version": 2,
+  "source": "operator_visual_pose_pairs",
+  "verified": false,
+  "scene_registration_verified": false,
+  "metadata": {
+    "robot_id": "my_follower_arm",
+    "cached_calibration_sha256": "2651cc7c35ad71507d501b514e2418cdc53b6a5ef65335e51e4ac94e32e80109",
+    "motor_readback_sha256": "41954f5f7302f7f7b84713b57bfb8097fd4e78b50df2447304b797b8088e4bb4",
+    "starting_display_alignment": "artifacts/control/2026-11-05-display-mapping-refit123.json",
+    "finger_visualization": "bare_fingers_added_pads_hidden",
+    "purpose": "independent_validation"
+  },
+  "paired_joint_samples": [
+    {
+      "captured_at": "2026-11-05T14:03:49.140793",
+      "sample_id": "45a33d96-11bf-4ef5-bc3f-545e80ff23d4",
+      "purpose": "independent_validation",
+      "real_pos": [
+        -21.802197802197803,
+        28.87912087912088,
+        5.670329670329671,
+        37.0989010989011,
+        1.7142857142857142,
+        7.981220657276995
+      ],
+      "sim_rad": [
+        -0.3399583839672881,
+        0.48850733087758325,
+        -0.060191973292879675,
+        0.6494728839253976,
+        -0.015669270802977437,
+        -0.034243552074986486
+      ],
+      "selected_joint_index": 6,
+      "selected_joint_name": "gripper",
+      "edited_joint_names": [],
+      "visually_reviewed_joint_names": [
+        "shoulder_pan",
+        "shoulder_lift",
+        "elbow_flex",
+        "wrist_flex",
+        "wrist_roll",
+        "gripper"
+      ],
+      "initial_sim_rad": [
+        -0.3399583839672881,
+        0.48850733087758325,
+        -0.060191973292879675,
+        0.6494728839253976,
+        -0.015669270802977437,
+        -0.034243552074986486
+      ],
+      "adjustment_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_source": "operator_adjusted_virtual_pose_visually_confirmed",
+      "measurement_precision_verified": false
+    },
+    {
+      "captured_at": "2026-11-05T14:04:32.261511",
+      "sample_id": "f90d4bf6-4f36-4ca0-b419-94161cd35d48",
+      "purpose": "independent_validation",
+      "real_pos": [
+        85.53846153846153,
+        -86.46153846153847,
+        5.758241758241758,
+        37.53846153846154,
+        1.8021978021978022,
+        7.981220657276995
+      ],
+      "sim_rad": [
+        1.5360136894366978,
+        -1.4902969343284709,
+        -0.0586416129617377,
+        0.6572486913498639,
+        -0.01414150783339936,
+        -0.034243552074986486
+      ],
+      "selected_joint_index": 6,
+      "selected_joint_name": "gripper",
+      "edited_joint_names": [
+        "shoulder_pan",
+        "shoulder_lift"
+      ],
+      "visually_reviewed_joint_names": [
+        "shoulder_pan",
+        "shoulder_lift",
+        "elbow_flex",
+        "wrist_flex",
+        "wrist_roll",
+        "gripper"
+      ],
+      "initial_sim_rad": [
+        1.5272870431767263,
+        -1.4815702880684993,
+        -0.0586416129617377,
+        0.6572486913498639,
+        -0.01414150783339936,
+        -0.034243552074986486
+      ],
+      "adjustment_rad": [
+        0.008726646259971549,
+        -0.008726646259971549,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_source": "operator_adjusted_virtual_pose_visually_confirmed",
+      "measurement_precision_verified": false
+    },
+    {
+      "captured_at": "2026-11-05T14:05:21.307818",
+      "sample_id": "71882bc1-df21-4f72-8850-3375f12b3d48",
+      "purpose": "independent_validation",
+      "real_pos": [
+        -39.20879120879121,
+        -24.923076923076923,
+        63.78021978021978,
+        60.13186813186813,
+        1.8021978021978022,
+        8.316566063044936
+      ],
+      "sim_rad": [
+        -0.6514815859803432,
+        -0.4391884486102867,
+        0.9645962055919592,
+        1.0569251929674368,
+        -0.01414150783339936,
+        -0.02679181020204062
+      ],
+      "selected_joint_index": 6,
+      "selected_joint_name": "gripper",
+      "edited_joint_names": [
+        "shoulder_pan",
+        "shoulder_lift"
+      ],
+      "visually_reviewed_joint_names": [
+        "shoulder_pan",
+        "shoulder_lift",
+        "elbow_flex",
+        "wrist_flex",
+        "wrist_roll",
+        "gripper"
+      ],
+      "initial_sim_rad": [
+        -0.6427549397203716,
+        -0.43046180235031506,
+        0.9645962055919592,
+        1.0569251929674368,
+        -0.01414150783339936,
+        -0.02679181020204062
+      ],
+      "adjustment_rad": [
+        -0.00872664625997166,
+        -0.00872664625997166,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_source": "operator_adjusted_virtual_pose_visually_confirmed",
+      "measurement_precision_verified": false
+    },
+    {
+      "captured_at": "2026-11-05T14:07:47.173515",
+      "sample_id": "5c104513-402a-451a-97e2-9e0a07860232",
+      "purpose": "independent_validation",
+      "real_pos": [
+        0.6153846153846154,
+        -1.5384615384615385,
+        49.27472527472528,
+        30.505494505494507,
+        4.7032967032967035,
+        80.14755197853789
+      ],
+      "sim_rad": [
+        0.05000687722986478,
+        -0.031040577777405,
+        0.7087867509535352,
+        0.5328357725584016,
+        0.036274670162677214,
+        1.56937129898296
+      ],
+      "selected_joint_index": 6,
+      "selected_joint_name": "gripper",
+      "edited_joint_names": [],
+      "visually_reviewed_joint_names": [
+        "shoulder_pan",
+        "shoulder_lift",
+        "elbow_flex",
+        "wrist_flex",
+        "wrist_roll",
+        "gripper"
+      ],
+      "initial_sim_rad": [
+        0.05000687722986478,
+        -0.031040577777405,
+        0.7087867509535352,
+        0.5328357725584016,
+        0.036274670162677214,
+        1.56937129898296
+      ],
+      "adjustment_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_source": "operator_adjusted_virtual_pose_visually_confirmed",
+      "measurement_precision_verified": false
+    },
+    {
+      "captured_at": "2026-11-05T14:08:41.221673",
+      "sample_id": "240b1487-c153-46bc-81ed-b215d2509b34",
+      "purpose": "independent_validation",
+      "real_pos": [
+        -28.483516483516482,
+        -75.03296703296704,
+        97.89010989010988,
+        31.12087912087912,
+        94.81318681318682,
+        13.145539906103288
+      ],
+      "sim_rad": [
+        -0.4561833245593807,
+        -1.2863644264351224,
+        1.5661360140750418,
+        0.5437219029526545,
+        1.602231713980207,
+        0.08051327276837963
+      ],
+      "selected_joint_index": 6,
+      "selected_joint_name": "gripper",
+      "edited_joint_names": [],
+      "visually_reviewed_joint_names": [
+        "shoulder_pan",
+        "shoulder_lift",
+        "elbow_flex",
+        "wrist_flex",
+        "wrist_roll",
+        "gripper"
+      ],
+      "initial_sim_rad": [
+        -0.4561833245593807,
+        -1.2863644264351224,
+        1.5661360140750418,
+        0.5437219029526545,
+        1.602231713980207,
+        0.08051327276837963
+      ],
+      "adjustment_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_source": "operator_adjusted_virtual_pose_visually_confirmed",
+      "measurement_precision_verified": false
+    },
+    {
+      "captured_at": "2026-11-05T14:14:09.188805",
+      "sample_id": "c6e7a23a-4c52-4ec2-9165-0f5afb1095f5",
+      "purpose": "independent_validation",
+      "real_pos": [
+        -69.0989010989011,
+        -14.54945054945055,
+        49.8021978021978,
+        57.31868131868132,
+        -28.263736263736263,
+        13.279678068410464
+      ],
+      "sim_rad": [
+        -1.1627086213165754,
+        -0.25327494332924966,
+        0.7180889129403869,
+        1.0071600254508521,
+        -0.536636443429102,
+        0.08349396951755798
+      ],
+      "selected_joint_index": 5,
+      "selected_joint_name": "wrist_roll",
+      "edited_joint_names": [
+        "wrist_roll"
+      ],
+      "visually_reviewed_joint_names": [
+        "shoulder_pan",
+        "shoulder_lift",
+        "elbow_flex",
+        "wrist_flex",
+        "wrist_roll",
+        "gripper"
+      ],
+      "initial_sim_rad": [
+        -1.1627086213165754,
+        -0.25327494332924966,
+        0.7180889129403869,
+        1.0071600254508521,
+        -0.536636443429102,
+        0.08349396951755798
+      ],
+      "adjustment_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_source": "operator_adjusted_virtual_pose_visually_confirmed",
+      "measurement_precision_verified": false
+    },
+    {
+      "captured_at": "2026-11-05T14:15:30.361628",
+      "sample_id": "d4946e4b-de25-4f85-9ed8-42313a243701",
+      "purpose": "independent_validation",
+      "real_pos": [
+        -19.428571428571427,
+        -14.461538461538462,
+        49.8021978021978,
+        57.31868131868132,
+        -28.087912087912088,
+        13.279678068410464
+      ],
+      "sim_rad": [
+        -0.2986679445464131,
+        -0.25177335977822374,
+        0.7180889129403869,
+        1.0071600254508521,
+        -0.5423075637499175,
+        0.08349396951755798
+      ],
+      "selected_joint_index": 5,
+      "selected_joint_name": "wrist_roll",
+      "edited_joint_names": [
+        "wrist_roll"
+      ],
+      "visually_reviewed_joint_names": [
+        "shoulder_pan",
+        "shoulder_lift",
+        "elbow_flex",
+        "wrist_flex",
+        "wrist_roll",
+        "gripper"
+      ],
+      "initial_sim_rad": [
+        -0.2986679445464131,
+        -0.25177335977822374,
+        0.7180889129403869,
+        1.0071600254508521,
+        -0.5335809174899458,
+        0.08349396951755798
+      ],
+      "adjustment_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.00872664625997166,
+        0.0
+      ],
+      "reference_source": "operator_adjusted_virtual_pose_visually_confirmed",
+      "measurement_precision_verified": false
+    }
+  ],
+  "hardware_commands_sent": 0
+}

@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-11-05T13:24:54.812302",
+  "mode": "observe_only",
+  "hardware_connected": false,
+  "hardware_was_connected": true,
+  "hardware_control_verified": false,
+  "pipeline": "leader -> guarded follower command -> post-command follower feedback -> coordinate conversion -> MuJoCo follower display",
+  "control_mode": "relative joint changes from activation anchors",
+  "follower_only": true,
+  "check_only": false,
+  "commands_sent": 0,
+  "post_command_feedback_reads": 0,
+  "frames": 24895,
+  "physics_steps": 0,
+  "completed": false,
+  "preflight_passed": true,
+  "mapping_verified": false,
+  "coordinate_interpretation": "display_only_affine_candidate_unverified",
+  "finger_visualization": "bare_fingers_added_pads_hidden_physics_off",
+  "calibration_mismatch": false,
+  "display_candidate": "artifacts/control/2026-11-05-display-mapping-bare-gripper.json",
+  "initial_torque_state": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "pose_pair_file": "artifacts/control/independent_validation_20261105.json",
+  "last_candidate_warning": "",
+  "last_follower_state": [
+    -1.4945054945054945,
+    -85.49450549450549,
+    97.18681318681318,
+    51.78021978021978,
+    6.989010989010989,
+    4.0241448692152915
+  ],
+  "last_displayed_qpos_rad": [
+    0.022659688396052483,
+    -1.450031324253412,
+    1.5588058187568858,
+    0.9091848519025753,
+    0.07599650737170723,
+    -0.12217410617574749
+  ],
+  "display_mode": "measured_follower_conversion",
+  "saved_pose_pairs": 3,
+  "exit_policy": "Follower retains last goal and torque; leader torque remains disabled if teleoperation was armed",
+  "error": "Interrupted"
+}

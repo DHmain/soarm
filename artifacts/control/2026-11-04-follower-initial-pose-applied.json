@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-04",
+  "user_request": "Save current displayed follower pose and use it as initial pose",
+  "exact_reference": "context/follower_initial_pose.json",
+  "exact_reference_qpos_deg": [
+    -1.4945054945054945,
+    -107.60439560439562,
+    89.36263736263736,
+    70.94505494505495,
+    3.208791208791209,
+    1.3726835964310227
+  ],
+  "exact_values_clipped": false,
+  "source_viewer_report": "artifacts/control/2026-11-04-follower-calibration-diagnostic-viewer.json",
+  "source_viewer_frames": 4861,
+  "real_commands_sent": 0,
+  "physical_mapping_verified": false,
+  "calibration_mismatch_observed": true,
+  "physics_profile": "context/simulation_start_pose.json",
+  "physics_difference_deg": [
+    -3.9929042810334243,
+    7.604926592709607,
+    -1.5249316182926178,
+    -3.0386690568132493,
+    0.00046059914135577925,
+    0.0
+  ],
+  "physics_initial_pose_reset_and_preparation_passed": true,
+  "physical_validation": "artifacts/control/2026-11-04-captured-follower-initial-pose-validation.json",
+  "full_task_rollout_with_new_pose_verified": false,
+  "previous_profile_archive": "artifacts/control/2026-11-04-initial-pose-before-follower-capture.json",
+  "test_command": "python -m unittest discover -s tests",
+  "tests_passed": 56,
+  "test_log": "artifacts/control/2026-11-04-captured-follower-initial-pose-tests.txt",
+  "saved_pose_display_check_command": "python scripts/show_initial_pose.py --check",
+  "viewer_launch_command": "python -u scripts/show_initial_pose.py",
+  "viewer_process_session": 64438,
+  "GUI_scope": "Saved-pose viewer launch; no screenshot reviewed; TAB compares exact reference and projected physics profile",
+  "first_viewer_exit": {
+    "exit_code": 134,
+    "stdout": "Saved follower initial pose ready",
+    "error": "GLFW _glfwPlatformSetTls assertion at process exit; GUI stability not verified"
+  },
+  "viewer_relaunch_session": 57138,
+  "viewer_relaunch_status": "saved-pose viewer started; no hardware IO; first process exit had GLFW assertion"
+}

@@ -1,0 +1,13 @@
+{
+  "source": "artifacts/control/gripper_endpoints_0_100_20261105.json",
+  "saved_pairs": 2,
+  "closed_real": 0.6036217303822937,
+  "open_real": 89.2689470154259,
+  "closed_sim_deg": -9.693243079781022,
+  "open_sim_deg": 99.82930600081988,
+  "real_gripper_pads": false,
+  "pads_source": "User reported real fingers have no added pads",
+  "assessment": "Both virtual endpoints near model joint limits. Captures used padded simulator fingers unlike hardware; preserve as diagnostic, do not accept as final gap calibration or force real value to 100.",
+  "next_action": "Create pad-free calibration display separate from padded teacher physics; verify bare-finger closed/open gaps and recapture as needed",
+  "hardware_commands_sent": 0
+}

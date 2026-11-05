@@ -1,0 +1,36 @@
+Command: python -m unittest discover -s tests -p test_fit_display_mapping.py -v
+test_display_candidate_cannot_enable_control (test_fit_display_mapping.FitDisplayMappingTests.test_display_candidate_cannot_enable_control) ... ok
+test_display_context_hash_required (test_fit_display_mapping.FitDisplayMappingTests.test_display_context_hash_required) ... ok
+test_display_conversion_and_range_warning (test_fit_display_mapping.FitDisplayMappingTests.test_display_conversion_and_range_warning) ... ok
+test_missing_samples_and_bad_identity_rejected (test_fit_display_mapping.FitDisplayMappingTests.test_missing_samples_and_bad_identity_rejected) ... ok
+test_nonfinite_or_small_span_rejected (test_fit_display_mapping.FitDisplayMappingTests.test_nonfinite_or_small_span_rejected) ... ok
+test_recovers_scale_offset_and_no_execution_verification (test_fit_display_mapping.FitDisplayMappingTests.test_recovers_scale_offset_and_no_execution_verification) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.053s
+
+OK
+
+Command: python -m unittest discover -s tests -p test_pose_pairs.py -v
+test_actual_movement_after_capture_prevents_save (test_pose_pairs.PosePairTests.test_actual_movement_after_capture_prevents_save) ... ok
+test_camera_shortcut_does_not_edit_and_f7_decreases (test_pose_pairs.PosePairTests.test_camera_shortcut_does_not_edit_and_f7_decreases) ... ok
+test_independent_edit_required_and_confirmed_pair_persists (test_pose_pairs.PosePairTests.test_independent_edit_required_and_confirmed_pair_persists) ... ok
+test_measurement_cannot_enable_motor_control (test_pose_pairs.PosePairTests.test_measurement_cannot_enable_motor_control) ... ok
+test_other_joint_outside_allows_edit_but_blocks_save_until_repaired (test_pose_pairs.PosePairTests.test_other_joint_outside_allows_edit_but_blocks_save_until_repaired) ... ok
+test_unedited_selected_joint_cannot_mislabel_capture (test_pose_pairs.PosePairTests.test_unedited_selected_joint_cannot_mislabel_capture) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.015s
+
+OK
+
+Command: python -m unittest discover -s tests -p test_teleop_mujoco.py -v
+test_gripper_overopening_rejected (test_teleop_mujoco.TeleoperationTests.test_gripper_overopening_rejected) ... ok
+test_nonfinite_feedback_rejected (test_teleop_mujoco.TeleoperationTests.test_nonfinite_feedback_rejected) ... ok
+test_relative_motion_preserves_initial_posture_offset (test_teleop_mujoco.TeleoperationTests.test_relative_motion_preserves_initial_posture_offset) ... ok
+test_sudden_leader_movement_is_rejected_without_clipping (test_teleop_mujoco.TeleoperationTests.test_sudden_leader_movement_is_rejected_without_clipping) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

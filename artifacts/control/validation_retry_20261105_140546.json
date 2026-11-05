@@ -1,0 +1,98 @@
+{
+  "scope": "held_out_visual_pose_validation_no_refit",
+  "poses": 3,
+  "joint_results": [
+    {
+      "joint": "shoulder_pan",
+      "max_abs_real_error": 0.501660868871852,
+      "tolerance_real_units": 1.0,
+      "real_span": 124.74725274725274,
+      "span_sufficient": true,
+      "outside_fit_range_samples": [],
+      "residual_passed": true
+    },
+    {
+      "joint": "shoulder_lift",
+      "max_abs_real_error": 0.5109124248598356,
+      "tolerance_real_units": 1.0,
+      "real_span": 115.34065934065934,
+      "span_sufficient": true,
+      "outside_fit_range_samples": [
+        2
+      ],
+      "residual_passed": true
+    },
+    {
+      "joint": "elbow_flex",
+      "max_abs_real_error": 7.105427357601002e-15,
+      "tolerance_real_units": 1.0,
+      "real_span": 58.10989010989011,
+      "span_sufficient": true,
+      "outside_fit_range_samples": [],
+      "residual_passed": true
+    },
+    {
+      "joint": "wrist_flex",
+      "max_abs_real_error": 7.105427357601002e-15,
+      "tolerance_real_units": 1.0,
+      "real_span": 23.03296703296703,
+      "span_sufficient": true,
+      "outside_fit_range_samples": [],
+      "residual_passed": true
+    },
+    {
+      "joint": "wrist_roll",
+      "max_abs_real_error": 2.220446049250313e-16,
+      "tolerance_real_units": 1.0,
+      "real_span": 0.08791208791208804,
+      "span_sufficient": false,
+      "outside_fit_range_samples": [],
+      "residual_passed": true
+    },
+    {
+      "joint": "gripper",
+      "max_abs_real_error": 8.881784197001252e-16,
+      "tolerance_real_units": 2.0,
+      "real_span": 0.33534540576794125,
+      "span_sufficient": false,
+      "outside_fit_range_samples": [],
+      "residual_passed": true
+    }
+  ],
+  "signed_real_errors": [
+    [
+      -3.552713678800501e-15,
+      0.0,
+      8.881784197001252e-16,
+      0.0,
+      2.220446049250313e-16,
+      8.881784197001252e-16
+    ],
+    [
+      0.501660868871852,
+      -0.5109124248598107,
+      8.881784197001252e-16,
+      -7.105427357601002e-15,
+      -2.220446049250313e-16,
+      8.881784197001252e-16
+    ],
+    [
+      -0.501660868871852,
+      -0.5109124248598356,
+      -7.105427357601002e-15,
+      -7.105427357601002e-15,
+      -2.220446049250313e-16,
+      0.0
+    ]
+  ],
+  "passed": false,
+  "verified_for_hardware": false,
+  "motor_commands_sent": 0,
+  "limitations": [
+    "Operator visual references, not independent angle metrology",
+    "Physical scene registration is a separate gate",
+    "No candidate coefficients modified"
+  ],
+  "mapping": "context/sim_to_real_mapping_refit123.draft.json",
+  "poses_file": "artifacts/control/independent_validation_refit123_retry_20261105.json"
+}

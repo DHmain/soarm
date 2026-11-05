@@ -1,0 +1,39 @@
+Command: python -m unittest discover -s tests -p test_floor_probe.py -v
+test_floor_capture_cannot_enable_control (test_floor_probe.FloorProbeTests.test_floor_capture_cannot_enable_control) ... ok
+test_lowest_box_surface_follows_posture (test_floor_probe.FloorProbeTests.test_lowest_box_surface_follows_posture) ... ok
+test_stationary_capture_and_motion_rejection (test_floor_probe.FloorProbeTests.test_stationary_capture_and_motion_rejection) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.289s
+
+OK
+
+Command: python -m unittest discover -s tests -p test_fit_display_mapping.py -v
+test_bare_endpoint_replacement_preserves_arms (test_fit_display_mapping.FitDisplayMappingTests.test_bare_endpoint_replacement_preserves_arms) ... ok
+test_display_candidate_cannot_enable_control (test_fit_display_mapping.FitDisplayMappingTests.test_display_candidate_cannot_enable_control) ... ok
+test_display_context_hash_required (test_fit_display_mapping.FitDisplayMappingTests.test_display_context_hash_required) ... ok
+test_display_conversion_and_range_warning (test_fit_display_mapping.FitDisplayMappingTests.test_display_conversion_and_range_warning) ... ok
+test_fixture_compiled_at_base_center (test_fit_display_mapping.FitDisplayMappingTests.test_fixture_compiled_at_base_center) ... ok
+test_missing_samples_and_bad_identity_rejected (test_fit_display_mapping.FitDisplayMappingTests.test_missing_samples_and_bad_identity_rejected) ... ok
+test_mount_diagnostic_is_local_and_preserves_joint_limits (test_fit_display_mapping.FitDisplayMappingTests.test_mount_diagnostic_is_local_and_preserves_joint_limits) ... ok
+test_nonfinite_or_small_span_rejected (test_fit_display_mapping.FitDisplayMappingTests.test_nonfinite_or_small_span_rejected) ... ok
+test_offline_inverse_roundtrip_and_no_extrapolation (test_fit_display_mapping.FitDisplayMappingTests.test_offline_inverse_roundtrip_and_no_extrapolation) ... ok
+test_recovers_scale_offset_and_no_execution_verification (test_fit_display_mapping.FitDisplayMappingTests.test_recovers_scale_offset_and_no_execution_verification) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.625s
+
+OK
+
+Command: python -m unittest discover -s tests -p test_pose_pairs.py -v
+test_actual_movement_after_capture_prevents_save (test_pose_pairs.PosePairTests.test_actual_movement_after_capture_prevents_save) ... ok
+test_camera_shortcut_does_not_edit_and_f7_decreases (test_pose_pairs.PosePairTests.test_camera_shortcut_does_not_edit_and_f7_decreases) ... ok
+test_independent_edit_required_and_confirmed_pair_persists (test_pose_pairs.PosePairTests.test_independent_edit_required_and_confirmed_pair_persists) ... ok
+test_measurement_cannot_enable_motor_control (test_pose_pairs.PosePairTests.test_measurement_cannot_enable_motor_control) ... ok
+test_other_joint_outside_allows_edit_but_blocks_save_until_repaired (test_pose_pairs.PosePairTests.test_other_joint_outside_allows_edit_but_blocks_save_until_repaired) ... ok
+test_unedited_selected_joint_cannot_mislabel_capture (test_pose_pairs.PosePairTests.test_unedited_selected_joint_cannot_mislabel_capture) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.013s
+
+OK

@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-04",
+  "layout": {
+    "robot_base_xy_m": [
+      0,
+      0
+    ],
+    "cube_xyz_m": [
+      0.22,
+      0,
+      0.0425
+    ],
+    "box_xyz_m": [
+      0.29,
+      0,
+      0.03
+    ],
+    "start_pan_deg": 0,
+    "cube_jitter_default_mm": 0
+  },
+  "preview": "artifacts/control/2026-11-04-aligned-front.png",
+  "visual_alignment_verified": true,
+  "successful_collection_verified": false,
+  "rollouts": [
+    {
+      "manifest": "data/motion/aligned_layout_20261104/manifest.json",
+      "successes": 0,
+      "failures": [
+        "RuntimeError: IK unreachable [0.31  0.    0.078]: residual=[-2.60648085e-03  8.21470440e-10 -3.01226200e-03  8.25849127e-03\n  2.77127922e-05  3.41600686e-04  1.91224141e-04]"
+      ]
+    },
+    {
+      "manifest": "data/motion/aligned_layout_029_20261104/manifest.json",
+      "successes": 0,
+      "failures": [
+        "MotionRejected: Vertical phase lost downward tool orientation"
+      ]
+    },
+    {
+      "manifest": "data/motion/aligned_layout_028_20261104/manifest.json",
+      "successes": 0,
+      "failures": [
+        "RuntimeError: Physical cube-in-box success criteria failed"
+      ]
+    },
+    {
+      "manifest": "data/motion/aligned_layout_verified_20261104/manifest.json",
+      "successes": 0,
+      "failures": [
+        "RuntimeError: Physical cube-in-box success criteria failed"
+      ]
+    },
+    {
+      "manifest": "data/motion/aligned_layout_transfer_20261104/manifest.json",
+      "successes": 0,
+      "failures": [
+        "RuntimeError: Physical cube-in-box success criteria failed"
+      ]
+    },
+    {
+      "manifest": "data/motion/aligned_layout_xjitter_20261104/manifest.json",
+      "successes": 0,
+      "failures": [
+        "RuntimeError: Physical cube-in-box success criteria failed",
+        "RuntimeError: Physical cube-in-box success criteria failed",
+        "RuntimeError: Physical cube-in-box success criteria failed"
+      ]
+    }
+  ],
+  "regression_log": "artifacts/control/2026-11-04-aligned-final-regression.txt",
+  "guards": "unchanged; failed episodes rejected",
+  "viewer": "Front viewer running; observed recording phases through close at sim 12s; completion pending",
+  "next_action": "Adapt guarded approach/grasp and forward transfer planning for the aligned box; do not admit failed trials"
+}

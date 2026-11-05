@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-04",
+  "command": "python -m unittest discover -s tests",
+  "test_count": 50,
+  "test_log": "artifacts/control/2026-11-04-teleop-mujoco-tests.txt",
+  "cli_help_passed": true,
+  "hardware_connected": false,
+  "gui_verified": false,
+  "status": "implemented_offline_unit_tests_passed",
+  "limitations": [
+    "No measured mapping; execute gated before serial access",
+    "No hardware or GUI trial",
+    "Free joint teleoperation, not autonomous task controller"
+  ]
+}

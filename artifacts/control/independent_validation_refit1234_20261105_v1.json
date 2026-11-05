@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "source": "operator_visual_pose_pairs",
+  "verified": false,
+  "scene_registration_verified": false,
+  "metadata": {
+    "robot_id": "my_follower_arm",
+    "cached_calibration_sha256": "2651cc7c35ad71507d501b514e2418cdc53b6a5ef65335e51e4ac94e32e80109",
+    "motor_readback_sha256": "41954f5f7302f7f7b84713b57bfb8097fd4e78b50df2447304b797b8088e4bb4",
+    "starting_display_alignment": "artifacts/control/2026-11-05-display-mapping-refit1234.json",
+    "finger_visualization": "bare_fingers_added_pads_hidden",
+    "purpose": "independent_validation"
+  },
+  "paired_joint_samples": [],
+  "hardware_commands_sent": 0
+}

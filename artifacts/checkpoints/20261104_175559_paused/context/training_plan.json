@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-03",
+  "document": "docs/vision_training_workflow.md",
+  "status": "V05_V06_implemented_waiting_host_gpu_execution",
+  "active_phase": "V05",
+  "execution_authorization": "User explicitly requested simulation training; simulation assets, synthetic datasets, YOLO and ACT training/evaluation authorized. No real hardware motion or external publishing. Latest steering: require CUDA and official YOLO installation before further simulation training; no CPU or substitute detector fallback.",
+  "phase_status_vocabulary": [
+    "planned",
+    "in_progress",
+    "implemented_unverified",
+    "verified",
+    "needs_user_input"
+  ],
+  "phases": [
+    {
+      "id": "V01",
+      "name": "container_scene_and_dual_cameras",
+      "status": "verified",
+      "depends_on": [],
+      "acceptance_reference": "docs/vision_training_workflow.md#v01",
+      "evidence": [
+        "scenes/cube_box.xml",
+        "src/soarm/vision.py",
+        "artifacts/training/checked_front.png",
+        "artifacts/training/checked_wrist.png",
+        "tests/test_box_cameras.py"
+      ],
+      "unresolved": [
+        "Camera placement uses provisional local axes; real calibration remains pending"
+      ]
+    },
+    {
+      "id": "V02",
+      "name": "container_expert_and_success_criteria",
+      "status": "implemented_unverified",
+      "depends_on": [
+        "V01"
+      ],
+      "acceptance_reference": "docs/vision_training_workflow.md#v02",
+      "evidence": [
+        "src/soarm/box_task.py",
+        "artifacts/training/box-teacher-preflight.json",
+        "artifacts/control/2026-11-04-floor-box032-validation.json",
+        "artifacts/control/2026-11-04-pilot50-complete.json",
+        "artifacts/control/2026-11-04-real-start-pose-validation.json"
+      ],
+      "unresolved": [
+        "Standalone floor-cube/aligned-box teacher succeeded 50/50 at X \u00b11mm. Broad workspace/yaw robustness, camera housing/cable collision modeling and real calibration remain unverified."
+      ]
+    },
+    {
+      "id": "V03",
+      "name": "yolo_synthetic_data_and_training",
+      "status": "verified",
+      "depends_on": [
+        "V01"
+      ],
+      "acceptance_reference": "docs/vision_training_workflow.md#v03",
+      "evidence": [
+        "artifacts/training/yolo_cube_box_20261103_152602/run.json",
+        "artifacts/training/yolo_cube_box_20261103_152602/weights/best.pt",
+        "data/detection/cube_box_v1/validation.json",
+        "artifacts/training/yolo_evaluation_20261103_153323/evaluation.json"
+      ],
+      "unresolved": [
+        "Verified on limited synthetic held-out scenes only; real imagery and broad scene robustness unverified"
+      ]
+    },
+    {
+      "id": "V04",
+      "name": "vision_to_3d_and_box_interior",
+      "status": "verified",
+      "depends_on": [
+        "V03"
+      ],
+      "acceptance_reference": "docs/vision_training_workflow.md#v04",
+      "evidence": [
+        "artifacts/perception/positions_20261103_161636/report.json",
+        "src/soarm/perception/geometry.py",
+        "src/soarm/perception/detector.py",
+        "src/soarm/perception/estimate_scene.py",
+        "tests/test_perception_geometry.py",
+        "docs/position_estimation.md"
+      ],
+      "unresolved": [
+        "Verification is static RGB-D replay of exact-image official GPU detections; live CUDA inference not run in agent session",
+        "Red/blue color and known upright square geometry priors; no real RGB-only or independent-seed generalization claim"
+      ]
+    },
+    {
+      "id": "V05",
+      "name": "vision_closed_loop_expert",
+      "status": "implemented_unverified",
+      "depends_on": [
+        "V02",
+        "V04"
+      ],
+      "acceptance_reference": "docs/vision_training_workflow.md#v05",
+      "evidence": [
+        "src/soarm/control/vision_expert.py",
+        "src/soarm/control/validate_vision.py",
+        "artifacts/control/mechanics-fixture-report.json",
+        "artifacts/control/render-compatibility.json"
+      ],
+      "unresolved": [
+        "Mechanical sensor-double trials passed; actual official CUDA vision-controlled trials not executed in restricted agent session",
+        "Camera housing/cables are not collision-modeled; actual device transfer not validated"
+      ]
+    },
+    {
+      "id": "V06",
+      "name": "recording_contract_and_10_episodes",
+      "status": "implemented_unverified",
+      "depends_on": [
+        "V05"
+      ],
+      "acceptance_reference": "docs/vision_training_workflow.md#v06",
+      "evidence": [
+        "src/soarm/recording/episode.py",
+        "src/soarm/recording/collect.py",
+        "src/soarm/recording/validate_dataset.py",
+        "artifacts/control/recorder-api-test.json",
+        "docs/simulation_collection.md",
+        "artifacts/control/2026-11-04-reference-collection-validation.json",
+        "docs/reference_simulation_collection.md"
+      ],
+      "unresolved": [
+        "Standalone teacher 50-episode reference-format dataset fully validated; not live-vision V06 acceptance.",
+        "Official CUDA/live position and live physics V05 gates and image-estimate recording contract remain pending/paused."
+      ]
+    },
+    {
+      "id": "V07",
+      "name": "pilot_100_then_1000_successes",
+      "status": "planned",
+      "depends_on": [
+        "V06"
+      ],
+      "acceptance_reference": "docs/vision_training_workflow.md#v07",
+      "evidence": [],
+      "unresolved": []
+    },
+    {
+      "id": "V08",
+      "name": "act_imitation_training",
+      "status": "implemented_unverified",
+      "depends_on": [
+        "V06"
+      ],
+      "acceptance_reference": "docs/vision_training_workflow.md#v08",
+      "evidence": [
+        "src/soarm/training/train_act.py",
+        "docs/training_commands.md"
+      ],
+      "unresolved": [
+        "Training CLI only; no ACT run has been performed",
+        "V04/V05/V06 vision-driven episodes and their recording contract must be implemented and verified first",
+        "Requires GPU-enabled ordinary terminal"
+      ]
+    },
+    {
+      "id": "V09",
+      "name": "guarded_learned_policy_evaluation",
+      "status": "planned",
+      "depends_on": [
+        "V08"
+      ],
+      "acceptance_reference": "docs/vision_training_workflow.md#v09",
+      "evidence": [],
+      "unresolved": []
+    },
+    {
+      "id": "V10",
+      "name": "real_device_transfer",
+      "status": "implemented_unverified",
+      "depends_on": [
+        "V09"
+      ],
+      "acceptance_reference": "docs/vision_training_workflow.md#v10",
+      "evidence": [
+        "scripts/replay_sim_on_real.py",
+        "src/soarm/control/replay_hardware.py",
+        "artifacts/control/2026-11-04-hardware-replay-implementation.json"
+      ],
+      "unresolved": [
+        "Standalone playback code only; actual hardware execution and trained-policy transfer remain unverified.",
+        "Measured real/sim joint and gripper mapping and physical scene registration absent.",
+        "Full replay blocked by observed-state joint limit at frame 814 and action/table collision at frame 305.",
+        "Camera calibration and preceding learned-policy evaluation remain pending."
+      ]
+    }
+  ],
+  "notes": [
+    "V08 small-data training smoke test may follow V06; final large-data training follows V07.",
+    "Current verified baseline is fixed-pose cube-to-riser, not cube-in-box or vision control.",
+    "Phase headings carry stable IDs; locate by ID if a Markdown renderer produces a different anchor.",
+    "A single privileged teacher cube-in-box trial succeeded during preparation; this does not verify all V02 acceptance criteria.",
+    "Training code moved to src/soarm/training with backwards-compatible script wrappers. ACT offline CLI is implemented but no action dataset or learned-policy success is claimed.",
+    "YOLO11n GPU training completed for 40 epochs; checkpoint hash matches report and 60 test prediction images exist. No robot action episodes or trained ACT policy yet.",
+    "V04: 30 static reconstructed scenes passed XY/Z/yaw and safe interior checks; 60 original JPEG hashes matched cached YOLO predictions. Ground truth is evaluator-only. V05 motion and action collection remain pending.",
+    "Real user demonstrations located and structurally inspected: ssafy_task/so101_task001_20261103_163858, 10 episodes/5381 frames. Success is user-reported; task label says ball. Simulation task remains cube.",
+    "V05/V06 implemented with fail-closed CUDA gates. Three mechanics-only fixture trials succeeded; recorder API saved/decoded/reloaded temporary synthetic 2x15 frames. Fixture exports are forbidden. No actual simulated vision action dataset yet.",
+    "2026-11-04: User requested standalone teacher collection matching so101_task001_20261104_111247 (LeRobot v3, dual 640x480 AV1 at 30Hz). New collector implemented; actual run and validation tracked in context/state.json motion_generator.reference_collection. This is separate from paused V05/V06 live vision acceptance and creates no live-vision training contract.",
+    "2026-11-04: Reference-format recorder collected 841 actual simulation frames per camera; AV1 full decode, reference feature schema, timing, raw state/action equality and LeRobot readback passed (artifacts/control/2026-11-04-reference-collection-validation.json). Outcome was failed/guard-rejected, stored only in rejected/. No successful V06/live-vision milestone or ACT readiness claimed; 32 tests passed.",
+    "2026-11-04: User requested 50 pilot episodes referring to lectures, then specified floor cube and box +3cm. Collected 50/50 actual teacher successes with two 640x480 AV1 cameras at 30Hz; 63,000 frames per camera, 45/5 episode split. Full decode/schema/sync/LeRobot readback, video copy hashes, indexed phase readback and 34 tests passed. Evidence artifacts/control/2026-11-04-pilot50-complete.json. No ACT/YOLO training, live vision or hardware motion claimed.",
+    "2026-11-04: New default simulator starting pose approximates real reference episode-0 observation.state, projected within existing actuator/contact constraints. It differs from exact real values (notably elbow 97.54 -> 88.62 model degrees); physical sign/zero/gripper mapping remains unverified. Guarded elbow preparation avoids direct-approach self-contact. One full physical rollout/1320 frames and 36 tests passed. Legacy --start-pose zero retained; old pilot50 not rewritten. Evidence artifacts/control/2026-11-04-real-start-pose-validation.json"
+  ],
+  "decisions": {
+    "object": "cube",
+    "classes": [
+      "cube",
+      "box"
+    ],
+    "front_role": "Detect cube and box; estimate box pose and usable interior from image. No externally supplied box pose at student runtime.",
+    "wrist_role": "Grasp alignment refinement before vertical descent",
+    "policy": "ACT imitation learning; YOLO detection trained separately",
+    "ground_truth": "Permitted for explicit teacher, synthetic labels and evaluation only; not student runtime pose inputs",
+    "wrist_camera_body": "gripper, rotated by servo 5 wrist_roll; earlier servo 6 statement superseded",
+    "motion": "Align above, descend vertically, grip, lift vertically, transfer, descend, release; reject singularity/branch/collision violations"
+  },
+  "unresolved_inputs": [
+    {
+      "id": "U01",
+      "item": "Camera offset source frame, 20-degree tilt reference/sign, optical roll and measured intrinsics",
+      "impact": "Approximate simulation placement possible; precise real-camera transfer unverified",
+      "sources": [
+        "camera_rel.txt",
+        "image.png"
+      ]
+    },
+    {
+      "id": "U02",
+      "item": "Actual cube size and box interior dimensions/height",
+      "impact": "Simulation may use explicitly provisional geometry; real matching requires measurement"
+    },
+    {
+      "id": "U03",
+      "item": "Real DAY2 dataset located: 10 episodes, 5381 frames, front/wrist 640x480 at 30Hz. Task label is ball-in-box; actual object, units and full synchronization remain to verify.",
+      "impact": "Available as separate real imitation-learning source, not a replacement for simulation cube V06 evidence"
+    }
+  ],
+  "environment_gate": {
+    "status": "host_passed_agent_gpu_inaccessible",
+    "evidence": [
+      "artifacts/environment/host-ready.json",
+      "artifacts/environment/agent-after-yolo-install.json",
+      "docs/simulation_training_run.md"
+    ],
+    "require_cuda": true,
+    "require_official_ultralytics": true,
+    "fallback_permitted": false
+  },
+  "entrypoints": {
+    "documentation": "docs/training_commands.md",
+    "generate": "src/soarm/training/prepare_detection.py",
+    "validate": "src/soarm/training/validate_detection.py",
+    "yolo_train": "src/soarm/training/train_yolo.py",
+    "yolo_evaluate": "src/soarm/training/evaluate_yolo.py",
+    "act_train": "src/soarm/training/train_act.py",
+    "gpu_launcher": "scripts/train_simulation.sh",
+    "positions_live": "src/soarm/perception/estimate_scene.py",
+    "positions_validation": "src/soarm/perception/validate_positions.py",
+    "live_control_validation": "src/soarm/control/validate_vision.py",
+    "simulation_collector": "src/soarm/recording/collect.py",
+    "simulation_dataset_validation": "src/soarm/recording/validate_dataset.py",
+    "collection_launcher": "scripts/collect_simulation.sh"
+  },
+  "standalone_teacher_pilot": {
+    "status": "complete",
+    "episodes": 50,
+    "dataset": "data/episodes/so101_floor_pilot50_20261104/dataset",
+    "evidence": "artifacts/control/2026-11-04-pilot50-complete.json",
+    "scope": "Privileged teacher, floor cube and box X=.32 m, dual 640x480 AV1 at 30 Hz; distinct from paused live-vision V05/V06 acceptance"
+  }
+}

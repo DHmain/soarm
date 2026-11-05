@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-05",
+  "scope": "Offline software tests and numeric consistency only; no hardware import/connection by draft generation",
+  "draft": "context/sim_to_real_mapping_affine.draft.json",
+  "seed": 20261105,
+  "samples": 1000,
+  "max_display_vs_control_inverse_error_rad": 8.881784197001252e-16,
+  "max_roundtrip_real_error": 2.842170943040401e-14,
+  "unverified_hardware_execution_blocked": true,
+  "motor_commands_sent": 0,
+  "robot_connected": false,
+  "limitations": [
+    "No independent physical validation or scene registration performed",
+    "Independent evidence required before actual execution",
+    "Gripper retains explicitly documented over-close saturation from existing execution contract"
+  ]
+}

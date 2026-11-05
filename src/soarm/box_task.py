@@ -29,14 +29,14 @@ class BoxTask(Task):
             return self.cube_estimate.copy()
         return super().observed_cube()
 
-    def success(self):
+    def success(self, *, require_open_gripper=True):
         d,m=self.data,self.model
         p=d.body('cube').xpos
         R=d.body('cube').xmat.reshape(3,3)
         half=np.abs(R)@m.geom('cube').size
         b=d.body('box').xpos
         inside=bool(np.all(np.abs(p[:2]-b[:2])+half[:2] < .037))
-        released=bool(d.qpos[5]>.65)
+        released=bool(d.qpos[5]>.65) or not require_open_gripper
         stable=bool(abs(p[2]-.0425)<.004 and np.linalg.norm(d.qvel[6:])<.01)
         lifted=any(t['phase']=='lift' and t['cube'][2]>.055 for t in self.trace)
         return bool(inside and released and stable and lifted)

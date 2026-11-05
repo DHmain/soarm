@@ -1,0 +1,25 @@
+{
+  "status": "five_pose_joint4_refit_complete_independent_validation_viewer_ready",
+  "pairs": "artifacts/control/recalibration_joint4_20261105_v1.json",
+  "report_pending_close": "artifacts/control/recalibration_joint4_20261105_v1_viewer.json",
+  "candidate": "artifacts/control/2026-11-05-display-mapping-refit1234.json",
+  "follower_serial": "5B14111556",
+  "torque_off_precondition_passed": true,
+  "hardware_commands_sent": 0,
+  "observed_stdout": "Follower feedback mirror ready",
+  "capture_plan": "Minimum and maximum comfortable positions plus3 intermediate matched poses; select4; C freeze; F7/F8 virtual adjust; Enter save",
+  "next_action": "Capture at least3 fresh independent whole poses with joint4 spanning low/mid/high and all six reviewed; no hardware control profile or floor binding promoted yet",
+  "draft": "context/sim_to_real_mapping_refit1234.draft.json",
+  "fit_snapshot": "artifacts/control/recalibration_joint4_20261105_v1_fit_snapshot.json",
+  "range_real_deg": [
+    -91.95604395604396,
+    86.50549450549451
+  ],
+  "user_endpoint_margin_deg": 3,
+  "additional_range_expansion_deg": 0,
+  "max_fit_residual_deg": 0.39791697288163164,
+  "max_leave_one_out_residual_deg": 0.9784691753800416,
+  "independent_validation_pairs": "artifacts/control/independent_validation_refit1234_20261105_v1.json",
+  "independent_validation_report_pending_close": "artifacts/control/independent_validation_refit1234_20261105_v1_viewer.json",
+  "other_joints_preserved": true
+}

@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-05",
+  "task": "USB-free real reference audit and isolated training-scene adaptation",
+  "status": "offline_audit_complete_adapted_teacher_not_ready_for_collection",
+  "reference": {
+    "dataset": "so101_task001_20261104_111247",
+    "episodes": 50,
+    "state_frames": 18044,
+    "full_video_frames_decoded": 36088,
+    "episode_video_clips_checked": 100,
+    "video_alignment_passed": true,
+    "metadata_visual_conflict": "Metadata says ball; sampled episodes0/25/49 wrist images show red cube/block",
+    "historical_calibration_missing": true
+  },
+  "implementation": [
+    "src/soarm/sim_to_real/reference_audit.py",
+    "src/soarm/sim_to_real/adapted_teacher.py",
+    "src/soarm/sim_to_real/validate_adapted_scene.py"
+  ],
+  "tests_passed": 15,
+  "test_log": "artifacts/sim_to_real/2026-11-05-adaptation-tests.txt",
+  "physical_diagnostic_attempts": 4,
+  "latest_range_constrained_preflight": {
+    "outcome": "rejected",
+    "error": "RuntimeError: IK unreachable [0.22  0.    0.068]: residual=[ 2.76302737e-03  5.60469486e-10 -1.53859240e-02  2.18535752e-02\n  8.19700682e-05  2.41714016e-03  4.09328545e-05]"
+  },
+  "approach_range_diagnosis": [
+    {
+      "joint": "wrist_flex",
+      "needed_real": 84.90784535039184,
+      "verified_range": [
+        -89.31868131868131,
+        64.35164835164835
+      ]
+    }
+  ],
+  "new_successful_training_episodes": 0,
+  "ACT_training_started": false,
+  "live_YOLO_executed": false,
+  "robot_USB_connected": false,
+  "camera_USB_connected": false,
+  "motor_commands_sent": 0,
+  "original_scene_start_and_pilot_manifest_unchanged": true,
+  "report": "docs/sim_to_real_offline_report_2026-11-05.md",
+  "next_actions": [
+    "Measure wrist_flex near required real85deg and independently validate expanded range; never just raise config bound",
+    "Measure bare-finger gap/TCP/contact to fix grasp loss with5mm floor margin",
+    "Calibrate front/wrist intrinsics/extrinsics; real video matching is not a camera calibration",
+    "Restore dataset-time calibration from logs/backups if available before reusing numeric poses",
+    "After gates pass, collect small successful adapted episodes and validate cameras/state/action; do not mix failed diagnostics with demonstrations"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-05",
+  "document": "FOLLOWER_WEB_GUIDE.md",
+  "scope": "Beginner manual only; server remains stopped; no USB access or motor command",
+  "validation": {
+    "local_links_checked": 5,
+    "missing_links": [],
+    "code_fences": "balanced",
+    "button_names": "matched to implemented UI",
+    "cli_help": "python scripts/follower_web.py --help passed"
+  },
+  "cross_links": [
+    "README.md",
+    "docs/follower_web_controller.md"
+  ]
+}

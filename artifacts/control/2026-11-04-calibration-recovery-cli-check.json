@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-04",
+  "status": "installed_calibration_flow_inspected_cli_help_verified_no_hardware_write",
+  "verified_command": "LD_LIBRARY_PATH=\"$CONDA_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\" python -m lerobot.scripts.lerobot_calibrate --help",
+  "initial_cli_issue": "CXXABI_1.3.15 missing with default system libstdc++; conda lib path resolves CLI import",
+  "installed_behavior": {
+    "existing_file_enter": "write cached calibration to motors",
+    "existing_file_c": "disable torque, move to middle, record range, write motors and save calibration"
+  },
+  "hardware_connected": false,
+  "calibration_written": false,
+  "mapping_after_calibration": "Recapture display alignment; previous hash-bound alignment becomes invalid"
+}

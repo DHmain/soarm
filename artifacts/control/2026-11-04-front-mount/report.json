@@ -1,0 +1,51 @@
+{
+  "command": "MUJOCO_GL=egl PYTHONPATH=src python (front mount geometry and render check)",
+  "mount": {
+    "position_world_m": [
+      0.0,
+      0.21,
+      0.54
+    ],
+    "forward_world": [
+      0.2736161146605349,
+      -0.2052120859954012,
+      -0.9396926207859084
+    ],
+    "mount_tilt_deg": 20.0,
+    "optical_axis_deg_from_down": 20.0,
+    "robot_left": "+Y",
+    "forward": "+X",
+    "height_reference": "table z=0",
+    "assumptions": [
+      "Zero fore/aft offset; lens located at reported pole position/height",
+      "Camera underneath mount: 20 degrees from downward vertical",
+      "Yaw toward nominal cube/box midpoint; optical roll keeps world up",
+      "Existing 48 degree vertical FOV retained; intrinsics not measured"
+    ],
+    "scope": "Standalone teacher only; historical detector scenes unchanged"
+  },
+  "visible_labels": [
+    [
+      0,
+      0.55390625,
+      0.2760416666666667,
+      0.0546875,
+      0.08541666666666667
+    ],
+    [
+      1,
+      0.4453125,
+      0.37916666666666665,
+      0.178125,
+      0.23333333333333334
+    ]
+  ],
+  "checks": [
+    "world camera position",
+    "20 degree optical inclination from down",
+    "cube and box visible in segmentation",
+    "historical training scene camera unchanged"
+  ],
+  "render": "artifacts/control/2026-11-04-front-mount/front.png",
+  "gui_verified": false
+}

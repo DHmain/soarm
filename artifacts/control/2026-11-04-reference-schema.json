@@ -1,0 +1,157 @@
+{
+  "reference": "so101_task001_20261104_111247",
+  "sha256_info": "991c1e4e40f9e7192c3b3fd2f00a529c4138bca5486ffcb71eb4ef01f406653e",
+  "fps": 30,
+  "episodes": 50,
+  "frames": 18044,
+  "features": {
+    "action": {
+      "dtype": "float32",
+      "names": [
+        "shoulder_pan.pos",
+        "shoulder_lift.pos",
+        "elbow_flex.pos",
+        "wrist_flex.pos",
+        "wrist_roll.pos",
+        "gripper.pos"
+      ],
+      "shape": [
+        6
+      ]
+    },
+    "observation.state": {
+      "dtype": "float32",
+      "names": [
+        "shoulder_pan.pos",
+        "shoulder_lift.pos",
+        "elbow_flex.pos",
+        "wrist_flex.pos",
+        "wrist_roll.pos",
+        "gripper.pos"
+      ],
+      "shape": [
+        6
+      ]
+    },
+    "observation.images.front": {
+      "dtype": "video",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "names": [
+        "height",
+        "width",
+        "channels"
+      ],
+      "info": {
+        "is_depth_map": false,
+        "video.height": 480,
+        "video.width": 640,
+        "video.codec": "av1",
+        "video.pix_fmt": "yuv420p",
+        "video.fps": 30,
+        "video.channels": 3,
+        "has_audio": false,
+        "video.g": 2,
+        "video.crf": 30,
+        "video.preset": 12,
+        "video.fast_decode": 0,
+        "video.video_backend": "pyav",
+        "video.extra_options": {}
+      }
+    },
+    "observation.images.wrist": {
+      "dtype": "video",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "names": [
+        "height",
+        "width",
+        "channels"
+      ],
+      "info": {
+        "is_depth_map": false,
+        "video.height": 480,
+        "video.width": 640,
+        "video.codec": "av1",
+        "video.pix_fmt": "yuv420p",
+        "video.fps": 30,
+        "video.channels": 3,
+        "has_audio": false,
+        "video.g": 2,
+        "video.crf": 30,
+        "video.preset": 12,
+        "video.fast_decode": 0,
+        "video.video_backend": "pyav",
+        "video.extra_options": {}
+      }
+    },
+    "timestamp": {
+      "dtype": "float32",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "frame_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "episode_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "task_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    }
+  },
+  "data_columns": [
+    "action",
+    "observation.state",
+    "timestamp",
+    "frame_index",
+    "episode_index",
+    "index",
+    "task_index"
+  ],
+  "task": {
+    "task_index": [
+      0
+    ],
+    "task": [
+      "Pick up the ball and place it into the box"
+    ]
+  },
+  "semantics": "File format verified; physical robot position units/calibration not established from dataset metadata",
+  "source_files": {
+    "src/soarm/recording/reference_episode.py": "5d1321e73a82345bd897086d3d60a7f05e87d2655e8daef0dcc3812905af24cc",
+    "src/soarm/recording/collect_reference.py": "228b79208911de4c3318bf7afbd9d4b42879730a5578cb36ed55cc50cd78770f",
+    "src/soarm/recording/generate_motion.py": "54552c698ce92052d7f8faf7f8565b6debdeab8b665f3802157f58a7ab24478d",
+    "src/soarm/recording/camera_mount.py": "256a6800ca439bc9eef80776e775b1733f27f3538b38e6b7c74df293ace77017",
+    "src/soarm/pick_place.py": "270ce93234fdd7ab3e37568a0d4f1ff23b99a22e59cc1db7968c8d555eb984e8",
+    "src/soarm/control/vision_expert.py": "ea695ae523b0406bf494e19b84866756eab198bd7048258a54ce1952a04640c0",
+    "scenes/cube_box.xml": "01fd14ad474e7b93fa6e256f0e24a75c9281a6b1cdca1278ffbee3d4e7481937"
+  }
+}

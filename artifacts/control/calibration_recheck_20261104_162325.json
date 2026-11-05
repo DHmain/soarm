@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-11-04T16:23:25.344404",
+  "mode": "read_only_calibration_recheck",
+  "motor_commands_sent": 0,
+  "torque_or_calibration_modified": false,
+  "roles": {
+    "follower": {
+      "port": "/dev/ttyACM1",
+      "robot_id": "my_follower_arm",
+      "supplied_file": "calib_follower.txt",
+      "error": "ConnectionError: \nCould not connect on port '/dev/ttyACM1'. Make sure you are using the correct port.\nTry running `lerobot-find-port`\n"
+    },
+    "leader": {
+      "port": "/dev/ttyACM0",
+      "robot_id": "my_leader_arm",
+      "supplied_file": "calib_leader.txt",
+      "error": "ConnectionError: \nCould not connect on port '/dev/ttyACM0'. Make sure you are using the correct port.\nTry running `lerobot-find-port`\n"
+    }
+  }
+}

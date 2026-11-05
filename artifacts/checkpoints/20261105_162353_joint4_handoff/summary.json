@@ -1,0 +1,53 @@
+{
+  "saved_at": "2026-11-05T16:23:53.022337",
+  "purpose": "Resume same project in new session without losing current progress",
+  "resume_guide": "docs/resume_joint4_2026-11-05.md",
+  "current_stage": "joint4_refit_complete_independent_validation_pending",
+  "joint4": {
+    "status": "refit_complete_user_following_confirmed_independent_samples0_viewer_exited_usb_read_error",
+    "pairs": "artifacts/control/recalibration_joint4_20261105_v1.json",
+    "report_pending_close": "artifacts/control/recalibration_joint4_20261105_v1_viewer.json",
+    "candidate": "artifacts/control/2026-11-05-display-mapping-refit1234.json",
+    "follower_serial": "5B14111556",
+    "torque_off_precondition_passed": true,
+    "hardware_commands_sent": 0,
+    "observed_stdout": "Follower feedback mirror ready",
+    "capture_plan": "Minimum and maximum comfortable positions plus3 intermediate matched poses; select4; C freeze; F7/F8 virtual adjust; Enter save",
+    "next_action": "Reconnect read-only viewer with unique v2 output; collect3 or more fresh independent reviewed poses; validate errors and all-joint spans; then reproject floor and revalidate guarded simulation",
+    "draft": "context/sim_to_real_mapping_refit1234.draft.json",
+    "fit_snapshot": "artifacts/control/recalibration_joint4_20261105_v1_fit_snapshot.json",
+    "range_real_deg": [
+      -91.95604395604396,
+      86.50549450549451
+    ],
+    "user_endpoint_margin_deg": 3,
+    "additional_range_expansion_deg": 0,
+    "max_fit_residual_deg": 0.39791697288163164,
+    "max_leave_one_out_residual_deg": 0.9784691753800416,
+    "independent_validation_pairs": "artifacts/control/independent_validation_refit1234_20261105_v1.json",
+    "independent_validation_report_pending_close": "artifacts/control/independent_validation_refit1234_20261105_v1_viewer.json",
+    "other_joints_preserved": true,
+    "independent_validation_saved_pairs": 0,
+    "user_visual_following_confirmed": true,
+    "viewer_status": "exited_usb_read_failure_no_status_packet",
+    "current_usb_connection": "not_rechecked_after_failure",
+    "current_torque": "not_rechecked_after_failure_last_startup_all_off"
+  },
+  "files_sha256": {
+    "context/state.json": "121da7a1c18abb752628a07fdacfaa7fa0cf6aa03788ab326bca913487acead2",
+    "context/training_plan.json": "3668bdee270183be973bf2eafe28b7381303f5c1e8a8f70d43aa1727d54ddbb2",
+    "RESUME.md": "c3c4d4c96c44c0fcdb2043211ce6cf377d90c9cdc278ae604829db28b174191e",
+    "docs/resume_joint4_2026-11-05.md": "10a6ca4b42c30211ac447d98a31d4fbc5544da22658443bff4c14adb0a023164",
+    "artifacts/control/recalibration_joint4_20261105_v1.json": "83a6afd9c3354785e8f76f37d8bb3d734933f190083a77ea04b0ec9b77bcef33",
+    "artifacts/control/recalibration_joint4_20261105_v1_fit_snapshot.json": "83a6afd9c3354785e8f76f37d8bb3d734933f190083a77ea04b0ec9b77bcef33",
+    "artifacts/control/2026-11-05-display-mapping-refit1234.json": "65ed5da1c9a70de1578d4ee507bb44b86a2e809dc18b302876eb45bf8613ad84",
+    "context/sim_to_real_mapping_refit1234.draft.json": "3eb3526652d69dc2c611b16b0c6d43b1e1a4bf0bb85159d7787d7d4b0d7d3b7d",
+    "artifacts/control/independent_validation_refit1234_20261105_v1.json": "818b4cd571f91f8ebab98146858b5ee63415c4800b287d77888c9328860ae39b",
+    "artifacts/control/independent_validation_refit1234_20261105_v1_viewer.json": "7feae999b6165e30274fc417025f5cf847246b702209049772a2782df6b6524e",
+    "context/floor_plane_refit123.json": "2172e6c0652e5f21440f42de614afc8161ebd4b6a5ff3178f07cd339709a61f9",
+    "context/floor_plane.json": "cb72b1c877f8aae16a9d162fba1b011f551dd5ac6aefcf1fb776121f0e45fbd2",
+    "artifacts/control/floor_contact_20261105.json": "14b90eebc53c6a34b3ee40bfd2e22cd7c80413d9d3c501eb8eaefa2b4d83ea73"
+  },
+  "verification": "Referenced files exist; JSON parse passed; handoff Markdown local links exist",
+  "no_commit_push_or_upload": true
+}

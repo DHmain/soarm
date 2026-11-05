@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "source": "operator_visual_pose_pairs",
+  "verified": false,
+  "scene_registration_verified": false,
+  "metadata": {
+    "robot_id": "my_follower_arm",
+    "cached_calibration_sha256": "1edcb54503b5ecd5762d3e168d1c0574e9ffa1d414540a2b6dfc919788c048c9",
+    "motor_readback_sha256": "063b6ff89f3156bdb7244d235ad6476a025528b22eea050ae9382842be7bb529",
+    "starting_display_alignment": "context/follower_display_alignment_v2.json"
+  },
+  "paired_joint_samples": [],
+  "hardware_commands_sent": 0
+}

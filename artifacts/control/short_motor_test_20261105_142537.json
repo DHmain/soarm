@@ -1,0 +1,14 @@
+{
+  "created_at": "2026-11-05T14:25:37.297226",
+  "mode": "read_only_preflight",
+  "commands_sent": 0,
+  "motor_commands_sent": 0,
+  "hardware_connected": false,
+  "feedback_samples": [],
+  "mapping": "context/sim_to_real_mapping_commissioning.json",
+  "floor": "context/floor_plane_refit123.json",
+  "motion": "joint1 +0.5deg over4s, return over4s; other targets fixed",
+  "scope": "Limited commissioning test; not episode replay, trained policy or general hardware validation",
+  "completed": false,
+  "error": "MotionRejected: Hardware feedback exceeds calibrated limits"
+}

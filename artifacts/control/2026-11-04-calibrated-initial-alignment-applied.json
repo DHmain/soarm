@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-04",
+  "status": "new_calibration_initial_pose_capture_passed_live_viewer_launched",
+  "alignment_file": "context/follower_display_alignment_v2.json",
+  "previous_alignment_preserved": "context/follower_display_alignment.json",
+  "target_profile": "context/simulation_start_pose.json",
+  "target_profile_matches": true,
+  "initial_alignment_error_rad": 0.0,
+  "stationary_samples": 10,
+  "maximum_sample_span": 0.0,
+  "motor_cache_match_required_and_passed": true,
+  "inspect_calibration_override_used": false,
+  "hardware_commands_sent": 0,
+  "torque_or_calibration_modified": false,
+  "scope": "display_only_single_pose",
+  "full_range_mapping_verified": false,
+  "direction_scale_verified": false,
+  "viewer_process_session": 59457,
+  "observed_stdout": [
+    "Initial-pose display alignment saved: context/follower_display_alignment_v2.json",
+    "Follower feedback mirror ready. SPACE arm/pause (--execute only). Close window to stop."
+  ],
+  "live_report_pending_close": "artifacts/control/2026-11-04-calibrated-initial-alignment-live.json",
+  "physical_visual_correspondence_independently_verified": false
+}

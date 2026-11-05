@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-04",
+  "user_change": "Cube directly on table; box moved from X=.29 to .32 m; preserve Y=0 alignment",
+  "layout": {
+    "cube_xyz_m": [
+      0.22,
+      0,
+      0.0125
+    ],
+    "box_xyz_m": [
+      0.32,
+      0,
+      0.03
+    ],
+    "pick_riser": "disabled/invisible",
+    "robot_pan_deg": 0
+  },
+  "physics_preflight": {
+    "command": "python scripts/generate_motion.py --episodes 5 --max-attempts 8 --jitter-mm 1 --root data/motion/floor_box032_five_trial_20261104",
+    "successes": 5,
+    "attempts": 5,
+    "manifest": "data/motion/floor_box032_five_trial_20261104/manifest.json"
+  },
+  "checks": [
+    "Cube settles on table at z\u2248.012488m with table/cube contact",
+    "Box drop evaluator probe settles at z\u2248.042488m with place_riser/cube contact",
+    "Guarded motion performs floor pick and near-edge placement without truth teleport or weld"
+  ],
+  "test_count": 34,
+  "test_log": "artifacts/control/2026-11-04-floor-layout-tests.txt",
+  "renderer_preview": "artifacts/control/2026-11-04-floor-box032-front.png",
+  "guard_min_sigma": 0.017972920780972457,
+  "guard_max_condition": 20.089490637328737,
+  "max_vertical_xy_error_m": 0.0015652347487672567,
+  "live_vision_verified": false,
+  "gui_revalidated": false
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": 2,
+  "source": "operator_visual_pose_pairs",
+  "verified": false,
+  "scene_registration_verified": false,
+  "metadata": {
+    "robot_id": "my_follower_arm",
+    "cached_calibration_sha256": "2651cc7c35ad71507d501b514e2418cdc53b6a5ef65335e51e4ac94e32e80109",
+    "motor_readback_sha256": "41954f5f7302f7f7b84713b57bfb8097fd4e78b50df2447304b797b8088e4bb4",
+    "starting_display_alignment": "artifacts/control/2026-11-05-display-mapping-candidate.json"
+  },
+  "paired_joint_samples": [
+    {
+      "captured_at": "2026-11-05T11:51:04.602027",
+      "real_pos": [
+        6.417582417582418,
+        -99.38461538461539,
+        97.27472527472527,
+        59.42857142857143,
+        3.912087912087912,
+        31.388329979879277
+      ],
+      "sim_rad": [
+        0.16075167316923025,
+        -1.685845680213682,
+        1.5603660223056817,
+        1.0444839010882907,
+        0.022524803436474505,
+        0.4339081625762432
+      ],
+      "selected_joint_index": 6,
+      "selected_joint_name": "gripper",
+      "edited_joint_names": [
+        "gripper"
+      ],
+      "initial_sim_rad": [
+        0.16075167316923025,
+        -1.685845680213682,
+        1.5603660223056817,
+        1.0444839010882907,
+        0.022524803436474505,
+        0.4949946863960448
+      ],
+      "adjustment_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.06108652381980162
+      ],
+      "reference_source": "operator_adjusted_virtual_pose_visually_confirmed",
+      "measurement_precision_verified": false
+    },
+    {
+      "captured_at": "2026-11-05T11:51:32.122504",
+      "real_pos": [
+        6.241758241758242,
+        -99.38461538461539,
+        97.27472527472527,
+        59.34065934065934,
+        3.912087912087912,
+        62.50838363514419
+      ],
+      "sim_rad": [
+        0.15768296239649296,
+        -1.685845680213682,
+        1.5603660223056817,
+        1.0429287396033975,
+        0.022524803436474505,
+        1.3053642968999306
+      ],
+      "selected_joint_index": 6,
+      "selected_joint_name": "gripper",
+      "edited_joint_names": [
+        "gripper"
+      ],
+      "initial_sim_rad": [
+        0.15768296239649296,
+        -1.685845680213682,
+        1.5603660223056817,
+        1.0429287396033975,
+        0.022524803436474505,
+        1.104651432920585
+      ],
+      "adjustment_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.20071286397934562
+      ],
+      "reference_source": "operator_adjusted_virtual_pose_visually_confirmed",
+      "measurement_precision_verified": false
+    }
+  ],
+  "hardware_commands_sent": 0
+}

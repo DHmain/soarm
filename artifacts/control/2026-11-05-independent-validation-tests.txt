@@ -1,0 +1,12 @@
+Command: PYTHONPATH=src python -m unittest discover -s tests -p test_affine_control_mapping.py -v
+test_draft_conversion_matches_display_and_cannot_execute (test_affine_control_mapping.AffineControlTests.test_draft_conversion_matches_display_and_cannot_execute) ... ok
+test_independent_evidence_required_even_if_flag_set (test_affine_control_mapping.AffineControlTests.test_independent_evidence_required_even_if_flag_set) ... ok
+test_independent_pose_evaluation_detects_residual_and_range (test_affine_control_mapping.AffineControlTests.test_independent_pose_evaluation_detects_residual_and_range) ... ok
+test_invalid_scale_rejected (test_affine_control_mapping.AffineControlTests.test_invalid_scale_rejected) ... ok
+test_limits_and_unverified_execution_still_rejected (test_affine_control_mapping.AffineControlTests.test_limits_and_unverified_execution_still_rejected) ... ok
+test_nonunit_scales_roundtrip_with_sign_and_offset (test_affine_control_mapping.AffineControlTests.test_nonunit_scales_roundtrip_with_sign_and_offset) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.016s
+
+OK

@@ -57,6 +57,11 @@ class VisionExpert(BoxTask):
     def run(self):
         return self.run_vision()
 
+    def placement_plan(self, box, clearance):
+        release_z = float(box['rim_z_m']) + .015
+        place = np.r_[np.asarray(box['center_world'])[:2], release_z]
+        return place, max(clearance, release_z + .01)
+
     def run_vision(self):
         self.trace=[]
         front=self._fresh('front',{'cube','box'})
@@ -84,9 +89,7 @@ class VisionExpert(BoxTask):
         fresh_box=self._fresh('front',{'box'})['box']
         self.box_estimate=np.asarray(fresh_box['center_world'],float)
         # Opening occurs above rim clearance, so the jaw need not spread inside narrow walls.
-        release_z=float(fresh_box['rim_z_m'])+.015
-        transfer_z=max(clearance,release_z+.01)
-        place=np.r_[self.box_estimate[:2],release_z]
+        place,transfer_z=self.placement_plan(fresh_box,clearance)
         self.move('transfer',np.r_[place[:2],transfer_z],-.15,3)
         self.move('lower',place,-.15,4)
         self.move('release',place,.8,6)

@@ -1,0 +1,16 @@
+{
+  "requested_at": "2026-11-05T12:16:24.766105",
+  "user_request": "Send simulated path motor postures to physical follower",
+  "current_pose_audit": "artifacts/control/current_pose_recheck_20261105_121608.json",
+  "current_pose_guard": "passed",
+  "hypothetical_paths_passed": 12,
+  "motor_commands_sent": 0,
+  "hardware_execution": "not_started_control_mapping_gate_unsatisfied",
+  "blockers": [
+    "context/sim_to_real_mapping.json absent; current affine candidate is explicitly display-only and unverified",
+    "Existing execution JointMapping supports arm sign/offset only, incompatible with fitted nonunit scales",
+    "Independent mapping error and physical scene registration remain unverified; unit-scale fit residuals previously exceed execution tolerance"
+  ],
+  "next_action": "Implement separate measured affine control-mapping validation and low-speed runner without weakening verified mapping, range, branch, collision or 5mm floor gates; validate independent poses before enabling torque",
+  "initial_serial_read_issue": "Initial handshake missed ID6 while old viewer exiting; subsequent standalone check passed all readback prerequisites"
+}

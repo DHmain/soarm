@@ -1,0 +1,13 @@
+{
+  "scope": "Offline dataset unit clue only; not historical calibration recovery",
+  "method": "Encoder increments relative to first observed state, allowing calibration zero offset",
+  "max_tick_fraction_residual_per_joint": [
+    2.294778823852539e-05,
+    5.340576171875e-05,
+    6.294250511018618e-05,
+    5.817413332920296e-05,
+    8.541345596313477e-05
+  ],
+  "consistent_with_degree_encoder_increments": true,
+  "historical_calibration_verified": false
+}

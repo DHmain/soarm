@@ -1,0 +1,15 @@
+{
+  "mode": "dry_run",
+  "dataset": "data/episodes/so101_floor_pilot50_20261104/dataset",
+  "episode": 0,
+  "hardware_connected": false,
+  "commands_sent": 0,
+  "speed": 0.25,
+  "completed": true,
+  "preflight_passed": true,
+  "frames": 150,
+  "source_duration_s": 4.9666666984558105,
+  "mapping_loaded": false,
+  "model_min_sigma": 0.03224702149494791,
+  "model_max_condition": 14.556138842693217
+}

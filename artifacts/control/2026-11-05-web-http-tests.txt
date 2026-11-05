@@ -1,0 +1,8 @@
+Command: PYTHONPATH=src python -m unittest discover -s tests -p test_web_http.py -v
+test_cross_origin_missing_header_and_path_traversal_rejected (test_web_http.WebHTTPTests.test_cross_origin_missing_header_and_path_traversal_rejected) ... ok
+test_page_and_real_control_routes (test_web_http.WebHTTPTests.test_page_and_real_control_routes) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.067s
+
+OK

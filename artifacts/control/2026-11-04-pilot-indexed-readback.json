@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "scope": "LeRobot indexed camera/state/action readback at task phase boundaries",
+  "episode_root": "data/episodes/so101_floor_pilot50_20261104/attempts/attempt_0000/accepted",
+  "checks": [
+    {
+      "frame": 0,
+      "phase": "approach",
+      "camera_rgb_mean_errors": {
+        "front": 1.11042490641276,
+        "wrist": 0.37253579457600905
+      }
+    },
+    {
+      "frame": 360,
+      "phase": "close",
+      "camera_rgb_mean_errors": {
+        "front": 1.1327379353841138,
+        "wrist": 1.6866183471679719
+      }
+    },
+    {
+      "frame": 749,
+      "phase": "lift",
+      "camera_rgb_mean_errors": {
+        "front": 1.119807434082034,
+        "wrist": 1.5399598693847665
+      }
+    },
+    {
+      "frame": 960,
+      "phase": "release",
+      "camera_rgb_mean_errors": {
+        "front": 1.1210434977213595,
+        "wrist": 1.5683856201171906
+      }
+    },
+    {
+      "frame": 1259,
+      "phase": "settle",
+      "camera_rgb_mean_errors": {
+        "front": 1.1100067138671932,
+        "wrist": 1.6028903706868505
+      }
+    }
+  ]
+}

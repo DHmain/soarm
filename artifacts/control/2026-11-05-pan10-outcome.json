@@ -1,0 +1,25 @@
+{
+  "report": "artifacts/control/short_motor_test_20261105_143026.json",
+  "completed": true,
+  "motor_commands_sent": 1196,
+  "commanded_pan_deg": 10,
+  "measured_pan_peak_from_start_deg": 9.375450618410031,
+  "measured_span_deg": [
+    9.375450618410031,
+    0.43017200030027747,
+    0.3553164147957597,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "final_error_deg": [
+    0.35048413526766464,
+    0.344137600240222,
+    0.3553164147957597,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "torque_on_exit": "retained ON",
+  "scope": "Limited pan10deg out and back; not all-joint/full-episode verification"
+}

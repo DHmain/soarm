@@ -1,0 +1,237 @@
+{
+  "source": "artifacts/control/independent_validation_refit123_retry_20261105.json",
+  "full_dataset": {
+    "scope": "held_out_visual_pose_validation_no_refit",
+    "poses": 5,
+    "joint_results": [
+      {
+        "joint": "shoulder_pan",
+        "max_abs_real_error": 0.501660868871852,
+        "tolerance_real_units": 1.0,
+        "real_span": 124.74725274725274,
+        "span_sufficient": true,
+        "outside_fit_range_samples": [],
+        "residual_passed": true
+      },
+      {
+        "joint": "shoulder_lift",
+        "max_abs_real_error": 0.5109124248598356,
+        "tolerance_real_units": 1.0,
+        "real_span": 115.34065934065934,
+        "span_sufficient": true,
+        "outside_fit_range_samples": [
+          2,
+          5
+        ],
+        "residual_passed": true
+      },
+      {
+        "joint": "elbow_flex",
+        "max_abs_real_error": 1.4210854715202004e-14,
+        "tolerance_real_units": 1.0,
+        "real_span": 92.21978021978022,
+        "span_sufficient": true,
+        "outside_fit_range_samples": [
+          5
+        ],
+        "residual_passed": true
+      },
+      {
+        "joint": "wrist_flex",
+        "max_abs_real_error": 7.105427357601002e-15,
+        "tolerance_real_units": 1.0,
+        "real_span": 29.626373626373624,
+        "span_sufficient": true,
+        "outside_fit_range_samples": [],
+        "residual_passed": true
+      },
+      {
+        "joint": "wrist_roll",
+        "max_abs_real_error": 1.4210854715202004e-14,
+        "tolerance_real_units": 1.0,
+        "real_span": 93.09890109890111,
+        "span_sufficient": true,
+        "outside_fit_range_samples": [
+          5
+        ],
+        "residual_passed": true
+      },
+      {
+        "joint": "gripper",
+        "max_abs_real_error": 1.7763568394002505e-15,
+        "tolerance_real_units": 2.0,
+        "real_span": 72.1663313212609,
+        "span_sufficient": true,
+        "outside_fit_range_samples": [],
+        "residual_passed": true
+      }
+    ],
+    "signed_real_errors": [
+      [
+        -3.552713678800501e-15,
+        0.0,
+        8.881784197001252e-16,
+        0.0,
+        2.220446049250313e-16,
+        8.881784197001252e-16
+      ],
+      [
+        0.501660868871852,
+        -0.5109124248598107,
+        8.881784197001252e-16,
+        -7.105427357601002e-15,
+        -2.220446049250313e-16,
+        8.881784197001252e-16
+      ],
+      [
+        -0.501660868871852,
+        -0.5109124248598356,
+        -7.105427357601002e-15,
+        -7.105427357601002e-15,
+        -2.220446049250313e-16,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        7.105427357601002e-15,
+        3.552713678800501e-15,
+        0.0,
+        0.0
+      ],
+      [
+        -3.552713678800501e-15,
+        1.4210854715202004e-14,
+        1.4210854715202004e-14,
+        3.552713678800501e-15,
+        -1.4210854715202004e-14,
+        1.7763568394002505e-15
+      ]
+    ],
+    "passed": false,
+    "verified_for_hardware": false,
+    "motor_commands_sent": 0,
+    "limitations": [
+      "Operator visual references, not independent angle metrology",
+      "Physical scene registration is a separate gate",
+      "No candidate coefficients modified"
+    ]
+  },
+  "in_range_subset": {
+    "scope": "held_out_visual_pose_validation_no_refit",
+    "poses": 3,
+    "joint_results": [
+      {
+        "joint": "shoulder_pan",
+        "max_abs_real_error": 0.501660868871852,
+        "tolerance_real_units": 1.0,
+        "real_span": 39.824175824175825,
+        "span_sufficient": true,
+        "outside_fit_range_samples": [],
+        "residual_passed": true
+      },
+      {
+        "joint": "shoulder_lift",
+        "max_abs_real_error": 0.5109124248598356,
+        "tolerance_real_units": 1.0,
+        "real_span": 53.8021978021978,
+        "span_sufficient": true,
+        "outside_fit_range_samples": [],
+        "residual_passed": true
+      },
+      {
+        "joint": "elbow_flex",
+        "max_abs_real_error": 7.105427357601002e-15,
+        "tolerance_real_units": 1.0,
+        "real_span": 58.10989010989011,
+        "span_sufficient": true,
+        "outside_fit_range_samples": [],
+        "residual_passed": true
+      },
+      {
+        "joint": "wrist_flex",
+        "max_abs_real_error": 7.105427357601002e-15,
+        "tolerance_real_units": 1.0,
+        "real_span": 29.626373626373624,
+        "span_sufficient": true,
+        "outside_fit_range_samples": [],
+        "residual_passed": true
+      },
+      {
+        "joint": "wrist_roll",
+        "max_abs_real_error": 2.220446049250313e-16,
+        "tolerance_real_units": 1.0,
+        "real_span": 2.989010989010989,
+        "span_sufficient": false,
+        "outside_fit_range_samples": [],
+        "residual_passed": true
+      },
+      {
+        "joint": "gripper",
+        "max_abs_real_error": 8.881784197001252e-16,
+        "tolerance_real_units": 2.0,
+        "real_span": 72.1663313212609,
+        "span_sufficient": true,
+        "outside_fit_range_samples": [],
+        "residual_passed": true
+      }
+    ],
+    "signed_real_errors": [
+      [
+        -3.552713678800501e-15,
+        0.0,
+        8.881784197001252e-16,
+        0.0,
+        2.220446049250313e-16,
+        8.881784197001252e-16
+      ],
+      [
+        -0.501660868871852,
+        -0.5109124248598356,
+        -7.105427357601002e-15,
+        -7.105427357601002e-15,
+        -2.220446049250313e-16,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        7.105427357601002e-15,
+        3.552713678800501e-15,
+        0.0,
+        0.0
+      ]
+    ],
+    "passed": false,
+    "verified_for_hardware": false,
+    "motor_commands_sent": 0,
+    "limitations": [
+      "Operator visual references, not independent angle metrology",
+      "Physical scene registration is a separate gate",
+      "No candidate coefficients modified"
+    ]
+  },
+  "excluded_from_subset": [
+    {
+      "sample": 2,
+      "sample_id": "f90d4bf6-4f36-4ca0-b419-94161cd35d48",
+      "reason": "outside preexisting fit range",
+      "joints": [
+        1
+      ]
+    },
+    {
+      "sample": 5,
+      "sample_id": "240b1487-c153-46bc-81ed-b215d2509b34",
+      "reason": "outside preexisting fit range",
+      "joints": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "subset_policy": "Exclude only outside preexisting calibration ranges; preserve every original sample; not residual-based filtering",
+  "hardware_verified": false,
+  "motor_commands_sent": 0
+}

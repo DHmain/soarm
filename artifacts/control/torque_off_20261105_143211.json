@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-11-05T14:32:11.473167",
+  "action": "user_requested_follower_torque_off",
+  "port": "/dev/ttyACM1",
+  "motor_position_commands_sent": 0,
+  "before": {
+    "shoulder_pan": 1,
+    "shoulder_lift": 1,
+    "elbow_flex": 1,
+    "wrist_flex": 1,
+    "wrist_roll": 1,
+    "gripper": 1
+  },
+  "after": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "all_torque_off": true
+}

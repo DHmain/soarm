@@ -1,0 +1,13 @@
+{
+  "source": "User reported real robot stands on a 1cm-thick mounting fixture",
+  "mount_thickness_m": 0.01,
+  "status": "user_reported_not_measured",
+  "existing_scene": "Robot mounting origin and table top both z=0",
+  "coordinate_implication": "If robot mounting plane is 10mm above the task tabletop: tabletop z=-0.01 in base frame, or base z=+0.01 in tabletop frame",
+  "unresolved": [
+    "Fixture footprint and collision geometry unknown",
+    "Confirm task objects rest on the same tabletop below the fixture",
+    "Base XY/yaw registration remains unmeasured"
+  ],
+  "scope": "Record only; no scene/controller/camera/existing dataset modified; no collision recheck yet"
+}

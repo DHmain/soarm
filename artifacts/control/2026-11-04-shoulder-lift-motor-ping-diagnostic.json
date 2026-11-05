@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-04T17:52:03.496462",
+  "mode": "read_only_ping_diagnostic",
+  "motor_register_writes": 0,
+  "port_tests": {
+    "/dev/ttyACM1": {
+      "1000000": {},
+      "500000": {},
+      "115200": {},
+      "57600": {}
+    },
+    "/dev/ttyACM0": {
+      "1000000": {}
+    }
+  }
+}

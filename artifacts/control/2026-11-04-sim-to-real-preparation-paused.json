@@ -1,0 +1,15 @@
+{
+  "paused_at": "2026-11-04T17:39:11.786844",
+  "reason": "explicit user request to pause",
+  "pose_pairs": "artifacts/control/2026-11-04-sequential-independent-pose-pairs.json",
+  "saved_pose_pairs": 2,
+  "live_session_report": "artifacts/control/2026-11-04-sequential-mapping-measurement-live.json",
+  "hardware_connected_after_exit": false,
+  "position_commands_sent": 0,
+  "calibration_sync_evidence": "artifacts/control/sim_to_real_step1_sync_20261104_172628.json",
+  "latest_initial_alignment": "context/follower_display_alignment_v3.json",
+  "active_sim_initial_profile": "context/simulation_start_pose.json",
+  "resume_step": "R03 shoulder_lift visual pose-pair measurement (key 2); review saved pairs before proceeding",
+  "full_mapping_verified": false,
+  "note": "Saved pairs preserved; unfinished manual editing is not promoted to a confirmed pose pair. Resume using a new output file or implement an explicit validated append mode."
+}

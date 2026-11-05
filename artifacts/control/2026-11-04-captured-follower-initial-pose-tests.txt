@@ -1,0 +1,10 @@
+........................................Follower feedback mirror ready. SPACE arm/pause (--execute only). Close window to stop.
+..CALIBRATION MISMATCH: <test_teleop_pipeline.PipelineTests.exercise.<locals>.Follower object at 0x7d6ad17d6cf0>; read-only cached coordinate preview, not verified joint angles.
+Follower feedback mirror ready. SPACE arm/pause (--execute only). Close window to stop.
+.Follower feedback mirror ready. SPACE arm/pause (--execute only). Close window to stop.
+.Follower feedback mirror ready. SPACE arm/pause (--execute only). Close window to stop.
+............
+----------------------------------------------------------------------
+Ran 56 tests in 5.729s
+
+OK

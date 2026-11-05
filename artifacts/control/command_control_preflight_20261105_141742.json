@@ -1,0 +1,16 @@
+{
+  "created_at": "2026-11-05T14:17:42.745000",
+  "request": "Proceed with command control",
+  "mapping": "context/sim_to_real_mapping_refit123.draft.json",
+  "validation_evidence": "artifacts/control/2026-11-05-control-independent-evidence.json",
+  "motor_commands_sent": 0,
+  "hardware_connected": false,
+  "gate": "rejected",
+  "error": "Hardware execution requires a verified mapping for this robot ID",
+  "blocking_conditions": [
+    "Execution mapping remains verified=false",
+    "New refit mapping floor reprojection exists only as inactive candidate; active floor is bound to older mapping",
+    "Actual physical scene registration remains unverified"
+  ],
+  "next_action": "Validate and bind the refitted floor/mount frame to execution mapping before enabling control; no artificial verification flags"
+}

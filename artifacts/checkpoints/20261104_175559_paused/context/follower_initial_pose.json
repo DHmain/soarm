@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "name": "user_confirmed_follower_initial_pose",
+  "captured_at": "2026-11-04T15:57:59.162998",
+  "source": "last_displayed_live_follower_feedback",
+  "source_report": "artifacts/control/2026-11-04-follower-calibration-diagnostic-viewer.json",
+  "source_report_sha256": "6c91c5f93abf0d2b60c85dc2993cb19af908726117157737eadacefd07a9650b",
+  "robot_id": "my_follower_arm",
+  "port": "/dev/ttyACM1",
+  "joint_names": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll",
+    "gripper"
+  ],
+  "source_raw": [
+    -1.4945054945054945,
+    -107.6043956043956,
+    89.36263736263736,
+    70.94505494505495,
+    3.208791208791209,
+    1.3726835964310227
+  ],
+  "source_units": {
+    "arm": "cached-calibration degrees; motor/cache mismatch observed",
+    "gripper": "cached 0..100 aperture"
+  },
+  "qpos_rad": [
+    -0.026084041568266905,
+    -1.8780509929152172,
+    1.559672250243724,
+    1.2382247967994937,
+    0.05600397160245541,
+    0.023957848345838428
+  ],
+  "qpos_deg": [
+    -1.4945054945054945,
+    -107.60439560439562,
+    89.36263736263736,
+    70.94505494505495,
+    3.208791208791209,
+    1.3726835964310227
+  ],
+  "calibration_mismatch": true,
+  "physical_calibration_verified": false,
+  "user_confirmed_as_initial_pose": true,
+  "physics_valid": false,
+  "physics_rejection": "shoulder_lift=-107.6044 degrees outside model lower limit near -100 degrees",
+  "values_clipped": false,
+  "motor_commands_sent": 0
+}

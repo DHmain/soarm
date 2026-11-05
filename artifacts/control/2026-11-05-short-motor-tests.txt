@@ -1,0 +1,48 @@
+Command: python -m unittest discover -s tests -p test_short_motor_test.py -v
+test_nonfinite_input_rejected (test_short_motor_test.ShortMotorPathTests.test_nonfinite_input_rejected) ... ok
+test_only_pan_moves_smoothly_and_returns (test_short_motor_test.ShortMotorPathTests.test_only_pan_moves_smoothly_and_returns) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+
+Command: python -m unittest discover -s tests -p test_hardware_replay.py -v
+test_arm_limit_violation_is_not_clipped (test_hardware_replay.HardwareReplayTests.test_arm_limit_violation_is_not_clipped) ... ok
+test_fake_transport_holds_current_before_enable_and_replays (test_hardware_replay.HardwareReplayTests.test_fake_transport_holds_current_before_enable_and_replays) ... ok
+test_mapping_roundtrip_and_declared_gripper_overclose (test_hardware_replay.HardwareReplayTests.test_mapping_roundtrip_and_declared_gripper_overclose) ... ok
+test_model_limit_overshoot_is_rejected (test_hardware_replay.HardwareReplayTests.test_model_limit_overshoot_is_rejected) ... ok
+test_unmeasured_gripper_opening_is_rejected (test_hardware_replay.HardwareReplayTests.test_unmeasured_gripper_opening_is_rejected) ... ok
+test_unverified_mapping_rejected_before_calibration_access (test_hardware_replay.HardwareReplayTests.test_unverified_mapping_rejected_before_calibration_access) ... ok
+test_wrong_start_pose_sends_no_goals_or_torque_enable (test_hardware_replay.HardwareReplayTests.test_wrong_start_pose_sends_no_goals_or_torque_enable) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.751s
+
+OK
+
+Command: python -m unittest discover -s tests -p test_affine_control_mapping.py -v
+test_draft_conversion_matches_display_and_cannot_execute (test_affine_control_mapping.AffineControlTests.test_draft_conversion_matches_display_and_cannot_execute) ... ok
+test_independent_evidence_required_even_if_flag_set (test_affine_control_mapping.AffineControlTests.test_independent_evidence_required_even_if_flag_set) ... ok
+test_independent_pose_evaluation_detects_residual_and_range (test_affine_control_mapping.AffineControlTests.test_independent_pose_evaluation_detects_residual_and_range) ... ok
+test_invalid_scale_rejected (test_affine_control_mapping.AffineControlTests.test_invalid_scale_rejected) ... ok
+test_limits_and_unverified_execution_still_rejected (test_affine_control_mapping.AffineControlTests.test_limits_and_unverified_execution_still_rejected) ... ok
+test_nonunit_scales_roundtrip_with_sign_and_offset (test_affine_control_mapping.AffineControlTests.test_nonunit_scales_roundtrip_with_sign_and_offset) ... ok
+test_whole_pose_refit_preserves_other_joints_and_rejects_heldout (test_affine_control_mapping.AffineControlTests.test_whole_pose_refit_preserves_other_joints_and_rejects_heldout) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.017s
+
+OK
+
+Command: python -m unittest discover -s tests -p test_floor_clearance.py -v
+test_fit_and_padding (test_floor_clearance.FloorClearanceTests.test_fit_and_padding) ... ok
+test_mapping_binding_rejects_changed_candidate (test_floor_clearance.FloorClearanceTests.test_mapping_binding_rejects_changed_candidate) ... ok
+test_reject_collinear_and_bad_padding (test_floor_clearance.FloorClearanceTests.test_reject_collinear_and_bad_padding) ... ok
+test_surface_clearance_rejects_and_does_not_change_target (test_floor_clearance.FloorClearanceTests.test_surface_clearance_rejects_and_does_not_change_target) ... ok
+test_tilt_uses_normal_distance (test_floor_clearance.FloorClearanceTests.test_tilt_uses_normal_distance) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.015s
+
+OK

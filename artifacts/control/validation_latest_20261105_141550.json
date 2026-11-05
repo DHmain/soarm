@@ -1,0 +1,138 @@
+{
+  "source": "artifacts/control/independent_validation_refit123_retry_20261105.json",
+  "saved_pairs": 7,
+  "in_range_count": 4,
+  "in_range_subset": {
+    "scope": "held_out_visual_pose_validation_no_refit",
+    "poses": 4,
+    "joint_results": [
+      {
+        "joint": "shoulder_pan",
+        "max_abs_real_error": 0.501660868871852,
+        "tolerance_real_units": 1.0,
+        "real_span": 39.824175824175825,
+        "span_sufficient": true,
+        "outside_fit_range_samples": [],
+        "residual_passed": true
+      },
+      {
+        "joint": "shoulder_lift",
+        "max_abs_real_error": 0.5109124248598356,
+        "tolerance_real_units": 1.0,
+        "real_span": 53.8021978021978,
+        "span_sufficient": true,
+        "outside_fit_range_samples": [],
+        "residual_passed": true
+      },
+      {
+        "joint": "elbow_flex",
+        "max_abs_real_error": 7.105427357601002e-15,
+        "tolerance_real_units": 1.0,
+        "real_span": 58.10989010989011,
+        "span_sufficient": true,
+        "outside_fit_range_samples": [],
+        "residual_passed": true
+      },
+      {
+        "joint": "wrist_flex",
+        "max_abs_real_error": 7.105427357601002e-15,
+        "tolerance_real_units": 1.0,
+        "real_span": 29.626373626373624,
+        "span_sufficient": true,
+        "outside_fit_range_samples": [],
+        "residual_passed": true
+      },
+      {
+        "joint": "wrist_roll",
+        "max_abs_real_error": 0.5021575391346182,
+        "tolerance_real_units": 1.0,
+        "real_span": 32.79120879120879,
+        "span_sufficient": true,
+        "outside_fit_range_samples": [],
+        "residual_passed": true
+      },
+      {
+        "joint": "gripper",
+        "max_abs_real_error": 3.552713678800501e-15,
+        "tolerance_real_units": 2.0,
+        "real_span": 72.1663313212609,
+        "span_sufficient": true,
+        "outside_fit_range_samples": [],
+        "residual_passed": true
+      }
+    ],
+    "signed_real_errors": [
+      [
+        -3.552713678800501e-15,
+        0.0,
+        8.881784197001252e-16,
+        0.0,
+        2.220446049250313e-16,
+        8.881784197001252e-16
+      ],
+      [
+        -0.501660868871852,
+        -0.5109124248598356,
+        -7.105427357601002e-15,
+        -7.105427357601002e-15,
+        -2.220446049250313e-16,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        7.105427357601002e-15,
+        3.552713678800501e-15,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -3.552713678800501e-15,
+        0.0,
+        7.105427357601002e-15,
+        -0.5021575391346182,
+        3.552713678800501e-15
+      ]
+    ],
+    "passed": true,
+    "verified_for_hardware": false,
+    "motor_commands_sent": 0,
+    "limitations": [
+      "Operator visual references, not independent angle metrology",
+      "Physical scene registration is a separate gate",
+      "No candidate coefficients modified"
+    ]
+  },
+  "excluded_from_subset": [
+    {
+      "sample": 2,
+      "sample_id": "f90d4bf6-4f36-4ca0-b419-94161cd35d48",
+      "reason": "outside preexisting fit range",
+      "joints": [
+        2
+      ]
+    },
+    {
+      "sample": 5,
+      "sample_id": "240b1487-c153-46bc-81ed-b215d2509b34",
+      "reason": "outside preexisting fit range",
+      "joints": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "sample": 6,
+      "sample_id": "c6e7a23a-4c52-4ec2-9165-0f5afb1095f5",
+      "reason": "outside preexisting fit range",
+      "joints": [
+        1
+      ]
+    }
+  ],
+  "subset_policy": "Exclude only preexisting fit-range violations; retain raw records; no residual filtering",
+  "hardware_verified": false,
+  "motor_commands_sent": 0
+}

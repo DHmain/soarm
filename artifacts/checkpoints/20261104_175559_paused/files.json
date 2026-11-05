@@ -1,0 +1,52 @@
+{
+  "context/state.json": {
+    "sha256": "c09ce4adc2cbd275d624f5b2ec5f8f5237aca5b7dab0215b69ac1f1c7aef31c7",
+    "snapshot": "artifacts/checkpoints/20261104_175559_paused/context/state.json"
+  },
+  "context/training_plan.json": {
+    "sha256": "734d017715c1053e69f920c11169a3b433c82a7ab55f2a1eca974d5dcfb70d0b",
+    "snapshot": "artifacts/checkpoints/20261104_175559_paused/context/training_plan.json"
+  },
+  "context/simulation_start_pose.json": {
+    "sha256": "87286de6fe76bda71ff1b1c4d7322ab8cd6212458abf7c0e27c44dc6018a113e",
+    "snapshot": "artifacts/checkpoints/20261104_175559_paused/context/simulation_start_pose.json"
+  },
+  "context/follower_initial_pose.json": {
+    "sha256": "8df38ca0e16e75054b7281bd0977660a2229104cd2711d7ddbb378b8edd759ed",
+    "snapshot": "artifacts/checkpoints/20261104_175559_paused/context/follower_initial_pose.json"
+  },
+  "context/follower_display_alignment_v3.json": {
+    "sha256": "0f591d9ee775b90b180df9b6e4064390e793d8f68cb077dc0401a6e5f7ec4317",
+    "snapshot": "artifacts/checkpoints/20261104_175559_paused/context/follower_display_alignment_v3.json"
+  },
+  "artifacts/control/2026-11-04-sequential-independent-pose-pairs.json": {
+    "sha256": "472154630e9119bf6aa6282101fc791b4d28c400e1f0f9f41838866dfabb07f5",
+    "snapshot": "artifacts/checkpoints/20261104_175559_paused/artifacts/control/2026-11-04-sequential-independent-pose-pairs.json"
+  },
+  "calib_follower.txt": {
+    "sha256": "1edcb54503b5ecd5762d3e168d1c0574e9ffa1d414540a2b6dfc919788c048c9",
+    "snapshot": "artifacts/checkpoints/20261104_175559_paused/calib_follower.txt"
+  },
+  "calib_leader.txt": {
+    "sha256": "6e112dffb8edb206e80a2896308b096f5e6ccc95a2d8477a1ab66f2e3bef3ed3",
+    "snapshot": "artifacts/checkpoints/20261104_175559_paused/calib_leader.txt"
+  },
+  "cached_calibration_follower": {
+    "sha256": "1edcb54503b5ecd5762d3e168d1c0574e9ffa1d414540a2b6dfc919788c048c9",
+    "snapshot": "artifacts/checkpoints/20261104_175559_paused/cached_calibration/my_follower_arm.json",
+    "scope": "cached file only; current motor match unverified"
+  },
+  "cached_calibration_leader": {
+    "sha256": "6e112dffb8edb206e80a2896308b096f5e6ccc95a2d8477a1ab66f2e3bef3ed3",
+    "snapshot": "artifacts/checkpoints/20261104_175559_paused/cached_calibration/my_leader_arm.json",
+    "scope": "cached file only; current motor match unverified"
+  },
+  "docs/resume_2026-11-04.md": {
+    "sha256": "a92540e59616f53f8d6612fc7c313dd8eb32b8b758f13c2bcbbfaa98bbd9a5b9",
+    "snapshot": "artifacts/checkpoints/20261104_175559_paused/docs/resume_2026-11-04.md"
+  },
+  "RESUME.md": {
+    "sha256": "f3f7774be0608bb39746109c0b7803af1f3bd88e35de585cc19257d352591bde",
+    "snapshot": "artifacts/checkpoints/20261104_175559_paused/RESUME.md"
+  }
+}

@@ -1,0 +1,977 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-04",
+  "objective": "SO101 simulated pick-and-place -> 1000 successful demonstrations -> LeRobot dataset -> ACT training -> real robot evaluation",
+  "current_stage": "paused_by_user_end_of_day",
+  "constraints": [
+    "Never modify, move, or generate files inside SO-ARM100/",
+    "Reuse existing lerobot environment; do not reinstall based only on decord pip-check warning",
+    "Align above object, then descend vertically before gripping; lift before lateral transfer",
+    "Reject singularity margins and IK branch changes; stop on violation"
+  ],
+  "sources": {
+    "historical_summary": "docs/SO101_MuJoCo_실습_진행요약.md",
+    "historical_model_output": "artifacts/inspection/joints.txt",
+    "current_model_output": "artifacts/inspection/2026-11-03-inspect.txt",
+    "training_workflow": "docs/vision_training_workflow.md",
+    "real_camera_practice": "docs/camera.md",
+    "wrist_camera_estimate": "camera_rel.txt",
+    "wrist_mount_sketch": "image.png",
+    "training_commands": "docs/training_commands.md",
+    "position_estimation": "docs/position_estimation.md",
+    "real_demonstration_inspection": "artifacts/environment/real-demonstrations-inspection.json",
+    "simulation_collection": "docs/simulation_collection.md",
+    "resume": "RESUME.md",
+    "teacher_pilot_manifest": "data/episodes/so101_floor_pilot50_20261104/pilot_manifest.json"
+  },
+  "environment": {
+    "python": "/home/ssafy/miniforge3/envs/lerobot/bin/python",
+    "reported_versions": {
+      "python": "3.12.16",
+      "mujoco": "3.8.1",
+      "lerobot": "0.6.0"
+    },
+    "version_evidence": "historical_summary; versions not rechecked during restructuring",
+    "known_issue": "pip check reported decord 0.6.0 unsupported platform; imports reportedly worked; full video decoding unverified",
+    "training_gate": {
+      "status": "host_cuda_yolo_training_verified_agent_gpu_still_hidden",
+      "latest_user_requirement": "CUDA and official YOLO must work before continuing",
+      "diagnostics": "artifacts/environment/agent-after-yolo-install.json",
+      "setup_instructions": "environment/TRAINING_SETUP.md",
+      "setup_script": "scripts/setup_training_environment.sh",
+      "cuda_compute_verified": true,
+      "ultralytics_installed": true,
+      "blockers": [
+        "Agent sandbox still cannot access GPU; GPU execution uses ordinary terminal"
+      ],
+      "no_cpu_fallback": true,
+      "host_cuda_compute_verified": true,
+      "agent_cuda_compute_verified": false,
+      "ultralytics_version": "8.4.199",
+      "host_evidence": "artifacts/environment/host-ready.json",
+      "cuda_compute_verification_scope": "host desktop terminal"
+    },
+    "required_shell_initialization": [
+      "source ~/miniforge3/bin/activate",
+      "conda activate lerobot"
+    ],
+    "shell_initialization_policy": "User requires both commands before project commands in every new shell session; absolute Python path alone is not a substitute.",
+    "host_gpu_report": {
+      "status": "nvidia_smi_passed_user_reported",
+      "evidence": "artifacts/environment/host-gpu-user-report.json",
+      "gpu": "RTX 4050",
+      "vram_mib": 6141,
+      "driver": "580.178.04",
+      "host_torch_cuda_compute": "verified_by_host_training"
+    }
+  },
+  "model": {
+    "path": "SO-ARM100/Simulation/SO101/scene.xml",
+    "bodies": 8,
+    "joints": 6,
+    "actuators": 6,
+    "physics_timestep_seconds": 0.002,
+    "joint_order": [
+      "shoulder_pan",
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex",
+      "wrist_roll",
+      "gripper"
+    ]
+  },
+  "milestones": [
+    {
+      "id": "00_environment",
+      "status": "completed_reported",
+      "evidence": "historical_summary"
+    },
+    {
+      "id": "01_model_inspection",
+      "status": "verified",
+      "evidence": "current_model_output"
+    },
+    {
+      "id": "02_joint_gripper_control",
+      "status": "headless_verified_gui_pending",
+      "artifact": "scripts/control_robot.py",
+      "evidence": "artifacts/control/2026-11-03-headless.json"
+    },
+    {
+      "id": "03_table_cube_camera",
+      "status": "verified_headless",
+      "artifact": "scenes/pick_place.xml",
+      "evidence": [
+        "artifacts/preflight/initial.png",
+        "artifacts/preflight/placed.png"
+      ]
+    },
+    {
+      "id": "04_expert_policy",
+      "status": "verified_fixed_pose_only",
+      "artifact": "src/soarm/pick_place.py",
+      "evidence": "artifacts/preflight/pick-place.json"
+    },
+    {
+      "id": "05_collect_10",
+      "status": "planned"
+    },
+    {
+      "id": "06_collect_100_analyze",
+      "status": "planned"
+    },
+    {
+      "id": "07_collect_1000_successes",
+      "status": "planned"
+    },
+    {
+      "id": "08_act_and_real_evaluation",
+      "status": "planned"
+    }
+  ],
+  "next_actions": [
+    {
+      "action": "Wait for explicit resume. Read docs/resume_2026-11-04.md and checkpoint summary first; check physical motor power/communication before R03 shoulder_lift measurement."
+    }
+  ],
+  "initial_experiment_plan": {
+    "environments": 1,
+    "rgb_cameras": 2,
+    "image_size_pixels": [
+      128,
+      256
+    ],
+    "recording_hz": 30,
+    "note": "Recording rate is separate from 500 Hz physics; verify video/state/action alignment on first 10 episodes. Two cameras are the target plan; current scene still has one overview camera.",
+    "camera_keys": [
+      "front",
+      "wrist"
+    ]
+  },
+  "verification": {
+    "inspection_from_external_cwd": "passed",
+    "python_syntax": "passed",
+    "SO-ARM100_content_hash_comparison": "passed_again_during_preflight",
+    "gui_control": "failed_to_launch: X11 Failed to open display :0",
+    "headless_control": {
+      "status": "passed_numerical_checks",
+      "evidence": "artifacts/control/2026-11-03-headless.json",
+      "output": "artifacts/control/2026-11-03-headless.txt",
+      "command": "/home/ssafy/miniforge3/envs/lerobot/bin/python scripts/check_control_headless.py"
+    },
+    "pick_place_preflight": {
+      "status": "passed",
+      "successes": 3,
+      "trials": 3,
+      "randomized": false,
+      "report": "artifacts/preflight/pick-place.json",
+      "command": "python scripts/preflight_pick_place.py --repeats 3",
+      "motion_rules": "vertical_descent_and_singularity_guards_passed",
+      "max_vertical_xy_error_m": 0.0009734585889835757,
+      "min_scaled_spatial_sigma": 0.03072305172079792,
+      "max_scaled_spatial_condition": 15.055743523234266
+    },
+    "camera_render": {
+      "status": "passed_egl_and_image_inspected",
+      "resolution": [
+        256,
+        256
+      ],
+      "artifacts": [
+        "artifacts/preflight/initial.png",
+        "artifacts/preflight/placed.png"
+      ]
+    },
+    "motion_guard_negative_tests": {
+      "status": "passed",
+      "tests": 5,
+      "command": "python -m unittest discover -s tests",
+      "artifact": "tests/test_motion_guards.py"
+    },
+    "training_entrypoints": {
+      "status": "cli_contract_and_untrained_act_forward_checks_passed",
+      "documentation": "docs/training_commands.md",
+      "note": "No GPU training performed by this refactor; CLI readiness is not trained-policy success",
+      "tests_passed": 12,
+      "evidence": "artifacts/training/entrypoint-validation.json",
+      "gpu_training_verified": false
+    },
+    "yolo_training": {
+      "status": "completed_checkpoint_hash_verified",
+      "epochs": 40,
+      "report": "artifacts/training/yolo_cube_box_20261103_152602/run.json",
+      "test_metrics": {
+        "metrics/precision(B)": 0.9983154773768685,
+        "metrics/recall(B)": 1.0,
+        "metrics/mAP50(B)": 0.995,
+        "metrics/mAP50-95(B)": 0.9577546355027697,
+        "fitness": 0.9577546355027697
+      },
+      "prediction_report": "artifacts/training/yolo_evaluation_20261103_153323/evaluation.json",
+      "visual_check": "One held-out front and one held-out wrist prediction inspected; not an exhaustive visual audit"
+    },
+    "positions_3d": {
+      "status": "passed_static_replay",
+      "report": "artifacts/perception/positions_20261103_161636/report.json",
+      "latest_pointer": "artifacts/perception/latest_positions.json",
+      "summary": {
+        "passed": true,
+        "groups": {
+          "front_cube": {
+            "expected": 30,
+            "estimated": 30,
+            "within_tolerance": 30,
+            "max_xy_m": 0.001423975298891819,
+            "mean_3d_m": 0.0005658481577371353,
+            "max_3d_m": 0.0014239752989900383,
+            "max_z_m": 7.581276722373742e-08,
+            "max_yaw_deg_mod90": 1.2865849964077076,
+            "safe_regions_contained": true
+          },
+          "front_box": {
+            "expected": 30,
+            "estimated": 30,
+            "within_tolerance": 30,
+            "max_xy_m": 0.0007471450424766731,
+            "mean_3d_m": 0.0005338158023097388,
+            "max_3d_m": 0.0007471450428992846,
+            "max_z_m": 4.9612060949028036e-08,
+            "max_yaw_deg_mod90": 0.6654943368134927,
+            "safe_regions_contained": true
+          },
+          "wrist_cube": {
+            "expected": 18,
+            "estimated": 18,
+            "within_tolerance": 18,
+            "max_xy_m": 0.001209491453788225,
+            "mean_3d_m": 0.0002591601779917015,
+            "max_3d_m": 0.0012094914537931958,
+            "max_z_m": 2.2666463157794414e-08,
+            "max_yaw_deg_mod90": 1.260937701769309,
+            "safe_regions_contained": true
+          }
+        },
+        "negative_wrist_frames": 12,
+        "negative_wrist_false_poses": 0,
+        "paired_camera_count": 18,
+        "max_front_wrist_xy_disagreement_m": 0.00105082315139934,
+        "xy_tolerance_m": 0.004,
+        "z_tolerance_m": 0.002,
+        "source_unchanged_during_validation": true
+      },
+      "unit_tests_passed": 23,
+      "live_cuda_inference_verified": false,
+      "limitations": [
+        "Static scenes only; no vision-controlled robot rollout",
+        "Replay uses exact-image stored GPU predictions without rerunning YOLO in this session",
+        "Cached labels have no saved confidence; no confidence values are fabricated",
+        "Detector held-out scenes reused for geometry development; independent new-seed testing remains pending"
+      ],
+      "runtime_priors": "Simulated calibrated RGB-D; upright red 25mm cube, blue square box with known geometry. No truth pose/segmentation input to estimator."
+    },
+    "vision_control_mechanics": {
+      "status": "passed_fixture_only",
+      "report": "artifacts/control/mechanics-fixture-report.json",
+      "trials": 3,
+      "max_vertical_xy_error_m": 0.0005104571722374789,
+      "live_vision_verified": false
+    },
+    "recording_api": {
+      "status": "passed_temporary_synthetic_test",
+      "report": "artifacts/control/recorder-api-test.json",
+      "test_episodes": 2,
+      "test_frames": 30,
+      "trainable_demonstrations": 0
+    },
+    "collection_entrypoints": {
+      "unit_tests_passed": 29,
+      "render_compatibility": "artifacts/control/render-compatibility.json",
+      "launch_attempt": "artifacts/control/agent-launch-attempt.log",
+      "actual_live_execution": "blocked_before_start: CUDA device nodes absent from agent session"
+    }
+  },
+  "layout": {
+    "scripts/": "Executable practice scripts",
+    "docs/": "Historical source documents; original summary preserved verbatim",
+    "environment/": "Activation notes and historical package snapshot, not a portable install specification",
+    "artifacts/": "Observed outputs; attach commands and dates to new evidence",
+    "context/": "Machine-readable current state and relocation map",
+    "scenes/": "Project-owned task MJCF referencing unmodified upstream robot",
+    "src/": "Reusable project simulation and IK/contact-based expert controller",
+    "data/": "Reserved future generated episodes; create when needed"
+  },
+  "hardware": {
+    "status": "user_reported_not_device_verified",
+    "source": "User supplied port mapping and chose existing IDs; calibration paths found in local LeRobot cache.",
+    "leader": {
+      "port": "/dev/ttyACM0",
+      "robot_id": "my_leader_arm",
+      "calibration_file": "/home/ssafy/.cache/huggingface/lerobot/calibration/teleoperators/so_leader/my_leader_arm.json",
+      "calibration_file_status": "live motor readback equals cache; is_calibrated=True on 2026-11-04",
+      "latest_calibration_check": {
+        "evidence": "artifacts/control/2026-11-04-pose-adjustment-port-identity.json",
+        "cache_equals_motor": true,
+        "motor_commands_sent": 0
+      },
+      "latest_connection_check": {
+        "evidence": "artifacts/control/calibration_recheck_20261104_162453.json",
+        "status": "connected_read_only",
+        "port": "/dev/ttyACM0",
+        "calibration_match_currently_verified": true
+      }
+    },
+    "follower": {
+      "port": "/dev/ttyACM1",
+      "robot_id": "my_follower_arm",
+      "calibration_file": "/home/ssafy/.cache/huggingface/lerobot/calibration/robots/so_follower/my_follower_arm.json",
+      "calibration_file_status": "cache written to motor with original Lock state restored; readback and reconnect match; torque OFF 2026-11-04 17:26",
+      "initial_pose": {
+        "reference": "context/follower_initial_pose.json",
+        "source": "user-confirmed live follower display",
+        "evidence": "artifacts/control/2026-11-04-follower-initial-pose-applied.json",
+        "physical_calibration_verified": false,
+        "calibration_mismatch": true,
+        "hardware_commands_sent": 0
+      },
+      "initial_display_alignment": {
+        "path": "context/follower_display_alignment_v3.json",
+        "target": "context/simulation_start_pose.json",
+        "evidence": "artifacts/control/2026-11-04-sequential-preparation-progress.json",
+        "anchor_error_rad": 0.0,
+        "scope": "display_only_single_pose",
+        "verified": false,
+        "valid_for_current_motor_calibration": true
+      },
+      "latest_calibration_check": {
+        "evidence": "artifacts/control/sim_to_real_step1_sync_20261104_172628.json",
+        "cache_equals_motor": true,
+        "is_calibrated": true,
+        "verified_after_reconnect": true,
+        "position_commands_sent": 0,
+        "torque_off": true,
+        "power_cycle_persistence_verified": false
+      },
+      "latest_connection_check": {
+        "evidence": "artifacts/control/calibration_recheck_20261104_162453.json",
+        "status": "connected_read_only",
+        "port": "/dev/ttyACM1",
+        "calibration_match_currently_verified": true
+      }
+    },
+    "calibration_path_convention": "Existing LeRobot cache files are active references; calibration/so101_<role>/<robot_id>/calibration.json is an optional project archive convention only.",
+    "note": "Use existing IDs and cached calibration files. No hardware connection or calibration executed.",
+    "cameras": {
+      "status": "practice_reported_format_support_observed_not_current_device_verified",
+      "front": {
+        "reported_index": 0,
+        "role": "Full view; cube and box pose estimation",
+        "mount_measurement": {
+          "left_offset_m": 0.21,
+          "left_reference": "robot left",
+          "height_m": 0.54,
+          "mount_tilt_up_deg": 20,
+          "camera_attached": "below mount",
+          "status": "user reported dimensions; simulation optical interpretation provisional",
+          "simulation_evidence": "artifacts/control/2026-11-04-front-mount/report.json"
+        }
+      },
+      "wrist": {
+        "reported_index": 2,
+        "role": "Grasp alignment",
+        "attached_body": "gripper",
+        "servo": 5,
+        "joint": "wrist_roll",
+        "mount_status": "approximate; source-frame/orientation pending"
+      },
+      "reported_capture": {
+        "width": 640,
+        "height": 480,
+        "fps": 30,
+        "fourcc": "MJPG"
+      },
+      "evidence": [
+        "docs/camera.md",
+        "/home/ssafy/ssafy_results/DAY2/cam_top_formats.txt",
+        "/home/ssafy/ssafy_results/DAY2/cam_arm_formats.txt"
+      ],
+      "note": "Port/index names from practice, re-identify devices after reconnection. Practice includes ball-in-box recording; current project target remains cube."
+    },
+    "real_demonstrations": {
+      "status": "metadata_and_tabular_structure_verified",
+      "root": "/home/ssafy/.cache/huggingface/lerobot/ssafy_task/so101_task001_20261103_163858",
+      "repo_id": "ssafy_task/so101_task001_20261103_163858",
+      "verified_episode_count": 10,
+      "frames": 5381,
+      "fps": 30,
+      "cameras": [
+        "front",
+        "wrist"
+      ],
+      "resolution": [
+        640,
+        480
+      ],
+      "task_label": "Pick up the ball and place it into the box",
+      "object_in_video": "not_independently_reviewed; task metadata says ball",
+      "success_status": "All 10 successful per user; full behavioral review not performed",
+      "evidence": "artifacts/environment/real-demonstrations-inspection.json",
+      "limitations": [
+        "Only first frame of each video decoded, full alignment unverified",
+        "State/action units not established from metadata",
+        "No image-estimated environment_state or simulation recording contract"
+      ],
+      "usage": "Keep separate from simulated cube demonstrations. A real-image/state ACT baseline is a different experiment; do not fabricate environment features or mark V06 simulation collection complete."
+    },
+    "real_reference_initial_poses": {
+      "dataset": "so101_task001_20261104_111247",
+      "episodes_inspected": 50,
+      "evidence": "artifacts/control/2026-11-04-real-initial-poses.json",
+      "units_verified": false,
+      "hardware_motion_executed": false
+    },
+    "replay_runner": {
+      "status": "implemented_offline_checked_hardware_unverified",
+      "entrypoint": "scripts/replay_sim_on_real.py",
+      "implementation": "src/soarm/control/replay_hardware.py",
+      "documentation": "docs/sim_to_real_replay.md",
+      "mapping_template": "context/sim_to_real_mapping.template.json",
+      "evidence": "artifacts/control/2026-11-04-hardware-replay-implementation.json",
+      "default_dry_run_passed_frames": 150,
+      "default_trajectory": "observation.state",
+      "full_trajectory_ready": false,
+      "mapping_verified": false,
+      "hardware_execution_verified": false,
+      "hardware_connected_by_this_task": false,
+      "tests_passed": 46,
+      "blockers": [
+        "No measured verified sim-to-real control mapping or registered physical scene",
+        "Full state trajectory reaches model limit violation at frame 814",
+        "Original action trajectory collides with table in static model at frame 305"
+      ],
+      "user_authorization_scope": "User requested actual simulated-episode replay; proceed only after measured mapping, matching calibration and guarded trajectory pass. No hardware command sent.",
+      "latest_user_request": {
+        "task": "Explicit attempt to replay simulator-generated episode on my_follower_arm, not recorded real-data animation",
+        "actual_execution_authorized_by_user": true,
+        "status": "execution_requested_but_stopped_by_missing_measured_control_mapping",
+        "report": "artifacts/control/2026-11-04-explicit-sim-to-real-attempt.json",
+        "episode": 0,
+        "max_frames": 150,
+        "speed": 0.25,
+        "hardware_was_connected": false,
+        "commands_sent": 0,
+        "error": "ValueError: --execute requires a measured mapping file"
+      }
+    },
+    "leader_follower_mujoco": {
+      "status": "implemented_mock_integration_and_offline_checks_passed_hardware_gui_unverified",
+      "entrypoint": "scripts/teleop_mujoco.py",
+      "implementation": "src/soarm/control/teleop_mujoco.py",
+      "documentation": "docs/leader_follower_mujoco.md",
+      "evidence": "artifacts/control/2026-11-04-teleop-feedback-pipeline.json",
+      "default_mode": "read_only_both_arms_follower_feedback_animation",
+      "execute_mode": "Space enables relative leader-to-follower control with verified mapping and existing ModelGuard",
+      "mapping_verified": false,
+      "hardware_verified": false,
+      "gui_verified": false,
+      "pipeline": "Leader -> follower command -> post-command measured follower feedback -> coordinate conversion -> MuJoCo follower display",
+      "post_command_feedback_used_for_display": true,
+      "tests_passed": 54,
+      "check_command": "python scripts/teleop_mujoco.py --check",
+      "execution_blockers": [
+        "Display alignment is one posture only; joint directions, scale, gripper endpoints and scene registration remain unverified for control",
+        "Episode 0 full trajectory still fails model joint limit at frame 814"
+      ],
+      "user_authorization_scope": "Implement requested leader/follower/display flow and report commands; no hardware execution performed",
+      "diagnostic_viewer": {
+        "status": "closed_after_4861_frames_to_capture_last_displayed_initial_pose",
+        "evidence": "artifacts/control/2026-11-04-follower-calibration-viewer-launch-evidence.json",
+        "read_only": true,
+        "calibration_match": false,
+        "mapping_verified": false,
+        "GUI_visual_review": false,
+        "tests_passed": 56,
+        "final_report": "artifacts/control/2026-11-04-follower-calibration-diagnostic-viewer.json"
+      },
+      "display_alignment": {
+        "status": "latest_manual_simulation_target_aligned_after_calibration_sync",
+        "path": "context/follower_display_alignment_v3.json",
+        "evidence": "artifacts/control/2026-11-04-sequential-preparation-progress.json",
+        "calibration_verified": true,
+        "valid_for_current_motor_calibration": true,
+        "requires_recapture": false,
+        "initial_pose_matched_numerically": true,
+        "full_range_verified": false
+      },
+      "pose_pair_measurement": {
+        "status": "paused_by_user",
+        "evidence": "artifacts/control/2026-11-04-sequential-preparation-progress.json",
+        "implementation": "src/soarm/control/pose_pairs.py",
+        "output": "artifacts/control/2026-11-04-sequential-independent-pose-pairs.json",
+        "tests_passed": 62,
+        "position_commands_sent": 0,
+        "full_range_mapping_verified": false,
+        "saved_pairs": 2,
+        "latest_pair_review": {
+          "joint": "shoulder_pan",
+          "between_pair_real_delta_deg": 24.879120879120876,
+          "between_pair_model_delta_deg": 24.879120879120876,
+          "other_joints_unchanged": true,
+          "assessment": "two operator-confirmed visual pose pairs; matching deltas retain seeded +1 display scale, not independent numerical calibration proof",
+          "mapping_verified": false
+        },
+        "pause_evidence": "artifacts/control/2026-11-04-sim-to-real-preparation-paused.json",
+        "live_report": "artifacts/control/2026-11-04-sequential-mapping-measurement-live.json",
+        "latest_resume": {
+          "status": "retry_failed_no_motor_response_on_both_ports",
+          "evidence": "artifacts/control/2026-11-04-shoulder-lift-retry-live.json",
+          "ping_diagnostic": "artifacts/control/2026-11-04-shoulder-lift-motor-ping-diagnostic.json",
+          "follower_tested_baudrates": [
+            1000000,
+            500000,
+            115200,
+            57600
+          ],
+          "leader_tested_baudrate": 1000000,
+          "motor_register_writes": 0,
+          "host_port_baudrates_restored": true,
+          "previous_saved_pairs_preserved": 2
+        }
+      }
+    },
+    "calibration_recovery": {
+      "status": "follower_synchronized_and_reconnected_match; leader_prior_step1_match",
+      "evidence": "artifacts/control/sim_to_real_step1_sync_20261104_172628.json",
+      "calibration_modified": true,
+      "required_environment": "LD_LIBRARY_PATH prepend $CONDA_PREFIX/lib for official CLI",
+      "next_action": "Collect independent real/model pose pairs in measurement viewer; do not reuse stale initial-alignment files",
+      "latest_recheck": {
+        "status": "both_arms_passed",
+        "evidence": "artifacts/control/calibration_recheck_20261104_162453.json",
+        "USB_serial_devices_found": true,
+        "motor_commands_sent": 0
+      }
+    },
+    "sim_to_real_preparation": {
+      "evidence": "artifacts/control/2026-11-04-sequential-preparation-progress.json",
+      "steps": [
+        {
+          "id": "R01",
+          "task": "motor/cache calibration match and torque state",
+          "status": "passed_after_sync_reconnect"
+        },
+        {
+          "id": "R02",
+          "task": "current real initial pose matched to latest manually adjusted virtual pose",
+          "status": "captured_single_pose_display_alignment_only"
+        },
+        {
+          "id": "R03",
+          "task": "independent pose/direction/scale and gripper measurements",
+          "status": "in_progress_2_shoulder_pan_visual_pairs_saved_other_joints_pending"
+        },
+        {
+          "id": "R04",
+          "task": "fit and independently validate control mapping and scene registration",
+          "status": "pending"
+        },
+        {
+          "id": "R05",
+          "task": "retarget/full guarded episode path and real initial alignment",
+          "status": "pending_known_frame814_limit"
+        },
+        {
+          "id": "R06",
+          "task": "short slow physical replay with measured feedback",
+          "status": "pending"
+        }
+      ],
+      "status": "paused_by_user",
+      "pause_evidence": "artifacts/checkpoints/20261104_175559_paused/summary.json",
+      "resume_step": "R03_shoulder_lift_pose_measurement"
+    }
+  },
+  "collection_boundary": {
+    "user_instruction": "Start learning in simulation; supersedes previous stop-before-collection boundary",
+    "status": "standalone_teacher_pilot50_complete_live_vision_workflow_paused",
+    "dataset_created": true,
+    "training_started": true,
+    "validation_rollouts_only": false,
+    "scope": "Project simulation episode generation and training; does not deny user-reported real DAY2 practice.",
+    "detection_dataset_created": true,
+    "note": "50 actual privileged-teacher successes, dual-camera LeRobot v3 dataset fully validated. Excludes mechanical fixtures, temporary API tests and real DAY2 data. Original live-vision/ACT workflow remains paused.",
+    "simulation_episodes": 50,
+    "historical_pre_pilot_note": "The 3 mechanics trials and 2 temporary serialization test episodes are NOT live-vision training demonstrations. No successful action dataset was generated.",
+    "teacher_simulation_episodes": 50,
+    "live_vision_simulation_episodes": 0
+  },
+  "simulation_task": {
+    "scene": "scenes/pick_place.xml",
+    "implementation": "src/soarm/pick_place.py",
+    "documentation": "docs/preflight.md",
+    "cube_size_m": 0.025,
+    "support_height_m": 0.03,
+    "target_xy_m": [
+      0.22,
+      0.09
+    ],
+    "project_only_modifications": [
+      "Flat rubber collision pads added with MjSpec",
+      "Gripper force limit +/-0.5 Nm",
+      "Cube contact friction and solver parameters",
+      "Pick/place risers to avoid table/finger interference"
+    ],
+    "limitations": [
+      "Fixed start pose only",
+      "Interactive X11 GUI unverified",
+      "Simulated pads and contact settings not calibrated to real hardware",
+      "No recording schema or 30Hz video/state/action synchronization yet"
+    ],
+    "grasp_tcp_z_m": 0.035
+  },
+  "motion_principles": {
+    "source": "User instruction: vertical top-down grasp; do not cross singularity",
+    "sequence": [
+      "align grasp center above object with clearance",
+      "descend at fixed XY with downward approach",
+      "close only after descent and settling",
+      "lift vertically before lateral transfer"
+    ],
+    "alignment_xy_tolerance_m": 0.004,
+    "vertical_actual_xy_tolerance_m": 0.002,
+    "grasp_tcp_z_m": 0.035,
+    "clearance_tcp_z_m": 0.07,
+    "singularity_guard": {
+      "implementation": "src/soarm/pick_place.py: Task.guard/guard_segment",
+      "scaled_spatial_jacobian_shape": [
+        6,
+        5
+      ],
+      "rotation_scale_m": 0.1,
+      "minimum_singular_value": 0.005,
+      "maximum_condition_number": 100,
+      "task_determinant_sign": "must match reset branch",
+      "minimum_abs_task_determinant": 1e-08,
+      "joint_path_sample_spacing_rad": 0.005,
+      "actual_state_check_period_s": 0.002,
+      "violation_response": "raise MotionRejected and terminate simulation rollout",
+      "limitation": "Numerical sampled margins, not formal continuous-path proof or hardware safety certification"
+    }
+  },
+  "training_extension": {
+    "status": "vision_control_and_recorder_implemented_pending_live_gpu_validation",
+    "plan": "context/training_plan.json",
+    "workflow": "docs/vision_training_workflow.md",
+    "current_implementation": "Trained YOLO and static RGB-D geometry verified. Vision-targeted guarded controller and true 30Hz held-action recording are implemented. Three mechanical sensor-double trials and temporary video/dataset API tests passed. Live closed-loop vision and actual simulation action dataset remain unverified.",
+    "next_phase": "V05_live_gate_then_V06_collection",
+    "target": "YOLO cube/box detection with front-estimated box pose; wrist alignment; guarded ACT cube-in-box policy",
+    "preparation_artifacts": [
+      "scenes/cube_box.xml",
+      "src/soarm/box_task.py"
+    ],
+    "preparation_evidence": "artifacts/training/box-teacher-preflight.json",
+    "run_instructions": "docs/training_commands.md",
+    "detector_dataset": "data/detection/cube_box_v1/manifest.json",
+    "detector_validation": "data/detection/cube_box_v1/validation.json",
+    "gpu_entrypoint": "scripts/train_simulation.sh",
+    "code_directory": "src/soarm/training/",
+    "act_entrypoint": {
+      "path": "src/soarm/training/train_act.py",
+      "status": "implemented_not_run",
+      "prerequisite": "Validated local dual-camera action LeRobotDataset with estimated cube/box environment features, 30Hz synchronization and training_contract.json; V04/V05/V06 are not yet complete"
+    },
+    "latest_detector_run": "artifacts/training/yolo_cube_box_20261103_152602/run.json",
+    "assessment": "docs/current_status_assessment.md",
+    "collection_entrypoint": "scripts/collect_simulation.sh",
+    "collection_instructions": "docs/simulation_collection.md"
+  },
+  "clone_resume": {
+    "document": "RESUME.md",
+    "note": "Documentation only; no clone, environment reinstall, training, commit or push performed. Historical verification is not proof of restored files.",
+    "ignored_assets": [
+      ".deps/",
+      "data/",
+      "*.pt",
+      "*.safetensors"
+    ],
+    "vendor_commit": "a758567c3978dfeefe282ede0500085a48fe8f78",
+    "lerobot_commit": "30da8e687a6dfc617fcd94afc367ac7071c376ce",
+    "git_publication_at_documentation_time": "Final check: HEAD d18efa9d8d838dde26f78c150ecdf4032a73dc34 and origin exist; new RESUME.md and documentation/context changes are not committed by this task. Remote push not verified.",
+    "actual_episode_or_checkpoint_resume_supported": false
+  },
+  "paused_workflow": {
+    "workflow": "V05/V06 vision collection and ACT training",
+    "reason": "User requested pause to build standalone MuJoCo SO101 movement episode generator",
+    "resume_stage": "V05_V06_implemented_waiting_host_CUDA_execution",
+    "status": "paused_by_user"
+  },
+  "motion_generator": {
+    "status": "50_successful_teacher_episodes_fully_validated",
+    "implementation": "src/soarm/recording/generate_motion.py",
+    "entrypoint": "scripts/generate_motion.py",
+    "documentation": "docs/motion_generator.md",
+    "evidence": "artifacts/control/2026-11-04-pilot50-complete.json",
+    "dataset": "data/episodes/so101_floor_pilot50_20261104/dataset",
+    "episodes": 50,
+    "source": "privileged_simulator_teacher",
+    "format": "LeRobot v3 dual-camera AV1 640x480 30Hz, reference feature schema; raw simulation proofs in sidecar NPZ",
+    "scope": "Actual privileged teacher simulation dataset; no live detector/student or hardware verification",
+    "limitations": [
+      "Only two small XY-jitter trials verified; box and yaw fixed",
+      "No LeRobot export or episode resume",
+      "Simulation contact parameters not hardware calibrated"
+    ],
+    "viewer": {
+      "status": "previous_GUI_launch_historical; current pilot collected headless",
+      "current_floor_layout_GUI_verified": false
+    },
+    "initial_layout": {
+      "cube_xyz_m": [
+        0.22,
+        0,
+        0.0125
+      ],
+      "box_xyz_m": [
+        0.32,
+        0,
+        0.03
+      ],
+      "pick_riser": "disabled/invisible",
+      "robot_pan_deg": -0.9874097755389197,
+      "status": "object layout preserved; current live-follower physics projection is validated only for reset and preparation",
+      "evidence": "artifacts/control/2026-11-04-pilot50-complete.json"
+    },
+    "front_camera_mount": {
+      "position_world_m": [
+        0.0,
+        0.21,
+        0.54
+      ],
+      "forward_world": [
+        0.2736161146605349,
+        -0.2052120859954012,
+        -0.9396926207859084
+      ],
+      "mount_tilt_deg": 20.0,
+      "optical_axis_deg_from_down": 20.0,
+      "robot_left": "+Y",
+      "forward": "+X",
+      "height_reference": "table z=0",
+      "assumptions": [
+        "Zero fore/aft offset; lens located at reported pole position/height",
+        "Camera underneath mount: 20 degrees from downward vertical",
+        "Yaw toward nominal cube/box midpoint; optical roll keeps world up",
+        "Existing 48 degree vertical FOV retained; intrinsics not measured"
+      ],
+      "scope": "Standalone teacher only; historical detector scenes unchanged",
+      "status": "implemented_headless_pose_and_visibility_verified",
+      "evidence": "artifacts/control/2026-11-04-front-mount/report.json",
+      "preview": "artifacts/control/2026-11-04-front-mount/front.png",
+      "gui_verified": false,
+      "physical_calibration_verified": false
+    },
+    "camera_regression_log": "artifacts/control/2026-11-04-camera-regression.txt",
+    "reference_collection": {
+      "status": "format_and_synchronization_verified_actual_rejected_rollout",
+      "implementation": "src/soarm/recording/collect_reference.py",
+      "recorder": "src/soarm/recording/reference_episode.py",
+      "entrypoint": "scripts/collect_reference_sim.py",
+      "documentation": "docs/reference_simulation_collection.md",
+      "reference": "so101_task001_20261104_111247",
+      "reference_evidence": "artifacts/control/2026-11-04-reference-schema.json",
+      "cameras": [
+        "front",
+        "wrist"
+      ],
+      "resolution_wh": [
+        640,
+        480
+      ],
+      "fps": 30,
+      "video_codec": "av1",
+      "dataset_session": "data/episodes/reference_format_check_20261104",
+      "command": "python -u scripts/collect_reference_sim.py --episodes 1 --max-attempts 1 --root data/episodes/reference_format_check_20261104",
+      "console": "artifacts/control/2026-11-04-reference-collection.log",
+      "unit_tests": "artifacts/control/2026-11-04-reference-tests.txt",
+      "unit_tests_passed": 32,
+      "joint_units": "MuJoCo rad; real calibration equivalence unverified",
+      "outcome_policy": "Separate accepted and diagnostic rejected datasets; never treat failed trials as successful BC demonstrations",
+      "live_vision_verified": false,
+      "accepted_episodes": 0,
+      "rejected_episodes": 1,
+      "frames_per_camera": 841,
+      "validation_passed": true,
+      "evidence": "artifacts/control/2026-11-04-reference-collection-validation.json",
+      "validation_report": "data/episodes/reference_format_check_20261104/rejected/validation_report.json",
+      "limitation": "Aligned physical task failed with downward-orientation guard; no successful teacher dataset or live vision training contract",
+      "source": "privileged_simulator_teacher"
+    },
+    "pilot50": {
+      "status": "complete",
+      "root": "data/episodes/so101_floor_pilot50_20261104",
+      "manifest": "data/episodes/so101_floor_pilot50_20261104/pilot_manifest.json",
+      "command": "python -u scripts/collect_pilot_sim.py --episodes 50 --max-attempts 75 --workers 4 --root data/episodes/so101_floor_pilot50_20261104",
+      "console": "artifacts/control/2026-11-04-pilot50-console.log",
+      "cameras": [
+        "front",
+        "wrist"
+      ],
+      "resolution_wh": [
+        640,
+        480
+      ],
+      "fps": 30,
+      "source": "privileged_simulator_teacher",
+      "lectures": {
+        "Day2_pages": [
+          12,
+          19,
+          22,
+          25,
+          30
+        ],
+        "Day4_pages": [
+          18,
+          20
+        ]
+      },
+      "training_started": false,
+      "accepted_episodes": 50,
+      "finished_attempts": 50,
+      "final_dataset_validated": true,
+      "dataset_root": "data/episodes/so101_floor_pilot50_20261104/dataset",
+      "repo_id": "local/so101_sim_pilot50",
+      "camera_frames_each": 63000,
+      "split_counts": {
+        "train": 45,
+        "val": 5
+      },
+      "audit": "artifacts/control/2026-11-04-pilot50-audit.json",
+      "validation_report": "data/episodes/so101_floor_pilot50_20261104/dataset/validation_report.json",
+      "evidence": "artifacts/control/2026-11-04-pilot50-complete.json"
+    },
+    "historical_npz_validation": {
+      "dataset": "data/motion/teacher_validation_20261104",
+      "episodes": 2,
+      "evidence": "artifacts/control/2026-11-04-motion-generator.json"
+    },
+    "collection_entrypoint": "scripts/collect_pilot_sim.py",
+    "initial_pose": {
+      "status": "operator_adjusted_virtual_pose_applied_exactly_reset_preparation_verified_full_task_pending",
+      "default_mode": "real",
+      "profile": "context/simulation_start_pose.json",
+      "source_dataset": null,
+      "source_episode": null,
+      "evidence": "artifacts/control/2026-11-04-latest-adjusted-pose-validation.json",
+      "physical_calibration_verified": false,
+      "raw_pose_applied_exactly": true,
+      "legacy_mode": "--start-pose zero",
+      "old_pilot50_preserved": true,
+      "source_kind": "operator_adjusted_virtual_pose_only",
+      "reference": "artifacts/control/virtual_pose_draft_20261104_171806_597328.json",
+      "maximum_projection_difference_deg": 0.0,
+      "saved_reference_applied_exactly_in_viewer": true,
+      "viewer": {
+        "command": "python scripts/show_initial_pose.py",
+        "mode": "exact saved reference; TAB compares projected physics initial pose",
+        "hardware_io": false,
+        "first_exit_issue": "GLFW TLS assertion; relaunched; GUI stability unverified",
+        "evidence": "artifacts/control/2026-11-04-follower-initial-pose-applied.json"
+      },
+      "tests_passed": 62
+    },
+    "real_data_animation": {
+      "status": "episode0_all_frames_checked_viewer_launched",
+      "entrypoint": "scripts/replay_real_in_sim.py",
+      "implementation": "src/soarm/recording/replay_real.py",
+      "dataset": "so101_task001_20261104_111247",
+      "source_feature": "observation.state",
+      "mode": "recorded-state animation; no physics integration or motor commands",
+      "frames_checked": 372,
+      "episode0_out_of_limit_frames": 154,
+      "values_clipped": false,
+      "objects_hidden": true,
+      "physical_mapping_verified": false,
+      "evidence": "artifacts/control/2026-11-04-real-animation-check.json",
+      "tests": "artifacts/control/2026-11-04-real-animation-tests.txt",
+      "tests_passed": 39,
+      "documentation": "docs/real_data_animation.md",
+      "launch_command": "python -u scripts/replay_real_in_sim.py --episode 0",
+      "launch_observed": "Recorded-state animation ready; physics OFF; GUI process remained running",
+      "user_choice": "Recorded joint-state animation, explicitly distinct from physics reproduction",
+      "latest_launch": {
+        "evidence": "artifacts/control/2026-11-04-follower-replay-request-launch.json",
+        "episode": 0,
+        "loop": true,
+        "report_pending_close": "artifacts/control/2026-11-04-follower-replay-request-viewer.json",
+        "hardware_io": false
+      }
+    },
+    "return_to_start": {
+      "status": "headless_physical_real_and_zero_passed",
+      "evidence": "artifacts/control/2026-11-04-return-start-validation.json",
+      "implementation": "src/soarm/control/initial_transition.py",
+      "trigger": "after successful release retreat and settle",
+      "fixed_initial_pose": true,
+      "recorded": true,
+      "waypoint_seconds": 6,
+      "nominal_total_seconds": {
+        "real": 68,
+        "zero": 54
+      },
+      "final_joint_tolerance_rad": 0.02,
+      "settled_speed_limit_rad_s": 0.05,
+      "placement_changes": false,
+      "deadline_30s": false,
+      "limitations": [
+        "One trial per start mode; no GUI or dual-camera export rerun",
+        "30-second motion optimization deferred"
+      ],
+      "next_actions": [
+        "Review return in viewer",
+        "Validate dual-camera collection including return before bulk collection"
+      ]
+    }
+  },
+  "documentation": {
+    "readme": {
+      "status": "updated_and_static_links_checked",
+      "path": "README.md",
+      "evidence": "artifacts/documentation/2026-11-04-readme-review.json",
+      "scope": "Current pipeline, source layout, runnable examples and verified/pending boundaries; no runtime validation performed"
+    },
+    "hardware_replay_readme": {
+      "status": "added_static_links_checked",
+      "path": "README.md",
+      "evidence": "artifacts/documentation/2026-11-04-readme-hardware-replay.json",
+      "scope": "Dry-run and gated execute commands, measured mapping prerequisites, full-path blockers and unverified hardware status; documentation only"
+    },
+    "leader_follower_pipeline": {
+      "path": "docs/leader_follower_mujoco.md",
+      "readme_updated": true,
+      "evidence": "artifacts/control/2026-11-04-teleop-feedback-pipeline.json",
+      "status": "updated_static_local_links_passed"
+    },
+    "offline_pose_adjustment": {
+      "command": "python -u scripts/show_initial_pose.py --adjust",
+      "evidence": "artifacts/control/2026-11-04-offline-adjustment-viewer-launch.json",
+      "controls": "1..6 joint, Q/E +/-0.5deg, Enter save virtual draft, R reset",
+      "hardware_io": false
+    },
+    "manual_initial_pose": {
+      "source": "artifacts/control/virtual_pose_draft_20261104_171806_597328.json",
+      "applied_profile": "context/simulation_start_pose.json",
+      "evidence": "artifacts/control/2026-11-04-latest-adjusted-pose-validation.json",
+      "tests_log": "artifacts/control/2026-11-04-manual-initial-pose-tests.txt",
+      "tests_passed": 62
+    }
+  },
+  "session_checkpoint": {
+    "status": "paused_by_user",
+    "paused_at": "2026-11-04T17:55:59.851396",
+    "directory": "artifacts/checkpoints/20261104_175559_paused",
+    "summary": "artifacts/checkpoints/20261104_175559_paused/summary.json",
+    "resume_guide": "docs/resume_2026-11-04.md",
+    "next_step": "R03 shoulder_lift after restoring motor response; read-only checks first",
+    "saved_pose_pairs": 2
+  }
+}

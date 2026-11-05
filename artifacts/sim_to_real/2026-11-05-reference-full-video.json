@@ -1,0 +1,762 @@
+{
+  "dataset": "so101_task001_20261104_111247",
+  "scope": "Full video decoding and episode clip/frame-count validation; not action causality or behavioral success",
+  "files": [
+    {
+      "path": "so101_task001_20261104_111247/videos/observation.images.front/chunk-000/file-000.mp4",
+      "frames": 8597,
+      "dimensions": [
+        [
+          640,
+          480
+        ]
+      ]
+    },
+    {
+      "path": "so101_task001_20261104_111247/videos/observation.images.front/chunk-000/file-001.mp4",
+      "frames": 8719,
+      "dimensions": [
+        [
+          640,
+          480
+        ]
+      ]
+    },
+    {
+      "path": "so101_task001_20261104_111247/videos/observation.images.front/chunk-000/file-002.mp4",
+      "frames": 728,
+      "dimensions": [
+        [
+          640,
+          480
+        ]
+      ]
+    },
+    {
+      "path": "so101_task001_20261104_111247/videos/observation.images.wrist/chunk-000/file-000.mp4",
+      "frames": 11671,
+      "dimensions": [
+        [
+          640,
+          480
+        ]
+      ]
+    },
+    {
+      "path": "so101_task001_20261104_111247/videos/observation.images.wrist/chunk-000/file-001.mp4",
+      "frames": 6373,
+      "dimensions": [
+        [
+          640,
+          480
+        ]
+      ]
+    }
+  ],
+  "decoded_frames": 36088,
+  "clips": [
+    {
+      "camera": "front",
+      "episode": 0,
+      "expected": 372,
+      "decoded_clip_frames": 372,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 1,
+      "expected": 333,
+      "decoded_clip_frames": 333,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 2,
+      "expected": 387,
+      "decoded_clip_frames": 387,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 3,
+      "expected": 384,
+      "decoded_clip_frames": 384,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 4,
+      "expected": 313,
+      "decoded_clip_frames": 313,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 5,
+      "expected": 343,
+      "decoded_clip_frames": 343,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 6,
+      "expected": 356,
+      "decoded_clip_frames": 356,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 7,
+      "expected": 353,
+      "decoded_clip_frames": 353,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 8,
+      "expected": 327,
+      "decoded_clip_frames": 327,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 9,
+      "expected": 363,
+      "decoded_clip_frames": 363,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 10,
+      "expected": 316,
+      "decoded_clip_frames": 316,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 11,
+      "expected": 399,
+      "decoded_clip_frames": 399,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 12,
+      "expected": 402,
+      "decoded_clip_frames": 402,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 13,
+      "expected": 344,
+      "decoded_clip_frames": 344,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 14,
+      "expected": 379,
+      "decoded_clip_frames": 379,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 15,
+      "expected": 443,
+      "decoded_clip_frames": 443,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 16,
+      "expected": 343,
+      "decoded_clip_frames": 343,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 17,
+      "expected": 353,
+      "decoded_clip_frames": 353,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 18,
+      "expected": 335,
+      "decoded_clip_frames": 335,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 19,
+      "expected": 351,
+      "decoded_clip_frames": 351,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 20,
+      "expected": 341,
+      "decoded_clip_frames": 341,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 21,
+      "expected": 362,
+      "decoded_clip_frames": 362,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 22,
+      "expected": 355,
+      "decoded_clip_frames": 355,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 23,
+      "expected": 343,
+      "decoded_clip_frames": 343,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 24,
+      "expected": 370,
+      "decoded_clip_frames": 370,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 25,
+      "expected": 377,
+      "decoded_clip_frames": 377,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 26,
+      "expected": 364,
+      "decoded_clip_frames": 364,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 27,
+      "expected": 392,
+      "decoded_clip_frames": 392,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 28,
+      "expected": 413,
+      "decoded_clip_frames": 413,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 29,
+      "expected": 380,
+      "decoded_clip_frames": 380,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 30,
+      "expected": 395,
+      "decoded_clip_frames": 395,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 31,
+      "expected": 383,
+      "decoded_clip_frames": 383,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 32,
+      "expected": 362,
+      "decoded_clip_frames": 362,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 33,
+      "expected": 340,
+      "decoded_clip_frames": 340,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 34,
+      "expected": 341,
+      "decoded_clip_frames": 341,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 35,
+      "expected": 362,
+      "decoded_clip_frames": 362,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 36,
+      "expected": 334,
+      "decoded_clip_frames": 334,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 37,
+      "expected": 311,
+      "decoded_clip_frames": 311,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 38,
+      "expected": 365,
+      "decoded_clip_frames": 365,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 39,
+      "expected": 387,
+      "decoded_clip_frames": 387,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 40,
+      "expected": 362,
+      "decoded_clip_frames": 362,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 41,
+      "expected": 338,
+      "decoded_clip_frames": 338,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 42,
+      "expected": 348,
+      "decoded_clip_frames": 348,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 43,
+      "expected": 382,
+      "decoded_clip_frames": 382,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 44,
+      "expected": 342,
+      "decoded_clip_frames": 342,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 45,
+      "expected": 328,
+      "decoded_clip_frames": 328,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 46,
+      "expected": 394,
+      "decoded_clip_frames": 394,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 47,
+      "expected": 349,
+      "decoded_clip_frames": 349,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 48,
+      "expected": 345,
+      "decoded_clip_frames": 345,
+      "passed": true
+    },
+    {
+      "camera": "front",
+      "episode": 49,
+      "expected": 383,
+      "decoded_clip_frames": 383,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 0,
+      "expected": 372,
+      "decoded_clip_frames": 372,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 1,
+      "expected": 333,
+      "decoded_clip_frames": 333,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 2,
+      "expected": 387,
+      "decoded_clip_frames": 387,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 3,
+      "expected": 384,
+      "decoded_clip_frames": 384,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 4,
+      "expected": 313,
+      "decoded_clip_frames": 313,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 5,
+      "expected": 343,
+      "decoded_clip_frames": 343,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 6,
+      "expected": 356,
+      "decoded_clip_frames": 356,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 7,
+      "expected": 353,
+      "decoded_clip_frames": 353,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 8,
+      "expected": 327,
+      "decoded_clip_frames": 327,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 9,
+      "expected": 363,
+      "decoded_clip_frames": 363,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 10,
+      "expected": 316,
+      "decoded_clip_frames": 316,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 11,
+      "expected": 399,
+      "decoded_clip_frames": 399,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 12,
+      "expected": 402,
+      "decoded_clip_frames": 402,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 13,
+      "expected": 344,
+      "decoded_clip_frames": 344,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 14,
+      "expected": 379,
+      "decoded_clip_frames": 379,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 15,
+      "expected": 443,
+      "decoded_clip_frames": 443,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 16,
+      "expected": 343,
+      "decoded_clip_frames": 343,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 17,
+      "expected": 353,
+      "decoded_clip_frames": 353,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 18,
+      "expected": 335,
+      "decoded_clip_frames": 335,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 19,
+      "expected": 351,
+      "decoded_clip_frames": 351,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 20,
+      "expected": 341,
+      "decoded_clip_frames": 341,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 21,
+      "expected": 362,
+      "decoded_clip_frames": 362,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 22,
+      "expected": 355,
+      "decoded_clip_frames": 355,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 23,
+      "expected": 343,
+      "decoded_clip_frames": 343,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 24,
+      "expected": 370,
+      "decoded_clip_frames": 370,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 25,
+      "expected": 377,
+      "decoded_clip_frames": 377,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 26,
+      "expected": 364,
+      "decoded_clip_frames": 364,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 27,
+      "expected": 392,
+      "decoded_clip_frames": 392,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 28,
+      "expected": 413,
+      "decoded_clip_frames": 413,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 29,
+      "expected": 380,
+      "decoded_clip_frames": 380,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 30,
+      "expected": 395,
+      "decoded_clip_frames": 395,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 31,
+      "expected": 383,
+      "decoded_clip_frames": 383,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 32,
+      "expected": 362,
+      "decoded_clip_frames": 362,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 33,
+      "expected": 340,
+      "decoded_clip_frames": 340,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 34,
+      "expected": 341,
+      "decoded_clip_frames": 341,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 35,
+      "expected": 362,
+      "decoded_clip_frames": 362,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 36,
+      "expected": 334,
+      "decoded_clip_frames": 334,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 37,
+      "expected": 311,
+      "decoded_clip_frames": 311,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 38,
+      "expected": 365,
+      "decoded_clip_frames": 365,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 39,
+      "expected": 387,
+      "decoded_clip_frames": 387,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 40,
+      "expected": 362,
+      "decoded_clip_frames": 362,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 41,
+      "expected": 338,
+      "decoded_clip_frames": 338,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 42,
+      "expected": 348,
+      "decoded_clip_frames": 348,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 43,
+      "expected": 382,
+      "decoded_clip_frames": 382,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 44,
+      "expected": 342,
+      "decoded_clip_frames": 342,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 45,
+      "expected": 328,
+      "decoded_clip_frames": 328,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 46,
+      "expected": 394,
+      "decoded_clip_frames": 394,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 47,
+      "expected": 349,
+      "decoded_clip_frames": 349,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 48,
+      "expected": 345,
+      "decoded_clip_frames": 345,
+      "passed": true
+    },
+    {
+      "camera": "wrist",
+      "episode": 49,
+      "expected": 383,
+      "decoded_clip_frames": 383,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "hardware_connected": false,
+  "motor_commands_sent": 0
+}

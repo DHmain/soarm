@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-04",
+  "task": "README flow and usage documentation",
+  "command": "local Markdown target existence and code-fence balance checks",
+  "checks": {
+    "local_links_exist": true,
+    "code_fences_balanced": true
+  },
+  "scope": "Documentation only; no collection, training, GUI, or hardware execution",
+  "document": "README.md"
+}

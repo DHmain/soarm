@@ -1,0 +1,218 @@
+{
+  "checked_at": "2026-11-05T12:07:26.480058",
+  "port": "/dev/ttyACM1",
+  "motor_commands_sent": 0,
+  "candidate": "artifacts/control/2026-11-05-display-mapping-bare-gripper.json",
+  "mode": "read_only_then_offline_audit",
+  "paths": [
+    {
+      "joint": "shoulder_pan",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "OUTSIDE CAPTURE RANGE: elbow_flex"
+    },
+    {
+      "joint": "shoulder_pan",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "OUTSIDE CAPTURE RANGE: elbow_flex"
+    },
+    {
+      "joint": "shoulder_lift",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "OUTSIDE CAPTURE RANGE: elbow_flex"
+    },
+    {
+      "joint": "shoulder_lift",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "OUTSIDE CAPTURE RANGE: elbow_flex"
+    },
+    {
+      "joint": "elbow_flex",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "OUTSIDE CAPTURE RANGE: elbow_flex"
+    },
+    {
+      "joint": "elbow_flex",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "OUTSIDE CAPTURE RANGE: elbow_flex"
+    },
+    {
+      "joint": "wrist_flex",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "OUTSIDE CAPTURE RANGE: elbow_flex"
+    },
+    {
+      "joint": "wrist_flex",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "OUTSIDE CAPTURE RANGE: elbow_flex"
+    },
+    {
+      "joint": "wrist_roll",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "OUTSIDE CAPTURE RANGE: elbow_flex"
+    },
+    {
+      "joint": "wrist_roll",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "OUTSIDE CAPTURE RANGE: elbow_flex"
+    },
+    {
+      "joint": "gripper",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "OUTSIDE CAPTURE RANGE: elbow_flex"
+    },
+    {
+      "joint": "gripper",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "OUTSIDE CAPTURE RANGE: elbow_flex"
+    }
+  ],
+  "calibration_matches_cache": true,
+  "torque": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "operating_mode": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "samples": [
+    [
+      -4.131868131868132,
+      -88.3956043956044,
+      98.41758241758242,
+      42.81318681318681,
+      3.912087912087912,
+      3.2193158953722336
+    ],
+    [
+      -4.131868131868132,
+      -88.3956043956044,
+      98.41758241758242,
+      42.81318681318681,
+      3.912087912087912,
+      3.2193158953722336
+    ],
+    [
+      -4.131868131868132,
+      -88.3956043956044,
+      98.41758241758242,
+      42.81318681318681,
+      3.912087912087912,
+      3.2193158953722336
+    ],
+    [
+      -4.131868131868132,
+      -88.3956043956044,
+      98.41758241758242,
+      42.81318681318681,
+      3.912087912087912,
+      3.2193158953722336
+    ],
+    [
+      -4.131868131868132,
+      -88.3956043956044,
+      98.41758241758242,
+      42.81318681318681,
+      3.912087912087912,
+      3.2193158953722336
+    ],
+    [
+      -4.131868131868132,
+      -88.3956043956044,
+      98.41758241758242,
+      42.81318681318681,
+      3.912087912087912,
+      3.2193158953722336
+    ],
+    [
+      -4.131868131868132,
+      -88.3956043956044,
+      98.41758241758242,
+      42.81318681318681,
+      3.912087912087912,
+      3.2193158953722336
+    ],
+    [
+      -4.131868131868132,
+      -88.3956043956044,
+      98.41758241758242,
+      42.81318681318681,
+      3.912087912087912,
+      3.2193158953722336
+    ],
+    [
+      -4.131868131868132,
+      -88.3956043956044,
+      98.41758241758242,
+      42.81318681318681,
+      3.912087912087912,
+      3.2193158953722336
+    ],
+    [
+      -4.131868131868132,
+      -88.3956043956044,
+      98.41758241758242,
+      42.81318681318681,
+      3.912087912087912,
+      3.2193158953722336
+    ]
+  ],
+  "max_sample_drift": 0.0,
+  "max_read_seconds": 0.001622997999220388,
+  "real": [
+    -4.131868131868132,
+    -88.3956043956044,
+    98.41758241758242,
+    42.81318681318681,
+    3.912087912087912,
+    3.2193158953722336
+  ],
+  "sim_deg": [
+    -1.3390581271872652,
+    -85.90262771483394,
+    90.56449759458701,
+    43.003827477584686,
+    1.2905761712717623,
+    -8.024748712071236
+  ],
+  "capture_range_warning": "OUTSIDE CAPTURE RANGE: elbow_flex",
+  "current_guard": "passed",
+  "passing_paths": 0,
+  "limitations": [
+    "Fixture centered assumption; physical scene registration pending",
+    "Display candidate not verified for hardware control",
+    "Snapshot valid only at measured time; no motion executed"
+  ]
+}

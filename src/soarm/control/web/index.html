@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SO101 · Follower Control</title><link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script></head>
+<body>
+<header><a class="brand" href="/">SO<span>101</span><small>ROBOTICS / LOCAL CONTROL</small></a><div class="header-right"><span id="mode">USB 실기</span><span id="connection" class="pill">연결 안 됨</span></div></header>
+<main>
+<div class="intro"><div><div class="eyebrow">FOLLOWER ARM CONSOLE</div><h1>자세를 기억하고,<br>다시 움직이세요.</h1><p>USB로 연결한 팔의 현재 자세를 저장하고 버튼으로 불러옵니다.</p></div><div class="connection-actions"><button id="connect" data-action="connect" class="dark">USB 연결</button><button id="disconnect" data-action="disconnect" class="subtle" disabled>연결 종료</button><span id="port">Follower · USB 자동 식별</span></div></div>
+<div id="notice" role="status" aria-live="polite" class="notice">USB 연결 후 현재 자세와 토크 상태를 확인하세요.</div>
+<section class="control-panel" aria-label="토크와 이동 제어">
+<div class="torque-info"><span class="eyebrow">MOTOR POWER</span><h2>토크 <span id="torque-status">—</span></h2><p>OFF 전에는 팔을 받쳐 주세요. 이동 중지는 토크를 유지합니다.</p></div>
+<div class="torque-actions"><button id="torque-on" data-action="torque-on" class="dark" disabled>토크 ON</button><button id="torque-off" data-action="torque-off" class="outline" disabled>토크 OFF</button><button id="stop" data-action="stop" class="stop" disabled><span>■</span> 이동 중지</button></div>
+</section>
+<section class="live-panel"><div class="section-line"><h2>현재 관절값</h2><span id="freshness">피드백 대기</span></div><div class="joints" id="joints"></div></section>
+<section aria-labelledby="poses-title"><div class="section-line"><div><span class="eyebrow">POSE MEMORY</span><h2 id="poses-title">저장된 자세</h2></div><p>토크 OFF → 수동으로 자세 조정 → 저장</p></div><div class="pose-grid">
+<article class="pose-card" data-slot="1"><div class="pose-top"><span class="pose-num">01</span><span id="badge-1" class="tag">비어 있음</span></div><h3>자세 1</h3><p id="saved-1" class="saved">아직 저장된 자세가 없습니다.</p><div id="values-1" class="pose-values">—</div><button id="move-1" data-move="1" class="dark full" disabled>자세 1로 이동 <span>↗</span></button><button id="save-1" data-save="1" class="subtle full" disabled>현재 자세 저장</button></article>
+<article class="pose-card" data-slot="2"><div class="pose-top"><span class="pose-num">02</span><span id="badge-2" class="tag">비어 있음</span></div><h3>자세 2</h3><p id="saved-2" class="saved">아직 저장된 자세가 없습니다.</p><div id="values-2" class="pose-values">—</div><button id="move-2" data-move="2" class="dark full" disabled>자세 2로 이동 <span>↗</span></button><button id="save-2" data-save="2" class="subtle full" disabled>현재 자세 저장</button></article>
+<article class="pose-card" data-slot="3"><div class="pose-top"><span class="pose-num">03</span><span id="badge-3" class="tag">비어 있음</span></div><h3>자세 3</h3><p id="saved-3" class="saved">아직 저장된 자세가 없습니다.</p><div id="values-3" class="pose-values">—</div><button id="move-3" data-move="3" class="dark full" disabled>자세 3로 이동 <span>↗</span></button><button id="save-3" data-save="3" class="subtle full" disabled>현재 자세 저장</button></article>
+</div></section>
+<section class="activity"><div><span class="eyebrow">ACTIVITY</span><h2 id="phase">대기</h2><div class="progress"><div id="progress"></div></div></div><ol id="events"><li>조종기 준비 완료</li></ol></section>
+<footer><span>LOCAL USB CONTROL · SO101 FOLLOWER</span><span id="floor-clearance-label">경로 검사 · 바닥 설정 확인 중 · 저속 이동</span></footer>
+</main></body></html>

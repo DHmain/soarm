@@ -1,0 +1,103 @@
+{
+  "checked_at": "2026-11-04T17:09:23.047157",
+  "mode": "read_only_port_identity_by_calibration",
+  "ports": {
+    "/dev/ttyACM1": {
+      "matches": [],
+      "motor_readback": {
+        "shoulder_pan": {
+          "id": 1,
+          "drive_mode": 0,
+          "homing_offset": -1791,
+          "range_min": 799,
+          "range_max": 3251
+        },
+        "shoulder_lift": {
+          "id": 2,
+          "drive_mode": 0,
+          "homing_offset": -1421,
+          "range_min": 833,
+          "range_max": 3206
+        },
+        "elbow_flex": {
+          "id": 3,
+          "drive_mode": 0,
+          "homing_offset": -1859,
+          "range_min": 887,
+          "range_max": 3126
+        },
+        "wrist_flex": {
+          "id": 4,
+          "drive_mode": 0,
+          "homing_offset": 1751,
+          "range_min": 937,
+          "range_max": 3267
+        },
+        "wrist_roll": {
+          "id": 5,
+          "drive_mode": 0,
+          "homing_offset": -1391,
+          "range_min": 0,
+          "range_max": 4095
+        },
+        "gripper": {
+          "id": 6,
+          "drive_mode": 0,
+          "homing_offset": 1547,
+          "range_min": 2020,
+          "range_max": 3511
+        }
+      }
+    },
+    "/dev/ttyACM0": {
+      "matches": [
+        "leader"
+      ],
+      "motor_readback": {
+        "shoulder_pan": {
+          "id": 1,
+          "drive_mode": 0,
+          "homing_offset": -1851,
+          "range_min": 775,
+          "range_max": 3291
+        },
+        "shoulder_lift": {
+          "id": 2,
+          "drive_mode": 0,
+          "homing_offset": -1954,
+          "range_min": 851,
+          "range_max": 3225
+        },
+        "elbow_flex": {
+          "id": 3,
+          "drive_mode": 0,
+          "homing_offset": 1868,
+          "range_min": 797,
+          "range_max": 3089
+        },
+        "wrist_flex": {
+          "id": 4,
+          "drive_mode": 0,
+          "homing_offset": -1684,
+          "range_min": 830,
+          "range_max": 3113
+        },
+        "wrist_roll": {
+          "id": 5,
+          "drive_mode": 0,
+          "homing_offset": 1954,
+          "range_min": 0,
+          "range_max": 4095
+        },
+        "gripper": {
+          "id": 6,
+          "drive_mode": 0,
+          "homing_offset": 1694,
+          "range_min": 2041,
+          "range_max": 3223
+        }
+      }
+    }
+  },
+  "motor_commands_sent": 0
+}

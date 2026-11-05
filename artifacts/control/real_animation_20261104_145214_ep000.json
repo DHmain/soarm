@@ -1,0 +1,59 @@
+{
+  "created_at": "2026-11-04T14:51:41.701873",
+  "dataset": "/home/ssafy/robotics/soarm_mujoco/so101_task001_20261104_111247",
+  "episode": 0,
+  "mode": "recorded_state_animation_NOT_physics_replay",
+  "source_feature": "observation.state, not action",
+  "arm_units_interpretation": "degrees",
+  "gripper_open_model_deg": 100.0,
+  "physical_coordinate_mapping_verified": false,
+  "objects_hidden": true,
+  "task_motion_guards": "Not a controller: recorded poses may violate limits/collide; no physics integration or trainable export",
+  "diagnostics": {
+    "frames": 372,
+    "duration_s": 12.366666793823242,
+    "first_recorded_state": [
+      -5.8021979331970215,
+      -99.47252655029297,
+      97.53845977783203,
+      65.4945068359375,
+      6.1978020668029785,
+      1.0731053352355957
+    ],
+    "first_model_qpos_rad": [
+      -0.10126745778669802,
+      -1.736123103580089,
+      1.7023672704472257,
+      1.143094786257043,
+      0.10817205245262153,
+      0.018729221320578665
+    ],
+    "out_of_limit_frames": 154,
+    "out_of_limit_by_joint": {
+      "shoulder_pan": 0,
+      "shoulder_lift": 109,
+      "elbow_flex": 110,
+      "wrist_flex": 35,
+      "wrist_roll": 0,
+      "gripper": 0
+    },
+    "maximum_limit_excess_deg": {
+      "shoulder_pan": 0.0,
+      "shoulder_lift": 2.7252302747562513,
+      "elbow_flex": 1.0602388240627592,
+      "wrist_flex": 5.132026275616851,
+      "wrist_roll": 0.0,
+      "gripper": 0.0
+    },
+    "source_states_sha256": "e33f5daa87e13990b802d6134b08d0c4042e4b1517753967700e4d9bc6e7e2a2",
+    "values_clipped": false,
+    "physics_steps": 0,
+    "actions_applied": false
+  },
+  "episodes_viewed": [
+    0
+  ],
+  "last_episode": 0,
+  "last_frame": 371,
+  "viewer_closed": true
+}

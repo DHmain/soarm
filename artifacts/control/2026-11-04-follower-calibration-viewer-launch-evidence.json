@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-04",
+  "command": "python -u scripts/teleop_mujoco.py --follower-only --inspect-calibration --follower-port /dev/ttyACM1 --follower-id my_follower_arm --report artifacts/control/2026-11-04-follower-calibration-diagnostic-viewer.json",
+  "status": "viewer_ready_process_running_live_readonly_follower_diagnostic",
+  "observed_stdout": [
+    "CALIBRATION MISMATCH: my_follower_arm SOFollower; read-only cached coordinate preview, not verified joint angles.",
+    "Follower feedback mirror ready. SPACE arm/pause (--execute only). Close window to stop."
+  ],
+  "exec_session": 10207,
+  "hardware_connection_observed": true,
+  "hardware_motion_commanded": false,
+  "commands_sent_by_observer": 0,
+  "torque_or_calibration_modified": false,
+  "mapping_verified": false,
+  "live_coordinates_verified": false,
+  "GUI_screenshot_reviewed": false,
+  "previous_failures": [
+    "artifacts/control/2026-11-04-live-mapping-observer-launch.json",
+    "artifacts/control/2026-11-04-follower-mapping-viewer-launch.json"
+  ],
+  "final_report_pending_viewer_close": "artifacts/control/2026-11-04-follower-calibration-diagnostic-viewer.json",
+  "tests_passed": 56,
+  "tests_log": "artifacts/control/2026-11-04-follower-observer-final-tests.txt"
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-04",
+  "command": "python scripts/generate_motion.py --episodes 1 --max-attempts 1 --start-pan-deg 20 --box-xy .22 .09 --root data/motion/initial_layout_check_20261104",
+  "success": true,
+  "episodes": [
+    {
+      "file": "episode_000000.npz",
+      "frames": 1260,
+      "attempt": 0
+    }
+  ],
+  "start_pan_deg": 20,
+  "gripper_initial_rad": 0.8,
+  "cube_count": 1,
+  "box_xy_m": [
+    0.22,
+    0.09
+  ],
+  "min_sigma": 0.030561600735868326,
+  "max_condition": 15.053972388309209,
+  "max_vertical_xy_error_m": 0.0005075084276875061,
+  "gui_revalidation": "not run for revised layout",
+  "regression_log": "artifacts/control/2026-11-04-initial-layout-regression.txt"
+}

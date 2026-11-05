@@ -1,0 +1,7 @@
+{
+  "date": "2026-11-04",
+  "command": "python -u scripts/generate_motion.py --viewer --view front --episodes 1 --max-attempts 1",
+  "status": "viewer_running_waiting_for_space",
+  "observed_output": "MuJoCo ready. Focus the simulator and press SPACE to start recording. Close the window to stop.",
+  "collection_completed": false
+}

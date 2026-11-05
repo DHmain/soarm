@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-04",
+  "command": "python -u scripts/show_initial_pose.py --adjust",
+  "mode": "offline_virtual_pose_adjustment",
+  "launch_session": 7467,
+  "hardware_connected": false,
+  "motor_commands_sent": 0,
+  "headless_display_check": "artifacts/control/2026-11-04-offline-adjustment-display-check.json",
+  "real_measurement_retry": "artifacts/control/2026-11-04-pose-adjustment-reopen2-live.json",
+  "blocker_for_live_measurement": "Follower motor/cache calibration mismatch persists",
+  "drafts": "artifacts/control/virtual_pose_draft_<timestamp>.json",
+  "physical_pose_pair_measurement": false
+}

@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-04",
+  "status": "implemented_offline_checked_hardware_unverified",
+  "launcher": "scripts/replay_sim_on_real.py",
+  "implementation": "src/soarm/control/replay_hardware.py",
+  "documentation": "docs/sim_to_real_replay.md",
+  "mapping_template": "context/sim_to_real_mapping.template.json",
+  "default_mode": "dry_run, observation.state targets, first 150 frames at 0.25x for execute",
+  "dry_run_command": "python scripts/replay_sim_on_real.py --episode 0 --report artifacts/control/2026-11-04-hardware-replay-state-final-dry-run.json",
+  "dry_run": {
+    "mode": "dry_run",
+    "dataset": "data/episodes/so101_floor_pilot50_20261104/dataset",
+    "episode": 0,
+    "trajectory": "state",
+    "hardware_connected": false,
+    "hardware_was_connected": false,
+    "commands_sent": 0,
+    "speed": 0.25,
+    "completed": true,
+    "preflight_frame": 149,
+    "preflight_phase": "align",
+    "preflight_channel": "state_target",
+    "preflight_passed": true,
+    "frames": 150,
+    "source_duration_s": 4.9666666984558105,
+    "mapping_loaded": false,
+    "model_min_sigma": 0.03224702149494791,
+    "model_max_condition": 14.556138842693217
+  },
+  "full_episode_state_preflight": {
+    "mode": "dry_run",
+    "dataset": "data/episodes/so101_floor_pilot50_20261104/dataset",
+    "episode": 0,
+    "trajectory": "state",
+    "hardware_connected": false,
+    "hardware_was_connected": false,
+    "commands_sent": 0,
+    "speed": 0.25,
+    "completed": false,
+    "preflight_frame": 814,
+    "preflight_phase": "transfer",
+    "preflight_channel": "observation.state",
+    "error": "MotionRejected: wrist_flex exceeds model limits: 1.65807307 rad outside [-1.65806285, 1.65806273]"
+  },
+  "full_episode_action_preflight": {
+    "mode": "dry_run",
+    "dataset": "data/episodes/so101_floor_pilot50_20261104/dataset",
+    "episode": 0,
+    "hardware_connected": false,
+    "commands_sent": 0,
+    "speed": 0.25,
+    "completed": false,
+    "preflight_frame": 305,
+    "preflight_phase": "descend",
+    "preflight_channel": "action",
+    "error": "MotionRejected: Robot/environment collision in descend: table/, penetration=-0.0013098744839476484"
+  },
+  "tests_passed": 46,
+  "test_log": "artifacts/control/2026-11-04-hardware-replay-final-tests.txt",
+  "test_scope": "Numerical/model tests and fake transport, including current-position hold before torque enable and refusal before commands on initial-pose mismatch",
+  "real_hardware_connected": false,
+  "real_commands_sent": 0,
+  "hardware_execution_ready": false,
+  "blockers": [
+    "No measured verified sim-to-real mapping or registered physical scene",
+    "Full state trajectory reaches model limit violation at frame 814",
+    "Original action trajectory collides with table in static model at frame 305"
+  ],
+  "source_sha256": {
+    "scripts/replay_sim_on_real.py": "2aac3f4fc7e710dd9da7857f0a1dcdd5e1969008740c797ceea85e2c9a2ac394",
+    "src/soarm/control/replay_hardware.py": "a5ff46aa878624679f04cb6c02794175c5f67113bc60c890c2892cfeb114ff76",
+    "tests/test_hardware_replay.py": "9bcb3b801951342eb0819b1180080fb2aa4e0a975df7f278de0e268d14a5960a"
+  },
+  "historical_frame812_actuator_limit_check": [
+    {
+      "joint": "wrist_flex",
+      "measured_rad": 1.6580607891082764,
+      "minimum_rad": -1.65806,
+      "maximum_rad": 1.65806,
+      "excess_deg": 4.521257380956542e-05
+    }
+  ],
+  "limit_check_correction": "Physical poses are checked against joint ranges, not rounded actuator target ranges. Frame 812 passes corrected check; frame 814 exceeds physical wrist_flex joint range and remains rejected."
+}

@@ -1,0 +1,20 @@
+Command: python -m unittest discover -s tests -p test_floor_clearance.py -v
+test_fit_and_padding (test_floor_clearance.FloorClearanceTests.test_fit_and_padding) ... ok
+test_reject_collinear_and_bad_padding (test_floor_clearance.FloorClearanceTests.test_reject_collinear_and_bad_padding) ... ok
+test_surface_clearance_rejects_and_does_not_change_target (test_floor_clearance.FloorClearanceTests.test_surface_clearance_rejects_and_does_not_change_target) ... ok
+test_tilt_uses_normal_distance (test_floor_clearance.FloorClearanceTests.test_tilt_uses_normal_distance) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK
+
+Command: python -m unittest discover -s tests -p test_floor_probe.py -v
+test_floor_capture_cannot_enable_control (test_floor_probe.FloorProbeTests.test_floor_capture_cannot_enable_control) ... ok
+test_lowest_box_surface_follows_posture (test_floor_probe.FloorProbeTests.test_lowest_box_surface_follows_posture) ... ok
+test_stationary_capture_and_motion_rejection (test_floor_probe.FloorProbeTests.test_stationary_capture_and_motion_rejection) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.335s
+
+OK

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "source": "operator_visual_pose_pairs",
+  "verified": false,
+  "scene_registration_verified": false,
+  "metadata": {
+    "robot_id": "my_follower_arm",
+    "cached_calibration_sha256": "2651cc7c35ad71507d501b514e2418cdc53b6a5ef65335e51e4ac94e32e80109",
+    "motor_readback_sha256": "41954f5f7302f7f7b84713b57bfb8097fd4e78b50df2447304b797b8088e4bb4",
+    "starting_display_alignment": "context/follower_display_alignment_capture_20261105.json"
+  },
+  "paired_joint_samples": [
+    {
+      "captured_at": "2026-11-05T09:35:50.299708",
+      "real_pos": [
+        -3.5164835164835164,
+        -89.62637362637362,
+        19.47252747252747,
+        68.74725274725274,
+        5.758241758241758,
+        1.2072434607645874
+      ],
+      "sim_rad": [
+        -0.012630485490426394,
+        -1.568581423432622,
+        0.20852488535402247,
+        0.8361241664807678,
+        0.05601201057400393,
+        -0.10694184555373627
+      ],
+      "reference_source": "operator_adjusted_virtual_pose_visually_confirmed",
+      "measurement_precision_verified": false
+    },
+    {
+      "captured_at": "2026-11-05T09:36:23.339289",
+      "real_pos": [
+        -3.4285714285714284,
+        1.978021978021978,
+        19.64835164835165,
+        68.74725274725274,
+        5.758241758241758,
+        1.2072434607645874
+      ],
+      "sim_rad": [
+        -0.01109613010405775,
+        0.012763596643557985,
+        0.21159359612675965,
+        0.8361241664807678,
+        0.05601201057400393,
+        -0.10694184555373627
+      ],
+      "reference_source": "operator_adjusted_virtual_pose_visually_confirmed",
+      "measurement_precision_verified": false
+    },
+    {
+      "captured_at": "2026-11-05T09:36:55.057563",
+      "real_pos": [
+        -3.1648351648351647,
+        -42.505494505494504,
+        19.736263736263737,
+        68.74725274725274,
+        5.758241758241758,
+        1.2072434607645874
+      ],
+      "sim_rad": [
+        -0.006493063944951827,
+        -0.7723468751189462,
+        0.21312795151312836,
+        0.8361241664807678,
+        0.05601201057400393,
+        -0.10694184555373627
+      ],
+      "reference_source": "operator_adjusted_virtual_pose_visually_confirmed",
+      "measurement_precision_verified": false
+    }
+  ],
+  "hardware_commands_sent": 0
+}

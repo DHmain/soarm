@@ -1,0 +1,8 @@
+.......................................Follower feedback mirror ready. SPACE arm/pause (--execute only). Close window to stop.
+..Follower feedback mirror ready. SPACE arm/pause (--execute only). Close window to stop.
+.Follower feedback mirror ready. SPACE arm/pause (--execute only). Close window to stop.
+............
+----------------------------------------------------------------------
+Ran 54 tests in 5.017s
+
+OK

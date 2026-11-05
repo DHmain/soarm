@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "mapping_type": "affine_v1",
+  "robot_id": "my_follower_arm",
+  "verified": false,
+  "calibration_sha256": "2651cc7c35ad71507d501b514e2418cdc53b6a5ef65335e51e4ac94e32e80109",
+  "motor_readback_sha256": "41954f5f7302f7f7b84713b57bfb8097fd4e78b50df2447304b797b8088e4bb4",
+  "evidence_file": null,
+  "fit_sample_ids": [
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:0",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:1",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:2",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:3",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:4",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:5",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:6",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:7",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:8",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:9",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:10",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:11",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:12",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:13",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:14",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:15",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:16",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:17",
+    "46acb097f887cc8854166a291442ba25f4d488b4fa5d5378c95d2292f396e219:0",
+    "46acb097f887cc8854166a291442ba25f4d488b4fa5d5378c95d2292f396e219:1",
+    "f910b7e5f05c3b04bd2ca6caa07e80d1bdb43dc376ae3f749f29f1827df5ca4d:0",
+    "f910b7e5f05c3b04bd2ca6caa07e80d1bdb43dc376ae3f749f29f1827df5ca4d:1",
+    "f910b7e5f05c3b04bd2ca6caa07e80d1bdb43dc376ae3f749f29f1827df5ca4d:2",
+    "f910b7e5f05c3b04bd2ca6caa07e80d1bdb43dc376ae3f749f29f1827df5ca4d:3",
+    "f910b7e5f05c3b04bd2ca6caa07e80d1bdb43dc376ae3f749f29f1827df5ca4d:4"
+  ],
+  "arm_sign": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "arm_scale": [
+    1.0033217377437007,
+    1.0218248497196656,
+    0.989676629070137,
+    0.9866212616974201,
+    1.0043150782692318
+  ],
+  "arm_offset_deg": [
+    -2.2593157830687325,
+    0.2788479282975451,
+    9.08347301606272,
+    0.38469628943402384,
+    2.6159428036247063
+  ],
+  "real_min": [
+    -41.67032967032967,
+    -47.956043956043956,
+    -82.94505494505495,
+    -89.31868131868131,
+    -136.4835164835165,
+    1.676727028839705
+  ],
+  "real_max": [
+    89.67032967032966,
+    91.64835164835165,
+    97.01098901098901,
+    64.35164835164835,
+    91.47252747252747,
+    87.92756539235413
+  ],
+  "gripper_sim_closed_open_rad": [
+    -0.17433629928636846,
+    1.742251710435304
+  ],
+  "gripper_real_closed_open": [
+    1.676727028839705,
+    87.92756539235413
+  ],
+  "note": "Offline draft only. Requires independent measured evidence and scene registration; never set verified from fitting residuals.",
+  "source_candidate": "artifacts/control/2026-11-05-display-mapping-refit123.json",
+  "source_candidate_sha256": "e1ad1f8991c7ed96ea3498f8dbc9cd528835c36818a292e7a036ad4281c5cd7f"
+}

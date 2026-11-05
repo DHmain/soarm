@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-04",
+  "status": "current_real_pose_captured_and_aligned_for_live_display",
+  "real_measurement": "10 stationary read-only follower samples; all identical during capture",
+  "alignment_file": "context/follower_display_alignment.json",
+  "alignment_sha256": "5056afea6a681a22141edc2ebb61046b86d22fbe5ade7b17c9ec43031b915960",
+  "target_profile": "context/simulation_start_pose.json",
+  "anchor_error_rad": 0.0,
+  "offset_deg": [
+    -2.49839878652793,
+    9.099432087215092,
+    -14.711744805105809,
+    5.488803470659285,
+    4.571889170569928,
+    0.0
+  ],
+  "hardware_commands_sent": 0,
+  "torque_or_calibration_modified": false,
+  "full_range_mapping_verified": false,
+  "calibration_mismatch_observed": true,
+  "verified_joint_directions": false,
+  "GUI_process_session": 5061,
+  "observed_stdout": [
+    "Initial-pose display alignment saved: context/follower_display_alignment.json",
+    "Follower feedback mirror ready. SPACE arm/pause (--execute only). Close window to stop."
+  ],
+  "GUI_scope": "Live viewer launch observed; no screenshot/visual correspondence independently reviewed",
+  "tests_passed": 59,
+  "test_log": "artifacts/control/2026-11-04-initial-display-alignment-tests.txt",
+  "live_frames": 537,
+  "live_session_completed": true,
+  "last_observed_display_error_rad": 0.0,
+  "viewer_status": "closed_normally_after_537_frames",
+  "live_session_report": "artifacts/control/2026-11-04-initial-display-alignment-live.json"
+}

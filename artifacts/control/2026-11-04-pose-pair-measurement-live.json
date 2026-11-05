@@ -1,0 +1,220 @@
+{
+  "created_at": "2026-11-04T16:33:27.044695",
+  "mode": "observe_only",
+  "hardware_connected": false,
+  "hardware_was_connected": true,
+  "hardware_control_verified": false,
+  "pipeline": "leader -> guarded follower command -> post-command follower feedback -> coordinate conversion -> MuJoCo follower display",
+  "control_mode": "relative joint changes from activation anchors",
+  "follower_only": true,
+  "check_only": false,
+  "commands_sent": 0,
+  "post_command_feedback_reads": 0,
+  "frames": 2689,
+  "physics_steps": 0,
+  "completed": false,
+  "preflight_passed": true,
+  "mapping_verified": false,
+  "coordinate_interpretation": "single_initial_pose_display_alignment_unverified",
+  "calibration_mismatch": false,
+  "display_alignment": {
+    "schema_version": 1,
+    "scope": "display_only_single_pose",
+    "verified": false,
+    "source": "measured_hardware_single_initial_pose",
+    "captured_at": "2026-11-04T16:27:45.369771",
+    "robot_id": "my_follower_arm",
+    "port": "/dev/ttyACM1",
+    "joint_names": [
+      "shoulder_pan",
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex",
+      "wrist_roll",
+      "gripper"
+    ],
+    "real_anchor": [
+      -5.802197802197802,
+      -105.05494505494505,
+      97.62637362637362,
+      63.38461538461539,
+      0.13186813186813187,
+      0.0
+    ],
+    "sim_anchor_rad": [
+      -0.09577336798927713,
+      -1.7453199844999607,
+      1.5330571726367523,
+      1.1851900168796319,
+      0.05601201057400393,
+      0.023957848345838428
+    ],
+    "target_profile": "context/simulation_start_pose.json",
+    "target_profile_sha256": "4ba97b233d684c514f0530c7079fdd3c9539b41414e249c630ac9c896dbc1be5",
+    "cached_calibration_sha256": "1edcb54503b5ecd5762d3e168d1c0574e9ffa1d414540a2b6dfc919788c048c9",
+    "motor_readback_sha256": "063b6ff89f3156bdb7244d235ad6476a025528b22eea050ae9382842be7bb529",
+    "motor_calibration_readback": {
+      "shoulder_pan": {
+        "id": 1,
+        "drive_mode": 0,
+        "homing_offset": -1831,
+        "range_min": 835,
+        "range_max": 3291
+      },
+      "shoulder_lift": {
+        "id": 2,
+        "drive_mode": 0,
+        "homing_offset": -1468,
+        "range_min": 885,
+        "range_max": 3247
+      },
+      "elbow_flex": {
+        "id": 3,
+        "drive_mode": 0,
+        "homing_offset": -1802,
+        "range_min": 836,
+        "range_max": 3065
+      },
+      "wrist_flex": {
+        "id": 4,
+        "drive_mode": 0,
+        "homing_offset": 1804,
+        "range_min": 881,
+        "range_max": 3219
+      },
+      "wrist_roll": {
+        "id": 5,
+        "drive_mode": 0,
+        "homing_offset": -1345,
+        "range_min": 0,
+        "range_max": 4095
+      },
+      "gripper": {
+        "id": 6,
+        "drive_mode": 0,
+        "homing_offset": 1569,
+        "range_min": 2020,
+        "range_max": 3477
+      }
+    },
+    "observed_samples": [
+      [
+        -5.802197802197802,
+        -105.05494505494505,
+        97.62637362637362,
+        63.38461538461539,
+        0.13186813186813187,
+        0.0
+      ],
+      [
+        -5.802197802197802,
+        -105.05494505494505,
+        97.62637362637362,
+        63.38461538461539,
+        0.13186813186813187,
+        0.0
+      ],
+      [
+        -5.802197802197802,
+        -105.05494505494505,
+        97.62637362637362,
+        63.38461538461539,
+        0.13186813186813187,
+        0.0
+      ],
+      [
+        -5.802197802197802,
+        -105.05494505494505,
+        97.62637362637362,
+        63.38461538461539,
+        0.13186813186813187,
+        0.0
+      ],
+      [
+        -5.802197802197802,
+        -105.05494505494505,
+        97.62637362637362,
+        63.38461538461539,
+        0.13186813186813187,
+        0.0
+      ],
+      [
+        -5.802197802197802,
+        -105.05494505494505,
+        97.62637362637362,
+        63.38461538461539,
+        0.13186813186813187,
+        0.0
+      ],
+      [
+        -5.802197802197802,
+        -105.05494505494505,
+        97.62637362637362,
+        63.38461538461539,
+        0.13186813186813187,
+        0.0
+      ],
+      [
+        -5.802197802197802,
+        -105.05494505494505,
+        97.62637362637362,
+        63.38461538461539,
+        0.13186813186813187,
+        0.0
+      ],
+      [
+        -5.802197802197802,
+        -105.05494505494505,
+        97.62637362637362,
+        63.38461538461539,
+        0.13186813186813187,
+        0.0
+      ],
+      [
+        -5.802197802197802,
+        -105.05494505494505,
+        97.62637362637362,
+        63.38461538461539,
+        0.13186813186813187,
+        0.0
+      ]
+    ],
+    "assumptions": [
+      "All joint directions +1, not identified from one pose",
+      "Arm degree -> model rad; gripper 1 normalized unit -> 1 model degree",
+      "Offsets match this initial posture only; no full-range/physical calibration proof"
+    ],
+    "hardware_commands_sent": 0,
+    "calibration_modified": false,
+    "offset_deg": [
+      0.31478802665888317,
+      5.055476043259048,
+      -9.788667882028875,
+      4.521770503626314,
+      3.077383676064433,
+      1.3726835964310227
+    ],
+    "initial_alignment_error_rad": 0.0
+  },
+  "pose_pair_file": "artifacts/control/2026-11-04-independent-pose-pairs.json",
+  "last_follower_state": [
+    -0.7032967032967034,
+    -102.94505494505495,
+    96.83516483516483,
+    65.31868131868131,
+    0.6593406593406593,
+    0.0
+  ],
+  "last_displayed_qpos_rad": [
+    -0.006780755579895936,
+    -1.7084954552271134,
+    1.5192479741594347,
+    1.2189458353797418,
+    0.06521814289221578,
+    0.023957848345838428
+  ],
+  "display_mode": "measured_follower_conversion",
+  "saved_pose_pairs": 0,
+  "exit_policy": "Follower retains last goal and torque; leader torque remains disabled if teleoperation was armed",
+  "error": "SerialException: device reports readiness to read but returned no data (device disconnected or multiple access on port?)"
+}

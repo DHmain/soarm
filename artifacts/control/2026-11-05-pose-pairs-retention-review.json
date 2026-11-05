@@ -1,0 +1,17 @@
+{
+  "scope": "Active pose-pair measurement files only; other project data and historical evidence excluded",
+  "retained": [
+    {
+      "path": "artifacts/control/2026-11-04-sequential-independent-pose-pairs.json",
+      "joint": "shoulder_pan",
+      "pairs": 2
+    },
+    {
+      "path": "artifacts/control/shoulder_lift_capture_20261105.json",
+      "joint": "shoulder_lift",
+      "pairs": 3
+    }
+  ],
+  "removed_pairs": 0,
+  "reason": "Both active files contain only the previously reviewed joint 1 and joint 2 measurements; no joint 3-6 captures found. Six-element vectors retained because each pair records the full arm posture."
+}

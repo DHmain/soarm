@@ -1,0 +1,184 @@
+{
+  "created_at": "2026-11-05T17:06:46.759012",
+  "command_context": "git check-ignore --no-index for29 positive/negative paths and current tracked paths; git diff --check",
+  "scope": "Ignore rules only; no deletion, untracking, staging or vendor changes",
+  "imported_reference_dataset_mib": 699.1,
+  "checks": [
+    {
+      "path": "so101_task001_20261104_111247/meta/info.json",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "passed": true
+    },
+    {
+      "path": "so101_task001_20261104_111247/videos/test.mp4",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "passed": true
+    },
+    {
+      "path": "ssafy_task/example/meta/info.json",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "passed": true
+    },
+    {
+      "path": "data/episodes/example/meta/info.json",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "passed": true
+    },
+    {
+      "path": "weights/best.pt",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "passed": true
+    },
+    {
+      "path": "context/follower_web_poses.json",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "passed": true
+    },
+    {
+      "path": "context/follower_web_poses_demo.json",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "passed": true
+    },
+    {
+      "path": "context/example.json.tmp",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "passed": true
+    },
+    {
+      "path": "artifacts/control/deep/example.json.tmp",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "passed": true
+    },
+    {
+      "path": ".env.local",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "passed": true
+    },
+    {
+      "path": ".deps/example.py",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "passed": true
+    },
+    {
+      "path": "src/soarm/__pycache__/example.pyc",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "passed": true
+    },
+    {
+      "path": "tensorboard/events.example",
+      "expected_ignored": true,
+      "actual_ignored": true,
+      "passed": true
+    },
+    {
+      "path": "README.md",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "passed": true
+    },
+    {
+      "path": "src/README.md",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "passed": true
+    },
+    {
+      "path": "scripts/README.md",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "passed": true
+    },
+    {
+      "path": "src/soarm/sim_to_real/adapted_teacher.py",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "passed": true
+    },
+    {
+      "path": "docs/resume_joint4_2026-11-05.md",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "passed": true
+    },
+    {
+      "path": "context/state.json",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "passed": true
+    },
+    {
+      "path": "context/sim_to_real_mapping_refit1234.draft.json",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "passed": true
+    },
+    {
+      "path": "context/floor_plane_refit123.json",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "passed": true
+    },
+    {
+      "path": "artifacts/control/recalibration_joint4_20261105_v1_fit_snapshot.json",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "passed": true
+    },
+    {
+      "path": "artifacts/sim_to_real/2026-11-05-zero-padding-workspace-low/report.json",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "passed": true
+    },
+    {
+      "path": "artifacts/sim_to_real/2026-11-05-zero-padding-workspace-low/probe_1_diagnostic.npz",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "passed": true
+    },
+    {
+      "path": "artifacts/training/example/run.json",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "passed": true
+    },
+    {
+      "path": "artifacts/control/example.png",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "passed": true
+    },
+    {
+      "path": ".env.example",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "passed": true
+    },
+    {
+      "path": ".env.local.example",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "passed": true
+    },
+    {
+      "path": "scripts/collect_simulation.sh",
+      "expected_ignored": false,
+      "actual_ignored": false,
+      "passed": true
+    }
+  ],
+  "tracked_files_matching_ignore_rules": [],
+  "preserved": "Source/docs, calibrated profiles, capture JSON, reports/images/logs and diagnostic NPZ remain versionable"
+}

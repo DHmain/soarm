@@ -1,0 +1,3 @@
+Attempt 0: success=False; episodes=0/1
+MotionRejected: Return target exceeds actuator limits
+Manifest: /home/ssafy/robotics/soarm_mujoco/data/motion/p04_latest_start_20261105/manifest.json

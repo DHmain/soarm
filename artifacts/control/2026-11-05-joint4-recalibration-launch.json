@@ -1,0 +1,12 @@
+{
+  "status": "capture_viewer_ready_waiting_operator_joint4_poses",
+  "pairs": "artifacts/control/recalibration_joint4_20261105_v1.json",
+  "report_pending_close": "artifacts/control/recalibration_joint4_20261105_v1_viewer.json",
+  "candidate": "artifacts/control/2026-11-05-display-mapping-refit123.json",
+  "follower_serial": "5B14111556",
+  "torque_off_precondition_passed": true,
+  "hardware_commands_sent": 0,
+  "observed_stdout": "Follower feedback mirror ready",
+  "capture_plan": "Minimum and maximum comfortable positions plus3 intermediate matched poses; select4; C freeze; F7/F8 virtual adjust; Enter save",
+  "next_action": "After fitting captures, preserve original candidate and fit joint4 only, then independent validation and floor-plane reproject/binding before control"
+}

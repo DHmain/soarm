@@ -1,0 +1,8 @@
+{
+  "status": "launched_waiting_for_user_space",
+  "command": "python -u scripts/generate_motion.py --viewer --episodes 1 --max-attempts 1 --root data/motion/visible_collection_20261104_01",
+  "output_root": "data/motion/visible_collection_20261104_01",
+  "evidence": "artifacts/control/2026-11-04-viewer-launch.json",
+  "verification": "Passive viewer launch returned ready; visible episode completion and user visual confirmation remain pending",
+  "regression_log": "artifacts/control/2026-11-04-viewer-regression.txt"
+}

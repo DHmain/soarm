@@ -1,0 +1,10 @@
+{
+  "mode": "dry_run",
+  "dataset": "data/episodes/so101_floor_pilot50_20261104/dataset",
+  "episode": 0,
+  "hardware_connected": false,
+  "commands_sent": 0,
+  "speed": 0.25,
+  "completed": false,
+  "error": "MotionRejected: Robot/environment collision in descend: table/, penetration=-0.0013098744839476484"
+}

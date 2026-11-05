@@ -12,6 +12,7 @@ conda activate lerobot
 This is an explicit user requirement. Do not substitute merely invoking the environment's absolute Python path. Shell activation does not persist across separate exec calls; repeat it in each new shell. Reuse activation only within an already active persistent shell session.
 
 Read `context/state.json` first, then only the evidence needed for the task.
+For a fresh clone or machine/session recovery, read `RESUME.md` before running setup, regeneration, or collection. Restore ignored weights/data separately and revalidate current artifacts.
 For vision/training work, read `context/training_plan.json` and `docs/vision_training_workflow.md` next. Update phase IDs V01–V10 with evidence; document creation is not implementation completion.
 Read `context/migration.json` to translate old paths in historical documents.
 

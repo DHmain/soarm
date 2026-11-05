@@ -1,0 +1,44 @@
+{
+  "created_at": "2026-11-05T15:20:04.843708",
+  "source": "privileged_simulator_teacher",
+  "command_context": "MUJOCO_GL=egl PYTHONPATH=src python -m soarm.sim_to_real.validate_adapted_scene --start-pose measured --output artifacts/sim_to_real/2026-11-05-final-static-check --render-only",
+  "implementation_sha256": {
+    "src/soarm/sim_to_real/adapted_teacher.py": "781e02f136bb32d649b544a9e8151fde4b995cc431bc15a453773b17fe3008bb",
+    "src/soarm/sim_to_real/validate_adapted_scene.py": "03cf387f6288ba869b385341fdfa6c45140330f6896be0f236fe5874d2de98ea"
+  },
+  "scope": "Isolated real-condition experiment; no USB, training or live detector",
+  "hardware_connected": false,
+  "motor_commands_sent": 0,
+  "start_pose": "measured",
+  "changes": [
+    "Added pads removed from compiled geometry",
+    "Mount100x100x10mm, table z=-.01 in base frame",
+    "25mm-cube bare grasp reference -10.5mm local X: -12.5mm geometry +2mm side clearance; not real TCP calibration",
+    "Cube support and provisional raised box support shifted with table",
+    "Front height interpreted relative to tabletop; shifted by -10mm",
+    "Actuator target ranges intersect calibrated real ranges; mechanical joint limits unchanged",
+    "Captured-plane5mm bare-finger clearance retained"
+  ],
+  "unresolved": [
+    "Real camera intrinsics/extrinsics unmeasured",
+    "Historical dataset calibration not stored",
+    "25mm cube and raised box support retained as provisional task geometry",
+    "Bare-finger grasp TCP/contact friction and camera housing/cables not calibrated"
+  ],
+  "successful_trainable_episodes": 0,
+  "geometry": {
+    "table_top_z_m": -0.010000000000000002,
+    "cube_center_z_m": 0.0025000000000000005,
+    "box_floor_z_m": 0.019999999999999997,
+    "added_pad_geoms": []
+  },
+  "rendered": true,
+  "outcome": "render_only",
+  "originals_unchanged": true,
+  "bare_grasp_plan": null,
+  "preserved_source_hashes": {
+    "scenes/cube_box.xml": "01fd14ad474e7b93fa6e256f0e24a75c9281a6b1cdca1278ffbee3d4e7481937",
+    "context/simulation_start_pose.json": "87286de6fe76bda71ff1b1c4d7322ab8cd6212458abf7c0e27c44dc6018a113e",
+    "data/episodes/so101_floor_pilot50_20261104/pilot_manifest.json": "c1c56cc4236f6bebc1277d9b28566fa589587236602fba15c6b424caaa4adcc7"
+  }
+}

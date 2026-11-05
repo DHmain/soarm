@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-11-05T14:27:34.597160",
+  "mode": "read_only_preflight",
+  "commands_sent": 0,
+  "motor_commands_sent": 0,
+  "hardware_connected": false,
+  "feedback_samples": [],
+  "mapping": "context/sim_to_real_mapping_commissioning.json",
+  "floor": "context/floor_plane_refit123.json",
+  "motion": "joint1 +0.5deg over4s, return over4s; other targets fixed",
+  "scope": "Limited commissioning test; not episode replay, trained policy or general hardware validation",
+  "latest_real_readback": [
+    -1.4945054945054945,
+    -14.813186813186814,
+    39.86813186813187,
+    34.72527472527472,
+    2.065934065934066,
+    2.749832327297116
+  ],
+  "preflight_passed": true,
+  "initial_sim_rad": [
+    0.013304264411309216,
+    -0.25777969398232764,
+    0.5428981955213448,
+    0.607483523833279,
+    -0.009558218924665123,
+    -0.15049072529294175
+  ],
+  "trajectory_points": 241
+}

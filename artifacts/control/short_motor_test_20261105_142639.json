@@ -1,0 +1,40 @@
+{
+  "created_at": "2026-11-05T14:26:39.005696",
+  "mode": "read_only_preflight",
+  "commands_sent": 0,
+  "motor_commands_sent": 0,
+  "hardware_connected": false,
+  "feedback_samples": [],
+  "mapping": "context/sim_to_real_mapping_commissioning.json",
+  "floor": "context/floor_plane_refit123.json",
+  "motion": "joint1 +0.5deg over4s, return over4s; other targets fixed",
+  "scope": "Limited commissioning test; not episode replay, trained policy or general hardware validation",
+  "latest_real_readback": [
+    -4.747252747252747,
+    -84.43956043956044,
+    97.62637362637362,
+    34.72527472527472,
+    2.065934065934066,
+    2.749832327297116
+  ],
+  "out_of_range_joints": [
+    {
+      "joint": "shoulder_lift",
+      "real": -84.43956043956044,
+      "range": [
+        -47.956043956043956,
+        91.64835164835165
+      ]
+    },
+    {
+      "joint": "elbow_flex",
+      "real": 97.62637362637362,
+      "range": [
+        -82.94505494505495,
+        97.01098901098901
+      ]
+    }
+  ],
+  "completed": false,
+  "error": "MotionRejected: Hardware feedback exceeds calibrated limits"
+}

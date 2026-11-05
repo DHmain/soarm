@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "name": "real_episode_0_nearest_valid_simulation_pose",
+  "source_dataset": "so101_task001_20261104_111247",
+  "source_episode": 0,
+  "source_feature": "observation.state",
+  "source_frame": 0,
+  "source_raw": [
+    -5.8021979331970215,
+    -99.47252655029297,
+    97.53845977783203,
+    65.4945068359375,
+    6.1978020668029785,
+    1.0731053352355957
+  ],
+  "source_units": {
+    "arm": "degrees inferred from 360/4095 encoder step and installed new-calibration kinematics API",
+    "gripper": "0-100 normalized aperture"
+  },
+  "requested_qpos_rad": [
+    -0.10126745778669802,
+    -1.736123103580089,
+    1.7023672704472257,
+    1.143094786257043,
+    0.10817205245262153,
+    0.018729221320578665
+  ],
+  "qpos_rad": [
+    -0.1012678108559262,
+    -1.7250286527167622,
+    1.5466853490941668,
+    1.1430947785272811,
+    0.10817239731972633,
+    0.018729221320578665
+  ],
+  "difference_deg": [
+    -2.022937665106971e-05,
+    0.6356652104839,
+    -8.919917040017886,
+    -4.4288273589640647e-07,
+    1.9759429598163305e-05,
+    0.0
+  ],
+  "mapping_assumptions": [
+    "New-calibration arm coordinates use the same signs/zero as model; physical correspondence unverified",
+    "Gripper 0-100 maps provisionally to 0-100 model degrees, not the negative over-close range"
+  ],
+  "projection": {
+    "method": "nearest joint vector within original limits; grasp >=25mm; shoulder/lower-arm hull clearance >=4mm",
+    "minimum_grasp_height_m": 0.025,
+    "solver_succeeded": true,
+    "minimum_self_clearance_m": 0.004
+  },
+  "physical_calibration_verified": false,
+  "joint_names": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll",
+    "gripper"
+  ]
+}

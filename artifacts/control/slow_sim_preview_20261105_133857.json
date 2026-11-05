@@ -1,0 +1,17 @@
+{
+  "mode": "simulation_only_kinematic_preview",
+  "source_pose": "artifacts/control/current_pose_recheck_20261105_121608.json",
+  "guard_passed": true,
+  "sample_count": 242,
+  "joint": "shoulder_pan",
+  "delta_deg": 0.5,
+  "outward_seconds": 4,
+  "return_seconds": 4,
+  "min_floor_clearance_m": 0.03137487879649024,
+  "physics_steps": 0,
+  "hardware_connected": false,
+  "motor_commands_sent": 0,
+  "gui_launched": true,
+  "scope": "Archived pose, not current hardware; animation, not physical actuation or physics success",
+  "viewer_closed": true
+}

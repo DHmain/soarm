@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-05",
+  "status": "pose_and_render_verified",
+  "command": "MUJOCO_GL=egl PYTHONPATH=src python (SimulatorTeacher camera pose assertions and 640x480 front render)",
+  "mount": {
+    "position_world_m": [
+      -0.04,
+      0.12,
+      0.55
+    ],
+    "forward_world": [
+      0.3420201433256687,
+      0.0,
+      -0.9396926207859084
+    ],
+    "mount_tilt_deg": 20.0,
+    "optical_axis_deg_from_down": 20.0,
+    "robot_left": "+Y",
+    "forward": "+X",
+    "height_reference": "table z=0",
+    "assumptions": [
+      "User-approved world position (-0.04, +0.12, +0.55) m; lens/pole offsets unmeasured",
+      "Camera underneath mount: 20 degrees from downward vertical",
+      "XY projection of viewing direction parallel to +X; optical roll keeps world up",
+      "Existing 48 degree vertical FOV retained; intrinsics not measured"
+    ],
+    "scope": "Standalone teacher only; historical detector scenes unchanged"
+  },
+  "observed_position_world_m": [
+    -0.04,
+    0.12,
+    0.55
+  ],
+  "observed_forward_world": [
+    0.34202014332566866,
+    2.7755575615628914e-17,
+    -0.9396926207859084
+  ],
+  "elevation_below_horizontal_deg": 70,
+  "preview": "artifacts/control/2026-11-05-front-adjust/front.png",
+  "scope": "Standalone teacher camera; preserved historical detector scene; no task rollout or live inference",
+  "reference_note": "World position explicitly confirmed by user; model shoulder_pan axis itself is at world X=0.0388353, not world zero. No additional axis offset applied."
+}

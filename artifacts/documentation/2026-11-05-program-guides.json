@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-05",
+  "status": "static_checks_passed",
+  "scope": "Python file coverage, relative links, bash code block syntax; example commands not executed",
+  "reports": [
+    {
+      "document": "scripts/README.md",
+      "python_files_documented": 17,
+      "bash_blocks_syntax_checked": 12,
+      "missing_links": [],
+      "uncovered_python_files": []
+    },
+    {
+      "document": "src/README.md",
+      "python_files_documented": 38,
+      "bash_blocks_syntax_checked": 10,
+      "missing_links": [],
+      "uncovered_python_files": []
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-04",
+  "collection_command": "python -u scripts/collect_reference_sim.py --episodes 1 --max-attempts 1 --root data/episodes/reference_format_check_20261104",
+  "validation_command": "PYTHONPATH=src HF_HUB_OFFLINE=1 HF_DATASETS_CACHE=<project>/artifacts/environment/hf_datasets_cache python (validate_reference_dataset on existing rejected dataset)",
+  "collection_exit": 1,
+  "exit_reason": "No successful episodes; orientation guard rejected rollout. Data retained as diagnostic only. Initial validation failures recovered without recollection.",
+  "counts": {
+    "accepted": 0,
+    "rejected": 1
+  },
+  "frames_per_camera": 841,
+  "dataset": "data/episodes/reference_format_check_20261104/rejected",
+  "schema_and_video_validation": {
+    "passed": true,
+    "reference": "so101_task001_20261104_111247",
+    "frames": 841,
+    "episodes": 1,
+    "fps": 30,
+    "videos": {
+      "front": {
+        "frames": 841,
+        "codec": "av1",
+        "max_rgb_mean_error": 1.1646874999999994
+      },
+      "wrist": {
+        "frames": 841,
+        "codec": "av1",
+        "max_rgb_mean_error": 1.5565592447916714
+      }
+    },
+    "schema_matches_reference": true,
+    "units": "MuJoCo radians, not verified real-motor calibration",
+    "scope": "Serialization/synchronization only; success is separately recorded in collection manifest"
+  },
+  "manifest": "data/episodes/reference_format_check_20261104/collection_manifest.json",
+  "reference_info_unchanged": true,
+  "tests_passed": 32,
+  "test_log": "artifacts/control/2026-11-04-reference-tests.txt",
+  "collection_log": "artifacts/control/2026-11-04-reference-collection.log",
+  "recovered_validation_issues": [
+    "AV1 decoder name libdav1d: compare codec ID instead",
+    "Read-only default HuggingFace cache: launcher now uses project cache; validation rerun with required escalation"
+  ],
+  "visual_checks": [
+    "Decoded recorded frame 180 from front and wrist; both show robot/cube/box; wrist rigid mount preserved"
+  ],
+  "source_hashes": {
+    "src/soarm/recording/reference_episode.py": "07866ad6f61b5e42bf7d684773c2c098f6a819fe9d50e25d1ed4071d57c4e872",
+    "src/soarm/recording/collect_reference.py": "34238f6060576b9c65bf1c6d99cfe9772a123582d2694d1954781c5e1434f208",
+    "scripts/collect_reference_sim.py": "369954fff9ad4d766760652032fdbe0bb710174de5e248ebe9fb14da1b8e8747"
+  }
+}

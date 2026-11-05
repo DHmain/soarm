@@ -1,0 +1,79 @@
+{
+  "schema_version": 2,
+  "mapping_type": "affine_v1",
+  "robot_id": "my_follower_arm",
+  "verified": false,
+  "calibration_sha256": "2651cc7c35ad71507d501b514e2418cdc53b6a5ef65335e51e4ac94e32e80109",
+  "motor_readback_sha256": "41954f5f7302f7f7b84713b57bfb8097fd4e78b50df2447304b797b8088e4bb4",
+  "evidence_file": null,
+  "fit_sample_ids": [
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:0",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:1",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:2",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:3",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:4",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:5",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:6",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:7",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:8",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:9",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:10",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:11",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:12",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:13",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:14",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:15",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:16",
+    "2d71fcdb699563677ebd4936c6ccd6d8892cbbeeb5c8a2f3f142505d50bdf0ec:17",
+    "46acb097f887cc8854166a291442ba25f4d488b4fa5d5378c95d2292f396e219:0",
+    "46acb097f887cc8854166a291442ba25f4d488b4fa5d5378c95d2292f396e219:1"
+  ],
+  "arm_sign": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "arm_scale": [
+    0.9999999999999998,
+    1.0280466176838259,
+    0.9834328267954742,
+    0.9866212616974201,
+    1.0043150782692318
+  ],
+  "arm_offset_deg": [
+    -2.7928100046808675,
+    -0.08369852321647919,
+    9.353482540825793,
+    0.38469628943402384,
+    2.6159428036247063
+  ],
+  "real_min": [
+    -91.51648351648352,
+    -93.58241758241758,
+    -79.78021978021978,
+    -89.31868131868131,
+    -136.4835164835165,
+    1.676727028839705
+  ],
+  "real_max": [
+    90.98901098901099,
+    91.20879120879121,
+    97.36263736263736,
+    64.35164835164835,
+    91.47252747252747,
+    87.92756539235413
+  ],
+  "gripper_sim_closed_open_rad": [
+    -0.17433629928636846,
+    1.742251710435304
+  ],
+  "gripper_real_closed_open": [
+    1.676727028839705,
+    87.92756539235413
+  ],
+  "note": "Offline draft only. Requires independent measured evidence and scene registration; never set verified from fitting residuals.",
+  "source_candidate": "artifacts/control/2026-11-05-display-mapping-bare-gripper.json",
+  "source_candidate_sha256": "9549dfb546f0ae54cb24511a5d15ab8311c6e2c05faeaf7544a89c3eb75972c4"
+}

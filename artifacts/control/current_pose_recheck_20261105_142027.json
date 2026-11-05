@@ -1,0 +1,221 @@
+{
+  "checked_at": "2026-11-05T14:20:26.784857",
+  "port": "/dev/ttyACM1",
+  "motor_commands_sent": 0,
+  "candidate": "artifacts/control/2026-11-05-display-mapping-refit123.json",
+  "mode": "read_only_then_offline_audit",
+  "paths": [
+    {
+      "joint": "shoulder_pan",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "Floor clearance 3.949mm below required 5.0mm"
+    },
+    {
+      "joint": "shoulder_pan",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "Floor clearance 3.949mm below required 5.0mm"
+    },
+    {
+      "joint": "shoulder_lift",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "Floor clearance 3.949mm below required 5.0mm"
+    },
+    {
+      "joint": "shoulder_lift",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "Floor clearance 3.949mm below required 5.0mm"
+    },
+    {
+      "joint": "elbow_flex",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "Floor clearance 3.949mm below required 5.0mm"
+    },
+    {
+      "joint": "elbow_flex",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "Floor clearance 3.949mm below required 5.0mm"
+    },
+    {
+      "joint": "wrist_flex",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "Floor clearance 3.949mm below required 5.0mm"
+    },
+    {
+      "joint": "wrist_flex",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "Floor clearance 3.949mm below required 5.0mm"
+    },
+    {
+      "joint": "wrist_roll",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "Floor clearance 3.949mm below required 5.0mm"
+    },
+    {
+      "joint": "wrist_roll",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "Floor clearance 3.949mm below required 5.0mm"
+    },
+    {
+      "joint": "gripper",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "Floor clearance 3.949mm below required 5.0mm"
+    },
+    {
+      "joint": "gripper",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "Floor clearance 3.949mm below required 5.0mm"
+    }
+  ],
+  "floor_plane": "context/floor_plane_refit123.json",
+  "floor_candidate_binding_checked": true,
+  "calibration_matches_cache": true,
+  "torque": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "operating_mode": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "samples": [
+    [
+      -4.835164835164835,
+      -85.58241758241758,
+      97.27472527472527,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ],
+    [
+      -4.835164835164835,
+      -85.58241758241758,
+      97.27472527472527,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ],
+    [
+      -4.835164835164835,
+      -85.58241758241758,
+      97.27472527472527,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ],
+    [
+      -4.835164835164835,
+      -85.58241758241758,
+      97.27472527472527,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ],
+    [
+      -4.835164835164835,
+      -85.58241758241758,
+      97.27472527472527,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ],
+    [
+      -4.835164835164835,
+      -85.58241758241758,
+      97.27472527472527,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ],
+    [
+      -4.835164835164835,
+      -85.58241758241758,
+      97.27472527472527,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ],
+    [
+      -4.835164835164835,
+      -85.58241758241758,
+      97.27472527472527,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ],
+    [
+      -4.835164835164835,
+      -85.58241758241758,
+      97.27472527472527,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ],
+    [
+      -4.835164835164835,
+      -85.58241758241758,
+      97.27472527472527,
+      57.40659340659341,
+      2.1538461538461537,
+      13.145539906103288
+    ]
+  ],
+  "max_sample_drift": 0.0,
+  "max_read_seconds": 0.0016746469991630875,
+  "real": [
+    -4.835164835164835,
+    -85.58241758241758,
+    97.27472527472527,
+    57.40659340659341,
+    2.1538461538461537,
+    13.145539906103288
+  ],
+  "sim_deg": [
+    -2.567321084748695,
+    -84.02738055770604,
+    89.1111800240486,
+    57.795122942168085,
+    -0.46011123379218644,
+    4.613070724413735
+  ],
+  "capture_range_warning": "OUTSIDE CAPTURE RANGE: shoulder_lift, elbow_flex",
+  "current_guard": "rejected",
+  "current_guard_error": "Floor clearance 3.949mm below required 5.0mm",
+  "passing_paths": 0,
+  "limitations": [
+    "Fixture centered assumption; physical scene registration pending",
+    "Display candidate not verified for hardware control",
+    "Snapshot valid only at measured time; no motion executed"
+  ]
+}

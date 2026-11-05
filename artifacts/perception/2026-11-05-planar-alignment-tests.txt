@@ -1,0 +1,14 @@
+Date: 2026-11-05
+Command: python -m unittest discover -s tests -p test_planar_alignment.py -v
+Environment: lerobot (activated)
+test_calibration_validation_and_snapshot (test_planar_alignment.PlanarAlignmentTests.test_calibration_validation_and_snapshot) ... ok
+test_height_correction_removes_false_xy_error (test_planar_alignment.PlanarAlignmentTests.test_height_correction_removes_false_xy_error) ... ok
+test_reject_behind_and_parallel_planes (test_planar_alignment.PlanarAlignmentTests.test_reject_behind_and_parallel_planes) ... ok
+test_reject_invalid_or_outside_keypoint_and_height (test_planar_alignment.PlanarAlignmentTests.test_reject_invalid_or_outside_keypoint_and_height) ... ok
+test_reject_stale_future_and_invalid_clock (test_planar_alignment.PlanarAlignmentTests.test_reject_stale_future_and_invalid_clock) ... ok
+test_relative_error_sign_and_tilted_camera (test_planar_alignment.PlanarAlignmentTests.test_relative_error_sign_and_tilted_camera) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.088s
+
+OK

@@ -1,0 +1,108 @@
+{
+  "date": "2026-11-04",
+  "status": "complete",
+  "command": "python -u scripts/collect_pilot_sim.py --episodes 50 --max-attempts 75 --workers 4 --root data/episodes/so101_floor_pilot50_20261104",
+  "dataset": "data/episodes/so101_floor_pilot50_20261104/dataset",
+  "repo_id": "local/so101_sim_pilot50",
+  "episodes": 50,
+  "attempts": 50,
+  "physical_successes": 50,
+  "rejected_attempts": 0,
+  "frames_per_camera": 63000,
+  "camera_frames_total": 126000,
+  "fps": 30,
+  "resolution_wh": [
+    640,
+    480
+  ],
+  "video_codec": "av1",
+  "joint_units": "MuJoCo arm_rad_gripper_rad",
+  "split_counts": {
+    "train": 45,
+    "val": 5
+  },
+  "layout": {
+    "cube_base_xyz_m": [
+      0.22,
+      0,
+      0.0125
+    ],
+    "cube_x_jitter_mm": 1,
+    "box_xyz_m": [
+      0.32,
+      0,
+      0.03
+    ],
+    "box_shift_from_previous_m": [
+      0.03,
+      0,
+      0
+    ],
+    "pick_riser": "disabled and invisible; cube contacts table"
+  },
+  "source": "privileged_simulator_teacher",
+  "lectures": {
+    "Day2_pdf": "docs/lectures/2026-11-03__16\uae30_1103_\uc784\ubca0\ub514\ub4dc\ub85c\ubd07_Physical_AI_Day2.pdf",
+    "Day2_pages": [
+      12,
+      19,
+      22,
+      25,
+      30
+    ],
+    "Day4_pdf": "docs/lectures/2026-11-04__16\uae30_1104_\uc784\ubca0\ub514\ub4dc\ub85c\ubd07_Physical_AI_Day4.pdf",
+    "Day4_pages": [
+      18,
+      20
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "reference": "so101_task001_20261104_111247",
+    "frames": 63000,
+    "episodes": 50,
+    "fps": 30,
+    "videos": {
+      "front": {
+        "frames": 63000,
+        "codec": "av1",
+        "max_rgb_mean_error": 1.1846777343750006
+      },
+      "wrist": {
+        "frames": 63000,
+        "codec": "av1",
+        "max_rgb_mean_error": 1.7665722656250011
+      }
+    },
+    "schema_matches_reference": true,
+    "units": "MuJoCo radians, not verified real-motor calibration",
+    "scope": "Serialization/synchronization only; success is separately recorded in collection manifest"
+  },
+  "audit": "artifacts/control/2026-11-04-pilot50-audit.json",
+  "pilot_manifest": "data/episodes/so101_floor_pilot50_20261104/pilot_manifest.json",
+  "validation_report": "data/episodes/so101_floor_pilot50_20261104/dataset/validation_report.json",
+  "console": "artifacts/control/2026-11-04-pilot50-console.log",
+  "tests_passed": 34,
+  "tests": "artifacts/control/2026-11-04-pilot-recorder-tests.txt",
+  "guard_summary": {
+    "min_sigma": 0.017972920771721756,
+    "max_condition": 20.08949064875024,
+    "max_vertical_xy_error_m": 0.0015694540019274424,
+    "max_command_rate_rad_s": 0.5000023280873569
+  },
+  "visual_reviews": [
+    "artifacts/control/2026-11-04-pilot-first-review.png",
+    "artifacts/control/2026-11-04-pilot-last-review.png"
+  ],
+  "provenance_note": "During collection temporary PNG compression changed from 6 to 1 without changing pixels, camera/control settings or AV1 settings. Initial hashes and per-attempt revisions are retained in pilot/audit manifests.",
+  "source_reference_info_unchanged": true,
+  "training_executed": false,
+  "live_vision_verified": false,
+  "real_robot_motion_executed": false,
+  "limitations": [
+    "Fixed box/yaw/cameras and only cube X \u00b11mm; not broad-workspace generalization",
+    "Conservative 42s trajectories retain fixed settling/dwell intervals",
+    "Physical-camera calibration and real-motor unit mapping unverified",
+    "No live detector/student or learned-policy rollout validation; no image-estimate training contract"
+  ]
+}

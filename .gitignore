@@ -1,3 +1,6 @@
+# Source, docs, context calibration, and verification evidence stay versionable.
+# Ignoring a path does not untrack files already committed.
+
 # Python environments, dependencies, and caches
 /.deps/
 /.venv/
@@ -7,30 +10,46 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.ipynb_checkpoints/
 *.egg-info/
 /build/
 /dist/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
 
 # Generated datasets and model checkpoints (store separately from source)
 /data/
+# Imported LeRobot recordings live at the project root as well as data/.
+/so101_task*/
+/ssafy_task/
 *.pt
 *.pth
 *.ckpt
 *.safetensors
 /runs/
 /wandb/
+/mlruns/
+/tensorboard/
 
 # Local runtime caches; retain reports and other verification evidence
 /artifacts/environment/hf_datasets_cache/
 /artifacts/environment/ultralytics/
 /MUJOCO_LOG.TXT
 
+# Mutable web-controller pose slots (keep calibrated profiles in context/).
+/context/follower_web_poses.json
+/context/follower_web_poses_demo.json
+# Atomic JSON writes can leave a temporary file after interruption.
+/context/*.json.tmp
+/artifacts/**/*.json.tmp
+
 # Local credentials and machine-specific settings
 .env
 .env.*
 !.env.example
+!.env.*.example
 /.aws/
 /.codex/
 /.agents/

@@ -1,0 +1,203 @@
+{
+  "source": "artifacts/control/joint_labeled_capture_20261105.json",
+  "saved_pairs": 18,
+  "counts": {
+    "shoulder_pan": 3,
+    "shoulder_lift": 3,
+    "elbow_flex": 3,
+    "wrist_flex": 3,
+    "wrist_roll": 3,
+    "gripper": 3
+  },
+  "expected_sequence_matches": true,
+  "per_joint": [
+    {
+      "joint": "shoulder_pan",
+      "count": 3,
+      "real_values": [
+        -0.3516483516483517,
+        -91.51648351648352,
+        90.98901098901099
+      ],
+      "sim_deg": [
+        2.4411616530325086,
+        -88.72367351180266,
+        93.78182099369185
+      ],
+      "edited_joint_names": [
+        [
+          "shoulder_pan",
+          "shoulder_lift",
+          "elbow_flex",
+          "wrist_flex",
+          "gripper"
+        ],
+        [
+          "shoulder_pan",
+          "shoulder_lift",
+          "wrist_flex"
+        ],
+        [
+          "shoulder_pan",
+          "shoulder_lift",
+          "wrist_flex",
+          "wrist_roll"
+        ]
+      ]
+    },
+    {
+      "joint": "shoulder_lift",
+      "count": 3,
+      "real_values": [
+        -93.58241758241758,
+        1.8021978021978022,
+        91.20879120879121
+      ],
+      "sim_deg": [
+        -90.32913934135632,
+        0.5554760432590459,
+        89.46206944985249
+      ],
+      "edited_joint_names": [
+        [
+          "shoulder_lift",
+          "elbow_flex",
+          "wrist_flex"
+        ],
+        [
+          "shoulder_lift",
+          "elbow_flex",
+          "wrist_flex"
+        ],
+        [
+          "shoulder_lift",
+          "elbow_flex",
+          "wrist_flex"
+        ]
+      ]
+    },
+    {
+      "joint": "elbow_flex",
+      "count": 3,
+      "real_values": [
+        9.626373626373626,
+        -79.78021978021978,
+        97.36263736263736
+      ],
+      "sim_deg": [
+        -1.3985579919190132,
+        -89.80515139851238,
+        90.33770574434472
+      ],
+      "edited_joint_names": [
+        [
+          "shoulder_lift",
+          "elbow_flex",
+          "wrist_flex"
+        ],
+        [
+          "shoulder_lift",
+          "elbow_flex",
+          "wrist_flex"
+        ],
+        [
+          "shoulder_lift",
+          "elbow_flex",
+          "wrist_flex"
+        ]
+      ]
+    },
+    {
+      "joint": "wrist_flex",
+      "count": 3,
+      "real_values": [
+        -89.31868131868131,
+        -1.054945054945055,
+        64.35164835164835
+      ],
+      "sim_deg": [
+        -91.1595481776925,
+        -0.8958119139559619,
+        64.51078149263735
+      ],
+      "edited_joint_names": [
+        [
+          "shoulder_lift",
+          "wrist_flex"
+        ],
+        [
+          "shoulder_lift",
+          "wrist_flex"
+        ],
+        [
+          "shoulder_lift",
+          "wrist_flex"
+        ]
+      ]
+    },
+    {
+      "joint": "wrist_roll",
+      "count": 3,
+      "real_values": [
+        6.1098901098901095,
+        91.47252747252747,
+        -136.4835164835165
+      ],
+      "sim_deg": [
+        3.5609001595809158,
+        88.42353752221828,
+        -138.5325064338257
+      ],
+      "edited_joint_names": [
+        [
+          "shoulder_lift",
+          "wrist_flex",
+          "wrist_roll"
+        ],
+        [
+          "shoulder_lift",
+          "wrist_flex",
+          "wrist_roll"
+        ],
+        [
+          "shoulder_lift",
+          "wrist_flex",
+          "wrist_roll"
+        ]
+      ]
+    },
+    {
+      "joint": "gripper",
+      "count": 3,
+      "real_values": [
+        1.5425888665325285,
+        79.74513749161638,
+        99.26224010731053
+      ],
+      "sim_deg": [
+        -6.291970997801036,
+        88.41057762728263,
+        99.92768024297688
+      ],
+      "edited_joint_names": [
+        [
+          "shoulder_lift",
+          "wrist_flex",
+          "gripper"
+        ],
+        [
+          "shoulder_lift",
+          "wrist_flex",
+          "gripper"
+        ],
+        [
+          "shoulder_lift",
+          "wrist_flex",
+          "gripper"
+        ]
+      ]
+    }
+  ],
+  "scope": "Capture identity and counts verified; no fitted or independently validated control mapping",
+  "motor_commands_sent": 0
+}

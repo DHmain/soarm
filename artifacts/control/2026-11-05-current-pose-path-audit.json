@@ -1,0 +1,125 @@
+{
+  "source": "artifacts/control/2026-11-05-current-pose-read.json",
+  "candidate": "artifacts/control/2026-11-05-display-mapping-bare-gripper.json",
+  "calibration_hashes_match": true,
+  "max_sample_drift": 0.0,
+  "max_read_seconds": 0.0013938110005256021,
+  "real": [
+    -3.956043956043956,
+    -103.34065934065934,
+    97.62637362637362,
+    42.72527472527472,
+    3.912087912087912,
+    3.2193158953722336
+  ],
+  "sim_deg": [
+    -1.1632339513630892,
+    -100.43995966844315,
+    89.75995988784098,
+    42.914723288039,
+    1.2905761712717623,
+    -8.024748712071236
+  ],
+  "capture_range_warning": "OUTSIDE CAPTURE RANGE: shoulder_lift, elbow_flex",
+  "hardware_commands_sent": 0,
+  "scope": "Current measured pose offline audit; no hardware execution; fixture centered assumption",
+  "paths": [
+    {
+      "joint": "shoulder_pan",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.75300800 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "shoulder_pan",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.75300800 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "shoulder_lift",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.75300800 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "shoulder_lift",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.75300800 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "elbow_flex",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.75300800 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "elbow_flex",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.75300800 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "wrist_flex",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.75300800 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "wrist_flex",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.75300800 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "wrist_roll",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.75300800 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "wrist_roll",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.75300800 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "gripper",
+      "delta_sim_deg": -0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.75300800 rad outside [-1.74532925, 1.74532925]"
+    },
+    {
+      "joint": "gripper",
+      "delta_sim_deg": 0.5,
+      "nominal_seconds_each_way": 2.0,
+      "result": "rejected",
+      "error": "shoulder_lift exceeds model limits: -1.75300800 rad outside [-1.74532925, 1.74532925]"
+    }
+  ],
+  "joint_limit_violations": [
+    {
+      "joint": "shoulder_lift",
+      "sim_deg": -100.43995966844315,
+      "range_deg": [
+        -99.99999999999959,
+        100.00000000000041
+      ]
+    }
+  ],
+  "current_guard": "rejected",
+  "current_guard_error": "shoulder_lift exceeds model limits: -1.75300800 rad outside [-1.74532925, 1.74532925]",
+  "passing_paths": 0
+}

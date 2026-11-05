@@ -1,0 +1,19 @@
+test_bare_fingers_mount_table_and_reset_height (test_real_condition_scene.RealConditionSceneTests.test_bare_fingers_mount_table_and_reset_height) ... ok
+test_legacy_geometry_and_motion_thresholds_unchanged (test_real_condition_scene.RealConditionSceneTests.test_legacy_geometry_and_motion_thresholds_unchanged) ... ok
+test_measured_start_and_control_limits_use_current_mapping (test_real_condition_scene.RealConditionSceneTests.test_measured_start_and_control_limits_use_current_mapping) ... ok
+test_fit_and_padding (test_floor_clearance.FloorClearanceTests.test_fit_and_padding) ... ok
+test_mapping_binding_rejects_changed_candidate (test_floor_clearance.FloorClearanceTests.test_mapping_binding_rejects_changed_candidate) ... ok
+test_reject_collinear_and_bad_padding (test_floor_clearance.FloorClearanceTests.test_reject_collinear_and_bad_padding) ... ok
+test_surface_clearance_rejects_and_does_not_change_target (test_floor_clearance.FloorClearanceTests.test_surface_clearance_rejects_and_does_not_change_target) ... ok
+test_tilt_uses_normal_distance (test_floor_clearance.FloorClearanceTests.test_tilt_uses_normal_distance) ... ok
+test_zero_padding_allows_contact_but_rejects_below_plane (test_floor_clearance.FloorClearanceTests.test_zero_padding_allows_contact_but_rejects_below_plane) ... ok
+test_branch_change_rejected (test_motion_guards.MotionGuards.test_branch_change_rejected) ... ok
+test_descent_before_alignment_rejected_without_stepping (test_motion_guards.MotionGuards.test_descent_before_alignment_rejected_without_stepping) ... ok
+test_grip_before_descent_rejected (test_motion_guards.MotionGuards.test_grip_before_descent_rejected) ... ok
+test_joint_jump_rejected (test_motion_guards.MotionGuards.test_joint_jump_rejected) ... ok
+test_singular_configuration_rejected (test_motion_guards.MotionGuards.test_singular_configuration_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.787s
+
+OK

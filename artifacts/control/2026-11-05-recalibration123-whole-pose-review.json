@@ -1,0 +1,47 @@
+{
+  "source": "artifacts/control/recalibration_joints123_20261105.json",
+  "interpretation": "User states each pose aligns joints1/2/3 together; analyze all five whole-pose references, not selected-joint groups",
+  "joint_results": [
+    {
+      "joint": "shoulder_pan",
+      "whole_pose_samples": 5,
+      "explicitly_edited_samples": 5,
+      "scale": 0.9966892596674217,
+      "offset_sim_deg": 2.251835775181696,
+      "real_range": [
+        -41.67032967032967,
+        89.67032967032966
+      ],
+      "max_fit_residual_deg": 0.46106314916702984,
+      "max_leave_one_out_deg": 1.1705148639671563
+    },
+    {
+      "joint": "shoulder_lift",
+      "whole_pose_samples": 5,
+      "explicitly_edited_samples": 2,
+      "scale": 0.9786413006831326,
+      "offset_sim_deg": -0.27289209924190644,
+      "real_range": [
+        -47.956043956043956,
+        91.64835164835165
+      ],
+      "max_fit_residual_deg": 0.36166039071268585,
+      "max_leave_one_out_deg": 1.3623762602145604
+    },
+    {
+      "joint": "elbow_flex",
+      "whole_pose_samples": 5,
+      "explicitly_edited_samples": 4,
+      "scale": 1.010431054575435,
+      "offset_sim_deg": -9.17822321882776,
+      "real_range": [
+        -82.94505494505495,
+        97.01098901098901
+      ],
+      "max_fit_residual_deg": 0.7744592031988943,
+      "max_leave_one_out_deg": 0.994785752176341
+    }
+  ],
+  "scope": "Provisional fit; unedited values inherit display candidate and are not independent angle measurements; no coefficients applied",
+  "motor_commands_sent": 0
+}

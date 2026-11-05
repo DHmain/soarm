@@ -1,0 +1,15 @@
+{
+  "ports": [
+    {
+      "device": "/dev/ttyACM1",
+      "serial_number": "5B14111556",
+      "description": "USB Single Serial"
+    },
+    {
+      "device": "/dev/ttyACM0",
+      "serial_number": "5B14111663",
+      "description": "USB Single Serial"
+    }
+  ],
+  "opens_serial": false
+}

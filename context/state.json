@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-03",
+  "updated_at": "2026-11-05",
   "objective": "SO101 simulated pick-and-place -> 1000 successful demonstrations -> LeRobot dataset -> ACT training -> real robot evaluation",
-  "current_stage": "V05_V06_implemented_waiting_host_CUDA_execution",
+  "current_stage": "simulation_only_robot_returned_joint4_candidate_pending_independent_validation",
   "constraints": [
     "Never modify, move, or generate files inside SO-ARM100/",
     "Reuse existing lerobot environment; do not reinstall based only on decord pip-check warning",
@@ -20,7 +20,9 @@
     "training_commands": "docs/training_commands.md",
     "position_estimation": "docs/position_estimation.md",
     "real_demonstration_inspection": "artifacts/environment/real-demonstrations-inspection.json",
-    "simulation_collection": "docs/simulation_collection.md"
+    "simulation_collection": "docs/simulation_collection.md",
+    "resume": "RESUME.md",
+    "teacher_pilot_manifest": "data/episodes/so101_floor_pilot50_20261104/pilot_manifest.json"
   },
   "environment": {
     "python": "/home/ssafy/miniforge3/envs/lerobot/bin/python",
@@ -129,13 +131,16 @@
   ],
   "next_actions": [
     {
-      "action": "From a CUDA-enabled ordinary terminal run bash scripts/collect_simulation.sh --episodes 10 --max-attempts 30; script performs live positions, 3 live control trials, success-only collection and dataset validation"
+      "action": "Simulation only: explicitly apply experimental refit1234 candidate and reproject archived floor contacts into a new bound plane; keep independent-validation status pending"
     },
     {
-      "action": "If any gate rejects, inspect artifacts/control/collection-console-* and per-trial errors/failure images; do not relax constraints or replace perception with truth"
+      "action": "Rerun guarded bare-finger approach/descent/close/vertical lift/place/return; preserve old scenes/datasets and failure evidence"
     },
     {
-      "action": "Only after validated simulation dataset and training_contract.json exist, run ACT CLI on the reported real root/repo_id"
+      "action": "After successful adapted physics, validate small dual-camera recordings before broader collection and live vision/ACT gates"
+    },
+    {
+      "action": "Defer independent joint4 measurements, physical TCP/camera calibration and real policy evaluation until robot is reacquired"
     }
   ],
   "initial_experiment_plan": {
@@ -292,6 +297,13 @@
       "render_compatibility": "artifacts/control/render-compatibility.json",
       "launch_attempt": "artifacts/control/agent-launch-attempt.log",
       "actual_live_execution": "blocked_before_start: CUDA device nodes absent from agent session"
+    },
+    "wrist_right_mount": {
+      "status": "kinematic_attachment_tests_and_two_pose_render_passed",
+      "evidence": "artifacts/control/2026-11-05-wrist-right/report.json",
+      "tests_passed": 2,
+      "occlusion": "Gripper body occludes upper wrist view; cube visible in two inspected poses",
+      "live_vision_verified": false
     }
   },
   "layout": {
@@ -311,13 +323,58 @@
       "port": "/dev/ttyACM0",
       "robot_id": "my_leader_arm",
       "calibration_file": "/home/ssafy/.cache/huggingface/lerobot/calibration/teleoperators/so_leader/my_leader_arm.json",
-      "calibration_file_status": "exists_valid_json; physical_arm_match_not_independently_verified"
+      "calibration_file_status": "live motor readback equals cache; is_calibrated=True on 2026-11-04",
+      "latest_calibration_check": {
+        "evidence": "artifacts/control/hardware_recheck_20261105_092531.json",
+        "cache_equals_motor": false,
+        "motor_commands_sent": 0,
+        "torque_off": true
+      },
+      "latest_connection_check": {
+        "evidence": "artifacts/control/hardware_recheck_20261105_092531.json",
+        "status": "connected_read_only",
+        "port": "/dev/ttyACM0",
+        "calibration_match_currently_verified": false
+      }
     },
     "follower": {
       "port": "/dev/ttyACM1",
       "robot_id": "my_follower_arm",
       "calibration_file": "/home/ssafy/.cache/huggingface/lerobot/calibration/robots/so_follower/my_follower_arm.json",
-      "calibration_file_status": "exists_valid_json; physical_arm_match_not_independently_verified"
+      "calibration_file_status": "cache written to motor with original Lock state restored; readback and reconnect match; torque OFF 2026-11-04 17:26",
+      "initial_pose": {
+        "reference": "context/follower_initial_pose.json",
+        "source": "user-confirmed live follower display",
+        "evidence": "artifacts/control/2026-11-04-follower-initial-pose-applied.json",
+        "physical_calibration_verified": false,
+        "calibration_mismatch": true,
+        "hardware_commands_sent": 0
+      },
+      "initial_display_alignment": {
+        "path": "context/follower_display_alignment_capture_20261105.json",
+        "scope": "display_only_single_pose",
+        "verified": false,
+        "valid_for_current_motor_calibration": true
+      },
+      "latest_calibration_check": {
+        "status": "cache_synced_from_motor_readback_torque_off",
+        "cache_equals_motor": true,
+        "motor_commands_sent": 0,
+        "calibration_cache_modified": true,
+        "backup": "artifacts/calibration_backup/follower_before_capture_20261105_092858.json",
+        "scope": "Current readback used as coordinate reference, not independent physical calibration proof"
+      },
+      "latest_connection_check": {
+        "evidence": "artifacts/control/hardware_recheck_20261105_092531.json",
+        "status": "connected_read_only",
+        "port": "/dev/ttyACM1",
+        "calibration_match_currently_verified": false
+      },
+      "latest_torque_status": {
+        "status": "all_six_torque_off_readback_verified",
+        "evidence": "artifacts/control/torque_off_20261105_143211.json",
+        "user_requested": true
+      }
     },
     "calibration_path_convention": "Existing LeRobot cache files are active references; calibration/so101_<role>/<robot_id>/calibration.json is an optional project archive convention only.",
     "note": "Use existing IDs and cached calibration files. No hardware connection or calibration executed.",
@@ -325,7 +382,21 @@
       "status": "practice_reported_format_support_observed_not_current_device_verified",
       "front": {
         "reported_index": 0,
-        "role": "Full view; cube and box pose estimation"
+        "role": "Visually estimate gripper grasp center, cube and box; align gripper/object XY with height correction",
+        "mount_measurement": {
+          "left_offset_m": 0.12,
+          "rear_offset_m": 0.04,
+          "height_m": 0.55,
+          "mount_tilt_up_deg": 20,
+          "yaw_projection": "+X",
+          "approved_world_position_m": [
+            -0.04,
+            0.12,
+            0.55
+          ],
+          "status": "user_confirmed_world_position_applied; physical calibration provisional",
+          "simulation_evidence": "artifacts/control/2026-11-05-front-adjust/report.json"
+        }
       },
       "wrist": {
         "reported_index": 2,
@@ -333,7 +404,22 @@
         "attached_body": "gripper",
         "servo": 5,
         "joint": "wrist_roll",
-        "mount_status": "approximate; source-frame/orientation pending"
+        "mount_status": "user_confirmed_right_side_simulation_local_negative_Y_rendered; dimensions and optical calibration provisional",
+        "simulation_mount": {
+          "local_position_m": [
+            0.0161,
+            -0.0464,
+            0.0
+          ],
+          "evidence": "artifacts/control/2026-11-05-wrist-right/report.json",
+          "historical_local_position_m": [
+            0.0161,
+            0.0464,
+            0.0
+          ],
+          "historical_datasets_preserved": true,
+          "fresh_detector_compatibility_verified": false
+        }
       },
       "reported_capture": {
         "width": 640,
@@ -373,18 +459,590 @@
         "No image-estimated environment_state or simulation recording contract"
       ],
       "usage": "Keep separate from simulated cube demonstrations. A real-image/state ACT baseline is a different experiment; do not fabricate environment features or mark V06 simulation collection complete."
+    },
+    "real_reference_initial_poses": {
+      "dataset": "so101_task001_20261104_111247",
+      "episodes_inspected": 50,
+      "evidence": "artifacts/control/2026-11-04-real-initial-poses.json",
+      "units_verified": false,
+      "hardware_motion_executed": false
+    },
+    "replay_runner": {
+      "status": "implemented_offline_checked_hardware_unverified",
+      "entrypoint": "scripts/replay_sim_on_real.py",
+      "implementation": "src/soarm/control/replay_hardware.py",
+      "documentation": "docs/sim_to_real_replay.md",
+      "mapping_template": "context/sim_to_real_mapping.template.json",
+      "evidence": "artifacts/control/2026-11-04-hardware-replay-implementation.json",
+      "default_dry_run_passed_frames": 150,
+      "default_trajectory": "observation.state",
+      "full_trajectory_ready": false,
+      "mapping_verified": false,
+      "hardware_execution_verified": false,
+      "hardware_connected_by_this_task": false,
+      "tests_passed": 46,
+      "blockers": [
+        "No measured verified sim-to-real control mapping or registered physical scene",
+        "Full state trajectory reaches model limit violation at frame 814",
+        "Original action trajectory collides with table in static model at frame 305"
+      ],
+      "user_authorization_scope": "User requested actual simulated-episode replay; proceed only after measured mapping, matching calibration and guarded trajectory pass. No hardware command sent.",
+      "latest_user_request": {
+        "task": "Explicit attempt to replay simulator-generated episode on my_follower_arm, not recorded real-data animation",
+        "actual_execution_authorized_by_user": true,
+        "status": "execution_requested_but_stopped_by_missing_measured_control_mapping",
+        "report": "artifacts/control/2026-11-04-explicit-sim-to-real-attempt.json",
+        "episode": 0,
+        "max_frames": 150,
+        "speed": 0.25,
+        "hardware_was_connected": false,
+        "commands_sent": 0,
+        "error": "ValueError: --execute requires a measured mapping file"
+      }
+    },
+    "leader_follower_mujoco": {
+      "status": "implemented_mock_integration_and_offline_checks_passed_hardware_gui_unverified",
+      "entrypoint": "scripts/teleop_mujoco.py",
+      "implementation": "src/soarm/control/teleop_mujoco.py",
+      "documentation": "docs/leader_follower_mujoco.md",
+      "evidence": "artifacts/control/2026-11-04-teleop-feedback-pipeline.json",
+      "default_mode": "read_only_both_arms_follower_feedback_animation",
+      "execute_mode": "Space enables relative leader-to-follower control with verified mapping and existing ModelGuard",
+      "mapping_verified": false,
+      "hardware_verified": false,
+      "gui_verified": false,
+      "pipeline": "Leader -> follower command -> post-command measured follower feedback -> coordinate conversion -> MuJoCo follower display",
+      "post_command_feedback_used_for_display": true,
+      "tests_passed": 54,
+      "check_command": "python scripts/teleop_mujoco.py --check",
+      "execution_blockers": [
+        "Display alignment is one posture only; joint directions, scale, gripper endpoints and scene registration remain unverified for control",
+        "Episode 0 full trajectory still fails model joint limit at frame 814"
+      ],
+      "user_authorization_scope": "Implement requested leader/follower/display flow and report commands; no hardware execution performed",
+      "diagnostic_viewer": {
+        "status": "closed_after_4861_frames_to_capture_last_displayed_initial_pose",
+        "evidence": "artifacts/control/2026-11-04-follower-calibration-viewer-launch-evidence.json",
+        "read_only": true,
+        "calibration_match": false,
+        "mapping_verified": false,
+        "GUI_visual_review": false,
+        "tests_passed": 56,
+        "final_report": "artifacts/control/2026-11-04-follower-calibration-diagnostic-viewer.json"
+      },
+      "display_alignment": {
+        "status": "latest_manual_simulation_target_aligned_after_calibration_sync",
+        "path": "context/follower_display_alignment_v3.json",
+        "evidence": "artifacts/control/2026-11-04-sequential-preparation-progress.json",
+        "calibration_verified": true,
+        "valid_for_current_motor_calibration": false,
+        "requires_recapture": true,
+        "initial_pose_matched_numerically": true,
+        "full_range_verified": false,
+        "latest_diagnostic_alignment": "context/follower_display_alignment_20261105.json"
+      },
+      "pose_pair_measurement": {
+        "status": "paused_by_user",
+        "evidence": "artifacts/control/2026-11-04-sequential-preparation-progress.json",
+        "implementation": "src/soarm/control/pose_pairs.py",
+        "output": "artifacts/control/2026-11-04-sequential-independent-pose-pairs.json",
+        "tests_passed": 62,
+        "position_commands_sent": 0,
+        "full_range_mapping_verified": false,
+        "saved_pairs": 2,
+        "latest_pair_review": {
+          "joint": "shoulder_pan",
+          "between_pair_real_delta_deg": 24.879120879120876,
+          "between_pair_model_delta_deg": 24.879120879120876,
+          "other_joints_unchanged": true,
+          "assessment": "two operator-confirmed visual pose pairs; matching deltas retain seeded +1 display scale, not independent numerical calibration proof",
+          "mapping_verified": false
+        },
+        "pause_evidence": "artifacts/control/2026-11-04-sim-to-real-preparation-paused.json",
+        "live_report": "artifacts/control/2026-11-04-sequential-mapping-measurement-live.json",
+        "latest_resume": {
+          "status": "retry_failed_no_motor_response_on_both_ports",
+          "evidence": "artifacts/control/2026-11-04-shoulder-lift-retry-live.json",
+          "ping_diagnostic": "artifacts/control/2026-11-04-shoulder-lift-motor-ping-diagnostic.json",
+          "follower_tested_baudrates": [
+            1000000,
+            500000,
+            115200,
+            57600
+          ],
+          "leader_tested_baudrate": 1000000,
+          "motor_register_writes": 0,
+          "host_port_baudrates_restored": true,
+          "previous_saved_pairs_preserved": 2
+        },
+        "latest_capture_session": {
+          "status": "bare_finger_endpoints_capture_running",
+          "output": "artifacts/control/gripper_bare_endpoints_20261105.json",
+          "report_pending_close": "artifacts/control/2026-11-05-bare-gripper-viewer.json",
+          "finger_visualization": "added_pads_hidden_local_viewer_only_physics_off",
+          "motor_commands_sent": 0,
+          "tests_passed": 13,
+          "previous_files_preserved": true,
+          "saved_pairs": 2
+        },
+        "retention_review": {
+          "evidence": "artifacts/control/2026-11-05-pose-pairs-retention-review.json",
+          "retained_joint1_pairs": 2,
+          "retained_joint2_pairs": 3,
+          "removed_pairs": 0
+        },
+        "canceled_gripper_intermediate_capture": {
+          "output": "artifacts/control/gripper_25_50_75_20261105.json",
+          "status": "canceled_by_user_exclude_from_fit",
+          "saved_pairs": 2
+        }
+      }
+    },
+    "calibration_recovery": {
+      "status": "follower_synchronized_and_reconnected_match; leader_prior_step1_match",
+      "evidence": "artifacts/control/sim_to_real_step1_sync_20261104_172628.json",
+      "calibration_modified": true,
+      "required_environment": "LD_LIBRARY_PATH prepend $CONDA_PREFIX/lib for official CLI",
+      "next_action": "Collect independent real/model pose pairs in measurement viewer; do not reuse stale initial-alignment files",
+      "latest_recheck": {
+        "status": "both_arms_passed",
+        "evidence": "artifacts/control/calibration_recheck_20261104_162453.json",
+        "USB_serial_devices_found": true,
+        "motor_commands_sent": 0
+      }
+    },
+    "sim_to_real_preparation": {
+      "evidence": "artifacts/control/2026-11-04-sequential-preparation-progress.json",
+      "steps": [
+        {
+          "id": "R01",
+          "task": "motor/cache calibration match and torque state",
+          "status": "passed_after_sync_reconnect"
+        },
+        {
+          "id": "R02",
+          "task": "current real initial pose matched to latest manually adjusted virtual pose",
+          "status": "captured_single_pose_display_alignment_only"
+        },
+        {
+          "id": "R03",
+          "task": "independent pose/direction/scale and gripper measurements",
+          "status": "18_labeled_visual_pairs_captured_independent_precision_pending"
+        },
+        {
+          "id": "R04",
+          "task": "fit and independently validate control mapping and scene registration",
+          "status": "candidate_fitted_display_following_user_confirmed_inverse_and_scene_validation_pending"
+        },
+        {
+          "id": "R05",
+          "task": "retarget/full guarded episode path and real initial alignment",
+          "status": "pending_known_frame814_limit"
+        },
+        {
+          "id": "R06",
+          "task": "short slow physical replay with measured feedback",
+          "status": "pending"
+        }
+      ],
+      "status": "paused_by_user_before_low_speed_execution",
+      "pause_evidence": "artifacts/checkpoints/20261104_175559_paused/summary.json",
+      "resume_step": "R04_gripper_endpoints_and_scene_registration",
+      "latest_recheck": {
+        "evidence": "artifacts/control/hardware_recheck_20261105_092531.json",
+        "status": "communication_restored_both_calibration_mismatch",
+        "next_action": "Resolve calibration mismatch and revalidate display alignment before R03 shoulder_lift; do not reuse v3 as valid"
+      },
+      "display_mapping_fit": {
+        "status": "candidate_applied_to_read_only_live_viewer_independent_validation_pending",
+        "evidence": "artifacts/control/2026-11-05-display-mapping-candidate.json",
+        "implementation": "src/soarm/control/fit_display_mapping.py",
+        "tests_passed": 3,
+        "command": "PYTHONPATH=src python -m soarm.control.fit_display_mapping --pairs artifacts/control/joint_labeled_capture_20261105.json --output artifacts/control/2026-11-05-display-mapping-candidate.json",
+        "findings": "Joint2/3 training residuals >1 degree; gripper 5.77 degree. Joint1 exact unit scale may retain seeded display scale and is not independent calibration proof.",
+        "next_actions": [
+          "Capture independent intermediate poses for arm joints, especially shoulder_lift/elbow_flex",
+          "Recheck gripper closed/mid/open correspondence before choosing a nonlinear model",
+          "Implement display-only preview of candidate with calibration hash and range checks; do not enable hardware control"
+        ],
+        "motor_commands_sent": 0,
+        "launch_evidence": "artifacts/control/2026-11-05-display-candidate-launch.json",
+        "report_pending_close": "artifacts/control/2026-11-05-affine-preview-viewer.json",
+        "user_visual_validation": {
+          "status": "all_joints_follow_user_reported",
+          "scope": "Real to simulated display only; independent numerical errors not measured"
+        },
+        "latest_candidate": "artifacts/control/2026-11-05-display-mapping-bare-gripper.json"
+      },
+      "inverse_audit": {
+        "status": "hardware_not_ready",
+        "evidence": "artifacts/control/2026-11-05-inverse-guard-audit.json",
+        "tests": "artifacts/control/2026-11-05-inverse-tests.txt",
+        "tests_passed": 7,
+        "summary": {
+          "poses": 18,
+          "inverse_within_all_observed_ranges": 0,
+          "static_guard_passed": 16,
+          "static_guard_rejected": 2,
+          "small_paths_passed": 0
+        },
+        "next_actions": [
+          "Measure independent gripper closed/mid/open landmarks and endpoints",
+          "Register actual base/table height and frame to simulation before collision conclusions on real hardware",
+          "Revalidate candidate on independent intermediate poses and audit a current-pose small path before any motor command"
+        ]
+      },
+      "mount_diagnostic": {
+        "status": "fixture100x100x10_compiled_offline_18_static_passed",
+        "evidence": "artifacts/control/2026-11-05-fixture100x100x10-audit.json",
+        "comparison": "artifacts/control/2026-11-05-bare-zeroheight-audit.json",
+        "tests": "artifacts/control/2026-11-05-fixture-tests.txt",
+        "tests_passed": 10,
+        "command": "PYTHONPATH=src python -m soarm.control.audit_display_mapping --candidate artifacts/control/2026-11-05-display-mapping-bare-gripper.json --pairs artifacts/control/joint_labeled_capture_20261105.json --mount-height-m 0.01 --bare-fingers --output artifacts/control/2026-11-05-mount10mm-bare-audit.json",
+        "unresolved": [
+          "Fixture XY center assumed at base origin",
+          "Actual scene registration unverified",
+          "Inverse limits still pass only 2/18 poses",
+          "Current real pose path not checked"
+        ],
+        "motor_commands_sent": 0,
+        "implementation_correction": "Static table/fixture geometry now configured before compile to rebuild BVH; previous post-compile-height diagnostic is superseded by this report"
+      },
+      "current_pose_audit": {
+        "status": "new_mapping_and_bound_floor_current_pose_and_12_paths_passed_offline",
+        "evidence": "artifacts/control/current_pose_recheck_20261105_142120.json",
+        "candidate": "artifacts/control/2026-11-05-display-mapping-refit123.json",
+        "floor": "context/floor_plane_refit123.json",
+        "passing_paths": 12,
+        "floor_clearance_m": 0.1939129184400873,
+        "motor_commands_sent": 0,
+        "scope": "Snapshot and sampled model paths; not actual robot execution verification"
+      },
+      "floor_clearance": {
+        "status": "user_removed_additional_padding_plane_penetration_still_rejected",
+        "config": "context/floor_plane.json",
+        "evidence": "artifacts/control/2026-11-05-floor-plane-padding.json",
+        "tests": "artifacts/control/2026-11-05-floor-padding-tests.txt",
+        "tests_passed": 7,
+        "minimum_clearance_m": 0.0,
+        "distance_definition": "Signed plane-normal distance to all modeled bare-finger mesh/box surface vertices",
+        "path_sample_max_joint_step_rad": 0.005,
+        "response": "Reject below clearance; do not clip or lift automatically",
+        "implementation": "src/soarm/control/replay_hardware.py:ModelGuard.check and floor_clearance.py",
+        "scope": "Real replay/teleop ModelGuard and diagnostic guard; existing teacher collection unchanged",
+        "unresolved": [
+          "Fitted tilt 3.46deg may include kinematic bias",
+          "Physical plane and registration independently unverified",
+          "Other robot surfaces rely on existing collision guards",
+          "Current contact pose must be manually lifted before motion checks"
+        ],
+        "motor_commands_sent": 0,
+        "padding_change_evidence": "artifacts/control/floor_padding_removed_20261105_152230/change.json"
+      },
+      "latest_execution_request": {
+        "status": "execution_gate_rejected_no_motor_commands",
+        "evidence": "artifacts/control/command_control_preflight_20261105_141742.json",
+        "validation_evidence": "artifacts/control/2026-11-05-control-independent-evidence.json",
+        "motor_commands_sent": 0,
+        "next_action": "Validate and bind the refitted floor/mount frame to execution mapping before enabling control; no artificial verification flags"
+      },
+      "affine_control_support": {
+        "status": "implemented_offline_tested_independent_validation_pending",
+        "draft": "context/sim_to_real_mapping_affine.draft.json",
+        "implementation": "src/soarm/control/replay_hardware.py:JointMapping; src/soarm/control/control_mapping_draft.py",
+        "evidence": "artifacts/control/2026-11-05-affine-control-implementation.json",
+        "tests": "artifacts/control/2026-11-05-affine-control-tests.txt",
+        "tests_passed": 12,
+        "robot_connected": false,
+        "motor_commands_sent": 0,
+        "next_actions": [
+          "On explicit hardware resume obtain independent full-pose validation samples not used to fit mapping",
+          "Measure mapping residual and registered physical scene against existing execution gates",
+          "Recheck live pose/floor clearance before enabling any motor command"
+        ]
+      },
+      "independent_validation_capture": {
+        "status": "in_range_visual_validation_passed_scene_gate_pending",
+        "output": "artifacts/control/independent_validation_refit123_retry_20261105.json",
+        "candidate": "artifacts/control/2026-11-05-display-mapping-refit123.json",
+        "draft": "context/sim_to_real_mapping_refit123.draft.json",
+        "report_pending_close": "artifacts/control/2026-11-05-refit123-validation-retry-viewer.json",
+        "motor_commands_sent": 0,
+        "previous_results_preserved": true,
+        "saved_pairs": 7,
+        "evidence": "artifacts/control/validation_latest_20261105_141550.json",
+        "additional_capture_plan": {
+          "count": 2,
+          "joint2_real_deg": [
+            -30,
+            70
+          ],
+          "joint5_suggested_real_deg": [
+            -30,
+            30
+          ],
+          "gripper_suggested_real_units": [
+            25,
+            60
+          ],
+          "scope": "Manual supported poses only; actual comfort/reach takes precedence; motor commands=0",
+          "prior_out_of_range_sample": "Preserve sample2 as out-of-range diagnostic; any later subset validation must explicitly record exclusions without deleting evidence"
+        }
+      },
+      "independent_pose_validation": {
+        "status": "failed_existing_thresholds_candidate_not_refitted",
+        "evidence": "artifacts/control/2026-11-05-independent-pose-validation.json",
+        "tests": "artifacts/control/2026-11-05-independent-validation-tests.txt",
+        "tests_passed": 6,
+        "max_arm_errors_deg": [
+          2.0,
+          1.0280466176838257,
+          3.442014893784105,
+          0.0,
+          0.0
+        ],
+        "range_issues": [
+          "elbow_flex pose3",
+          "wrist_flex pose2"
+        ],
+        "next_action": "Review/refit affected joints with separate new fitting captures and fresh held-out validation; preserve current validation as evidence and never reuse it to certify a refitted model",
+        "motor_commands_sent": 0
+      },
+      "slow_sim_preview": {
+        "status": "closed_before_recalibration",
+        "evidence": "artifacts/control/slow_sim_preview_20261105_133857.json",
+        "implementation": "src/soarm/control/preview_slow_motion.py",
+        "hardware_connected": false,
+        "motor_commands_sent": 0,
+        "physics_steps": 0,
+        "motion": "joint1 +0.5deg and return over 8sec; kinematic preview from archived pose",
+        "guards": "242 sampled poses checked before GUI; per-frame guard and 5mm floor check",
+        "scope": "Not physical simulation rollout success and not real robot movement"
+      },
+      "recalibration_capture": {
+        "status": "refitted123_applied_to_new_validation_viewer",
+        "output": "artifacts/control/recalibration_joints123_20261105.json",
+        "report_pending_close": "artifacts/control/2026-11-05-recalibration123-viewer.json",
+        "target_joints": [
+          1,
+          2,
+          3
+        ],
+        "target_samples_each": 5,
+        "scope": "New fitting data only; preserve held-out validation and obtain fresh validation after refit",
+        "motor_commands_sent": 0,
+        "saved_pairs": 5,
+        "review": "artifacts/control/2026-11-05-recalibration123-review.json",
+        "whole_pose_review": "artifacts/control/2026-11-05-recalibration123-whole-pose-review.json",
+        "user_clarification": "Each pose adjusted joints 1,2,3 together; selected joint is not sole measured joint",
+        "candidate": "artifacts/control/2026-11-05-display-mapping-refit123.json"
+      },
+      "floor_reprojection": {
+        "status": "new_plane_bound_by_candidate_hash_diagnostic_only",
+        "evidence": "artifacts/control/2026-11-05-refit123-floor-review.json",
+        "note": "Old active floor retained; must bind floor/mapping before any real execution",
+        "config": "context/floor_plane_refit123.json",
+        "physical_scene_verified": false
+      },
+      "independent_pose_validation_refit123": {
+        "status": "not_passed",
+        "evidence": "artifacts/control/2026-11-05-refit123-independent-validation.json",
+        "max_errors": [
+          1.0033217377436756,
+          1.021824849719664,
+          0.494838314535059,
+          1.4210854715202004e-14,
+          0.0,
+          0.39271901535775733
+        ],
+        "blocking_issues": [
+          "Joints1/2 marginally exceed 1 degree; do not round to pass",
+          "Joints1/2/4 contain out-of-fit-range poses",
+          "Joint5 and gripper validation spans below 5 units"
+        ],
+        "next_action": "Use within-fit-range held-out poses with joint5/gripper variation, or collect new fitting data to cover required larger range followed by fresh validation",
+        "motor_commands_sent": 0
+      },
+      "latest_heldout_review": {
+        "evidence": "artifacts/control/validation_latest_20261105_141550.json",
+        "in_range_subset_passed": true,
+        "in_range_count": 4,
+        "excluded_samples": [
+          2,
+          5,
+          6
+        ],
+        "hardware_verified": false,
+        "motor_commands_sent": 0
+      },
+      "commissioning": {
+        "status": "actual_pan10deg_roundtrip_completed",
+        "mapping": "context/sim_to_real_mapping_commissioning.json",
+        "evidence": "artifacts/control/2026-11-05-commissioning-validation-evidence.json",
+        "tests": "artifacts/control/2026-11-05-short-motor-tests.txt",
+        "tests_passed": 21,
+        "scope": "User-authorized pan<=10deg only; 20sec outward+20sec return",
+        "motor_commands_sent": 1196,
+        "latest_report": "artifacts/control/short_motor_test_20261105_143026.json",
+        "outcome": "artifacts/control/2026-11-05-pan10-outcome.json",
+        "torque_on_exit": "ON retained",
+        "measured_pan_span_deg": 0.08762103381691616,
+        "full_replay_verified": false,
+        "measured_pan_peak_from_start_deg": 9.375450618410031,
+        "final_pan_error_deg": 0.35048413526766464
+      },
+      "joint4_recalibration": {
+        "status": "refit_complete_user_following_confirmed_independent_samples0_viewer_exited_usb_read_error",
+        "pairs": "artifacts/control/recalibration_joint4_20261105_v1.json",
+        "report_pending_close": "artifacts/control/recalibration_joint4_20261105_v1_viewer.json",
+        "candidate": "artifacts/control/2026-11-05-display-mapping-refit1234.json",
+        "follower_serial": "5B14111556",
+        "torque_off_precondition_passed": true,
+        "hardware_commands_sent": 0,
+        "observed_stdout": "Follower feedback mirror ready",
+        "capture_plan": "Minimum and maximum comfortable positions plus3 intermediate matched poses; select4; C freeze; F7/F8 virtual adjust; Enter save",
+        "next_action": "Independent measurements deferred after robot return; candidate may be used as unverified offline experimental model only",
+        "draft": "context/sim_to_real_mapping_refit1234.draft.json",
+        "fit_snapshot": "artifacts/control/recalibration_joint4_20261105_v1_fit_snapshot.json",
+        "range_real_deg": [
+          -91.95604395604396,
+          86.50549450549451
+        ],
+        "user_endpoint_margin_deg": 3,
+        "additional_range_expansion_deg": 0,
+        "max_fit_residual_deg": 0.39791697288163164,
+        "max_leave_one_out_residual_deg": 0.9784691753800416,
+        "independent_validation_pairs": "artifacts/control/independent_validation_refit1234_20261105_v1.json",
+        "independent_validation_report_pending_close": "artifacts/control/independent_validation_refit1234_20261105_v1_viewer.json",
+        "other_joints_preserved": true,
+        "independent_validation_saved_pairs": 0,
+        "user_visual_following_confirmed": true,
+        "viewer_status": "exited_usb_read_failure_no_status_packet",
+        "current_usb_connection": "not_rechecked_after_failure",
+        "current_torque": "not_rechecked_after_failure_last_startup_all_off"
+      }
+    },
+    "mounting_fixture": {
+      "source": "User reported real robot stands on a 1cm-thick mounting fixture",
+      "mount_thickness_m": 0.01,
+      "status": "implemented_in_offline_diagnostic_model",
+      "existing_scene": "Robot mounting origin and table top both z=0",
+      "coordinate_implication": "If robot mounting plane is 10mm above the task tabletop: tabletop z=-0.01 in base frame, or base z=+0.01 in tabletop frame",
+      "unresolved": [
+        "Actual fixture offset relative to robot mounting origin unmeasured",
+        "Actual base XY/yaw and tabletop registration remain unverified"
+      ],
+      "scope": "Diagnostic model only; teacher scene/datasets and running viewer unchanged",
+      "evidence": "artifacts/control/2026-11-05-fixture100x100x10-audit.json",
+      "dimensions_m": [
+        0.1,
+        0.1,
+        0.01
+      ],
+      "center_in_base_frame_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "placement_status": "Centered placement and four contacts on same tabletop confirmed by user"
+    },
+    "gripper_geometry": {
+      "added_pads": false,
+      "status": "user_reported",
+      "evidence": "artifacts/control/2026-11-05-gripper-endpoint-review.json",
+      "simulation_difference": "Teacher adds fixed_pad/moving_pad; real gripper has no added pads",
+      "next_action": "Create pad-free calibration display separate from padded teacher physics; verify bare-finger closed/open gaps and recapture as needed",
+      "endpoint_fit": {
+        "status": "two_endpoints_fitted_live_display_launched_middle_validation_pending",
+        "candidate": "artifacts/control/2026-11-05-display-mapping-bare-gripper.json",
+        "source": "artifacts/control/gripper_bare_endpoints_20261105.json",
+        "report_pending_close": "artifacts/control/2026-11-05-bare-gripper-validation-viewer.json",
+        "tests_passed": 8,
+        "motor_commands_sent": 0,
+        "arm_mapping_preserved": true,
+        "user_visual_validation": "User reported gripper follows well after bare endpoint mapping; numerical independent gap error unmeasured"
+      }
+    },
+    "floor_contact_capture": {
+      "status": "four_contacts_fitted_padding_guard_enabled",
+      "output": "artifacts/control/floor_contact_20261105.json",
+      "report_pending_close": "artifacts/control/2026-11-05-floor-contact-viewer.json",
+      "implementation": "src/soarm/control/floor_probe.py",
+      "tests": "artifacts/control/2026-11-05-floor-probe-tests.txt",
+      "tests_passed": 19,
+      "reference": "Lowest modeled surface of gripper/moving jaw excluding pads; robot base frame",
+      "scope": "Model-based operator contact estimate; no force sensor or automatic scene update",
+      "expected_tabletop_z_m": -0.01,
+      "motor_commands_sent": 0,
+      "saved_samples": 4,
+      "plane": "context/floor_plane.json",
+      "evidence": "artifacts/control/2026-11-05-floor-plane-padding.json"
+    },
+    "web_controller": {
+      "status": "implemented_24_tests_passed_server_stopped",
+      "entrypoint": "scripts/follower_web.py",
+      "url": "http://127.0.0.1:8765",
+      "documentation": "docs/follower_web_controller.md",
+      "evidence": "artifacts/control/2026-11-05-web-controller-report.json",
+      "pose_file": "context/follower_web_poses.json",
+      "control_profile": "context/follower_web_control.json",
+      "tests_passed": 24,
+      "actual_web_pose_motion_verified": false,
+      "real_motor_commands_sent_this_task": 0,
+      "next_actions": [
+        "Reconnect follower motor power/USB; click USB 연결 in browser",
+        "With arm supported, use torque OFF and save three stationary within-range poses",
+        "Validate guarded small saved-pose transition on actual hardware before wider use"
+      ],
+      "server_status": "stopped_by_user",
+      "beginner_guide": "FOLLOWER_WEB_GUIDE.md",
+      "floor_padding_m": 0.0,
+      "saved_pose_note": "Floor config changed; previously saved pose signatures require resaving"
+    },
+    "real_reference_dataset_20261104": {
+      "path": "so101_task001_20261104_111247",
+      "episodes": 50,
+      "frames": 18044,
+      "full_video_decode_and_clip_count_verified": true,
+      "evidence": "artifacts/sim_to_real/2026-11-05-reference-full-video.json",
+      "visual_review": {
+        "episodes": [
+          0,
+          25,
+          49
+        ],
+        "frames_reviewed": 30,
+        "observations": [
+          "Sampled wrist views show a red cube/block despite metadata task naming a ball",
+          "Real front includes tabletop/laptop and partial robot; background differs greatly from clean simulator",
+          "Wrist fingers visible without added pads; camera optical calibration not recovered from images",
+          "No independently measured object sizes or box world pose available from these samples"
+        ],
+        "scope": "Representative-frame review only; not all-episode success verification"
+      },
+      "historical_calibration_verified": false
+    },
+    "availability": {
+      "status": "returned_by_user",
+      "physical_robot_available": false,
+      "source": "User reported robot returned; only simulator remains",
+      "usb_measurements": "deferred_until_robot_reacquired",
+      "last_physical_torque": "Last observed OFF before prior viewer read failure; device is no longer available"
     }
   },
   "collection_boundary": {
     "user_instruction": "Start learning in simulation; supersedes previous stop-before-collection boundary",
-    "status": "authorized_implementation_ready_agent_GPU_blocked",
-    "dataset_created": false,
+    "status": "standalone_teacher_pilot50_complete_live_vision_workflow_paused",
+    "dataset_created": true,
     "training_started": true,
-    "validation_rollouts_only": true,
+    "validation_rollouts_only": false,
     "scope": "Project simulation episode generation and training; does not deny user-reported real DAY2 practice.",
     "detection_dataset_created": true,
-    "note": "The 3 mechanics trials and 2 temporary serialization test episodes are NOT live-vision training demonstrations. No successful action dataset was generated.",
-    "simulation_episodes": 0
+    "note": "50 actual privileged-teacher successes, dual-camera LeRobot v3 dataset fully validated. Excludes mechanical fixtures, temporary API tests and real DAY2 data. Original live-vision/ACT workflow remains paused.",
+    "simulation_episodes": 50,
+    "historical_pre_pilot_note": "The 3 mechanics trials and 2 temporary serialization test episodes are NOT live-vision training demonstrations. No successful action dataset was generated.",
+    "teacher_simulation_episodes": 50,
+    "live_vision_simulation_episodes": 0
   },
   "simulation_task": {
     "scene": "scenes/pick_place.xml",
@@ -465,5 +1123,450 @@
     "assessment": "docs/current_status_assessment.md",
     "collection_entrypoint": "scripts/collect_simulation.sh",
     "collection_instructions": "docs/simulation_collection.md"
+  },
+  "clone_resume": {
+    "document": "RESUME.md",
+    "note": "Documentation only; no clone, environment reinstall, training, commit or push performed. Historical verification is not proof of restored files.",
+    "ignored_assets": [
+      ".deps/",
+      "data/",
+      "*.pt",
+      "*.safetensors"
+    ],
+    "vendor_commit": "a758567c3978dfeefe282ede0500085a48fe8f78",
+    "lerobot_commit": "30da8e687a6dfc617fcd94afc367ac7071c376ce",
+    "git_publication_at_documentation_time": "Final check: HEAD d18efa9d8d838dde26f78c150ecdf4032a73dc34 and origin exist; new RESUME.md and documentation/context changes are not committed by this task. Remote push not verified.",
+    "actual_episode_or_checkpoint_resume_supported": false
+  },
+  "paused_workflow": {
+    "workflow": "V05/V06 vision collection and ACT training",
+    "reason": "User requested pause to build standalone MuJoCo SO101 movement episode generator",
+    "resume_stage": "V05_V06_implemented_waiting_host_CUDA_execution",
+    "status": "paused_by_user"
+  },
+  "motion_generator": {
+    "status": "50_successful_teacher_episodes_fully_validated",
+    "implementation": "src/soarm/recording/generate_motion.py",
+    "entrypoint": "scripts/generate_motion.py",
+    "documentation": "docs/motion_generator.md",
+    "evidence": "artifacts/control/2026-11-04-pilot50-complete.json",
+    "dataset": "data/episodes/so101_floor_pilot50_20261104/dataset",
+    "episodes": 50,
+    "source": "privileged_simulator_teacher",
+    "format": "LeRobot v3 dual-camera AV1 640x480 30Hz, reference feature schema; raw simulation proofs in sidecar NPZ",
+    "scope": "Actual privileged teacher simulation dataset; no live detector/student or hardware verification",
+    "limitations": [
+      "Only two small XY-jitter trials verified; box and yaw fixed",
+      "No LeRobot export or episode resume",
+      "Simulation contact parameters not hardware calibrated"
+    ],
+    "viewer": {
+      "status": "previous_GUI_launch_historical; current pilot collected headless",
+      "current_floor_layout_GUI_verified": false
+    },
+    "initial_layout": {
+      "cube_xyz_m": [
+        0.22,
+        0,
+        0.0125
+      ],
+      "box_xyz_m": [
+        0.32,
+        0,
+        0.03
+      ],
+      "pick_riser": "disabled/invisible",
+      "robot_pan_deg": -0.9874097755389197,
+      "status": "object layout preserved; current live-follower physics projection is validated only for reset and preparation",
+      "evidence": "artifacts/control/2026-11-04-pilot50-complete.json"
+    },
+    "front_camera_mount": {
+      "position_world_m": [
+        -0.04,
+        0.12,
+        0.55
+      ],
+      "forward_world": [
+        0.3420201433256687,
+        0.0,
+        -0.9396926207859084
+      ],
+      "mount_tilt_deg": 20.0,
+      "optical_axis_deg_from_down": 20.0,
+      "robot_left": "+Y",
+      "forward": "+X",
+      "height_reference": "table z=0",
+      "assumptions": [
+        "User-approved world position (-0.04, +0.12, +0.55) m; lens/pole offsets unmeasured",
+        "Camera underneath mount: 20 degrees from downward vertical",
+        "XY projection of viewing direction parallel to +X; optical roll keeps world up",
+        "Existing 48 degree vertical FOV retained; intrinsics not measured"
+      ],
+      "scope": "Standalone teacher only; historical detector scenes unchanged",
+      "status": "updated_pose_and_initial_render_verified",
+      "evidence": "artifacts/control/2026-11-05-front-adjust/report.json",
+      "preview": "artifacts/control/2026-11-05-front-adjust/front.png",
+      "physical_calibration_verified": false,
+      "gui_verified": false
+    },
+    "camera_regression_log": "artifacts/control/2026-11-04-camera-regression.txt",
+    "reference_collection": {
+      "status": "format_and_synchronization_verified_actual_rejected_rollout",
+      "implementation": "src/soarm/recording/collect_reference.py",
+      "recorder": "src/soarm/recording/reference_episode.py",
+      "entrypoint": "scripts/collect_reference_sim.py",
+      "documentation": "docs/reference_simulation_collection.md",
+      "reference": "so101_task001_20261104_111247",
+      "reference_evidence": "artifacts/control/2026-11-04-reference-schema.json",
+      "cameras": [
+        "front",
+        "wrist"
+      ],
+      "resolution_wh": [
+        640,
+        480
+      ],
+      "fps": 30,
+      "video_codec": "av1",
+      "dataset_session": "data/episodes/reference_format_check_20261104",
+      "command": "python -u scripts/collect_reference_sim.py --episodes 1 --max-attempts 1 --root data/episodes/reference_format_check_20261104",
+      "console": "artifacts/control/2026-11-04-reference-collection.log",
+      "unit_tests": "artifacts/control/2026-11-04-reference-tests.txt",
+      "unit_tests_passed": 32,
+      "joint_units": "MuJoCo rad; real calibration equivalence unverified",
+      "outcome_policy": "Separate accepted and diagnostic rejected datasets; never treat failed trials as successful BC demonstrations",
+      "live_vision_verified": false,
+      "accepted_episodes": 0,
+      "rejected_episodes": 1,
+      "frames_per_camera": 841,
+      "validation_passed": true,
+      "evidence": "artifacts/control/2026-11-04-reference-collection-validation.json",
+      "validation_report": "data/episodes/reference_format_check_20261104/rejected/validation_report.json",
+      "limitation": "Aligned physical task failed with downward-orientation guard; no successful teacher dataset or live vision training contract",
+      "source": "privileged_simulator_teacher"
+    },
+    "pilot50": {
+      "status": "complete",
+      "root": "data/episodes/so101_floor_pilot50_20261104",
+      "manifest": "data/episodes/so101_floor_pilot50_20261104/pilot_manifest.json",
+      "command": "python -u scripts/collect_pilot_sim.py --episodes 50 --max-attempts 75 --workers 4 --root data/episodes/so101_floor_pilot50_20261104",
+      "console": "artifacts/control/2026-11-04-pilot50-console.log",
+      "cameras": [
+        "front",
+        "wrist"
+      ],
+      "resolution_wh": [
+        640,
+        480
+      ],
+      "fps": 30,
+      "source": "privileged_simulator_teacher",
+      "lectures": {
+        "Day2_pages": [
+          12,
+          19,
+          22,
+          25,
+          30
+        ],
+        "Day4_pages": [
+          18,
+          20
+        ]
+      },
+      "training_started": false,
+      "accepted_episodes": 50,
+      "finished_attempts": 50,
+      "final_dataset_validated": true,
+      "dataset_root": "data/episodes/so101_floor_pilot50_20261104/dataset",
+      "repo_id": "local/so101_sim_pilot50",
+      "camera_frames_each": 63000,
+      "split_counts": {
+        "train": 45,
+        "val": 5
+      },
+      "audit": "artifacts/control/2026-11-04-pilot50-audit.json",
+      "validation_report": "data/episodes/so101_floor_pilot50_20261104/dataset/validation_report.json",
+      "evidence": "artifacts/control/2026-11-04-pilot50-complete.json"
+    },
+    "historical_npz_validation": {
+      "dataset": "data/motion/teacher_validation_20261104",
+      "episodes": 2,
+      "evidence": "artifacts/control/2026-11-04-motion-generator.json"
+    },
+    "collection_entrypoint": "scripts/collect_pilot_sim.py",
+    "initial_pose": {
+      "status": "operator_adjusted_virtual_pose_one_teacher_full_task_return_and_dual_camera_verified",
+      "default_mode": "real",
+      "profile": "context/simulation_start_pose.json",
+      "source_dataset": null,
+      "source_episode": null,
+      "evidence": "artifacts/control/2026-11-04-latest-adjusted-pose-validation.json",
+      "physical_calibration_verified": false,
+      "raw_pose_applied_exactly": true,
+      "legacy_mode": "--start-pose zero",
+      "old_pilot50_preserved": true,
+      "source_kind": "operator_adjusted_virtual_pose_only",
+      "reference": "artifacts/control/virtual_pose_draft_20261104_171806_597328.json",
+      "maximum_projection_difference_deg": 0.0,
+      "saved_reference_applied_exactly_in_viewer": true,
+      "viewer": {
+        "command": "python scripts/show_initial_pose.py",
+        "mode": "exact saved reference; TAB compares projected physics initial pose",
+        "hardware_io": false,
+        "first_exit_issue": "GLFW TLS assertion; relaunched; GUI stability unverified",
+        "evidence": "artifacts/control/2026-11-04-follower-initial-pose-applied.json"
+      },
+      "tests_passed": 62,
+      "full_task_return_validation": {
+        "status": "one_fixed_layout_teacher_trial_verified",
+        "evidence": "artifacts/control/2026-11-05-p04/report.json",
+        "dual_camera_collection_verified": true,
+        "dual_camera_evidence": "artifacts/control/2026-11-05-p04-dual/report.json"
+      }
+    },
+    "real_data_animation": {
+      "status": "episode0_all_frames_checked_viewer_launched",
+      "entrypoint": "scripts/replay_real_in_sim.py",
+      "implementation": "src/soarm/recording/replay_real.py",
+      "dataset": "so101_task001_20261104_111247",
+      "source_feature": "observation.state",
+      "mode": "recorded-state animation; no physics integration or motor commands",
+      "frames_checked": 372,
+      "episode0_out_of_limit_frames": 154,
+      "values_clipped": false,
+      "objects_hidden": true,
+      "physical_mapping_verified": false,
+      "evidence": "artifacts/control/2026-11-04-real-animation-check.json",
+      "tests": "artifacts/control/2026-11-04-real-animation-tests.txt",
+      "tests_passed": 39,
+      "documentation": "docs/real_data_animation.md",
+      "launch_command": "python -u scripts/replay_real_in_sim.py --episode 0",
+      "launch_observed": "Recorded-state animation ready; physics OFF; GUI process remained running",
+      "user_choice": "Recorded joint-state animation, explicitly distinct from physics reproduction",
+      "latest_launch": {
+        "evidence": "artifacts/control/2026-11-04-follower-replay-request-launch.json",
+        "episode": 0,
+        "loop": true,
+        "report_pending_close": "artifacts/control/2026-11-04-follower-replay-request-viewer.json",
+        "hardware_io": false
+      }
+    },
+    "return_to_start": {
+      "status": "headless_physical_real_and_zero_passed",
+      "evidence": "artifacts/control/2026-11-04-return-start-validation.json",
+      "implementation": "src/soarm/control/initial_transition.py",
+      "trigger": "after successful release retreat and settle",
+      "fixed_initial_pose": true,
+      "recorded": true,
+      "waypoint_seconds": 6,
+      "nominal_total_seconds": {
+        "real": 68,
+        "zero": 54
+      },
+      "final_joint_tolerance_rad": 0.02,
+      "settled_speed_limit_rad_s": 0.05,
+      "placement_changes": false,
+      "deadline_30s": false,
+      "limitations": [
+        "One trial per start mode; no GUI or dual-camera export rerun",
+        "30-second motion optimization deferred"
+      ],
+      "next_actions": [
+        "Review return in viewer",
+        "Validate dual-camera collection including return before bulk collection"
+      ],
+      "latest_adjusted_pose_validation": {
+        "evidence": "artifacts/control/2026-11-05-p04-dual/report.json",
+        "dual_camera_export_verified": true,
+        "trials": 1
+      }
+    }
+  },
+  "documentation": {
+    "readme": {
+      "status": "updated_current_simulation_only_state_and_latest_topic_document_index",
+      "path": "README.md",
+      "evidence": "artifacts/documentation/2026-11-05-readme-manuals/validation.json",
+      "scope": "Verified/reported/pending progress and latest representative docs, root quick start, source/script manual links; no runtime task execution"
+    },
+    "hardware_replay_readme": {
+      "status": "added_static_links_checked",
+      "path": "README.md",
+      "evidence": "artifacts/documentation/2026-11-04-readme-hardware-replay.json",
+      "scope": "Dry-run and gated execute commands, measured mapping prerequisites, full-path blockers and unverified hardware status; documentation only"
+    },
+    "leader_follower_pipeline": {
+      "path": "docs/leader_follower_mujoco.md",
+      "readme_updated": true,
+      "evidence": "artifacts/control/2026-11-04-teleop-feedback-pipeline.json",
+      "status": "updated_static_local_links_passed"
+    },
+    "offline_pose_adjustment": {
+      "command": "python -u scripts/show_initial_pose.py --adjust",
+      "evidence": "artifacts/control/2026-11-04-offline-adjustment-viewer-launch.json",
+      "controls": "1..6 joint, Q/E +/-0.5deg, Enter save virtual draft, R reset",
+      "hardware_io": false
+    },
+    "manual_initial_pose": {
+      "source": "artifacts/control/virtual_pose_draft_20261104_171806_597328.json",
+      "applied_profile": "context/simulation_start_pose.json",
+      "evidence": "artifacts/control/2026-11-04-latest-adjusted-pose-validation.json",
+      "tests_log": "artifacts/control/2026-11-04-manual-initial-pose-tests.txt",
+      "tests_passed": 62
+    },
+    "parallel_work_plan": {
+      "path": "PARALLEL_WORK_PLAN.md",
+      "updated_at": "2026-11-05",
+      "status": "documented_local_links_checked",
+      "evidence": "artifacts/documentation/2026-11-05-parallel-work-plan.json",
+      "scope": "Front visual gripper/object XY alignment and wrist refinement plan; execution pause and phase statuses preserved",
+      "next_action": "Implement front grasp-center observation and height-aware relative XY estimation; wrist iterative alignment and guarded path validation can proceed in parallel after execution resume"
+    },
+    "program_guides": {
+      "status": "updated_all_source_and_script_inventory_and_beginner_procedures_checked",
+      "paths": [
+        "scripts/README.md",
+        "src/README.md"
+      ],
+      "evidence": "artifacts/documentation/2026-11-05-readme-manuals/validation.json",
+      "coverage": "All docs named in rootREADME; all non-init Python source modules and all script py/sh files named in their manuals",
+      "verification": {
+        "local_links_and_anchors": 152,
+        "code_blocks_syntax": 29,
+        "safe_cli_help": 15,
+        "errors": 0
+      },
+      "scope": "Environment, inputs, commands, outputs, errors, demo, old/new mapping and robot-availability limits; no new collection/training/hardware proof"
+    },
+    "follower_web_beginner_guide": {
+      "path": "FOLLOWER_WEB_GUIDE.md",
+      "status": "written_local_links_and_cli_checked",
+      "evidence": "artifacts/documentation/2026-11-05-follower-web-guide.json",
+      "scope": "Setup, connection, torque, three-pose storage/motion, shutdown, troubleshooting, demo and verification limits"
+    },
+    "latest_session_handoff": {
+      "path": "docs/resume_joint4_2026-11-05.md",
+      "entry_point": "RESUME.md",
+      "evidence": "artifacts/checkpoints/20261105_162353_joint4_handoff/summary.json"
+    },
+    "gitignore": {
+      "status": "organized_and_ignore_behavior_verified",
+      "path": ".gitignore",
+      "evidence": "artifacts/documentation/2026-11-05-gitignore-cleanup.json",
+      "checked_paths": 29,
+      "tracked_files_matching_ignore_rules": [],
+      "data_files_deleted": 0,
+      "tracked_files_removed": 0
+    }
+  },
+  "session_checkpoint": {
+    "status": "handoff_saved_not_user_pause",
+    "saved_at": "2026-11-05T16:23:53.022337",
+    "directory": "artifacts/checkpoints/20261105_162353_joint4_handoff",
+    "summary": "artifacts/checkpoints/20261105_162353_joint4_handoff/summary.json",
+    "resume_guide": "docs/resume_joint4_2026-11-05.md",
+    "next_step": "Independent validation of refit1234: saved samples0; viewer exited USB response failure",
+    "previous_checkpoint_preserved": "artifacts/checkpoints/20261105_162353_joint4_handoff/previous_session_checkpoint.json",
+    "motor_commands_sent_during_joint4_recalibration": 0,
+    "robot_motion_authorized_by_this_save_request": false,
+    "followup": "Robot returned after checkpoint: current work is simulation-only; use README and latest handoff equipment note; USB validation deferred"
+  },
+  "front_alignment": {
+    "status": "P02_geometry_implemented_analytic_verified_only",
+    "implementation": "src/soarm/perception/planar_alignment.py",
+    "evidence": "artifacts/perception/2026-11-05-planar-alignment.json",
+    "tests": "artifacts/perception/2026-11-05-planar-alignment-tests.txt",
+    "unresolved": [
+      "P01 gripper visual keypoint estimator absent",
+      "Real intrinsics, distortion correction, extrinsics and keypoint heights unverified",
+      "No controller integration or uncertainty/convergence validation"
+    ],
+    "next_actions": [
+      "Define and implement P01 visually observed grasp-center keypoints",
+      "Validate P02 with independently measured image keypoints and heights",
+      "Integrate guarded front alignment only after perception validation"
+    ]
+  },
+  "parallel_work": {
+    "P04": {
+      "status": "fixed_pose_teacher_full_return_verified",
+      "evidence": "artifacts/control/2026-11-05-p04/report.json",
+      "initial_failed_attempt_preserved": "data/motion/p04_latest_start_20261105/manifest.json",
+      "successful_trials": 1,
+      "live_vision_verified": false,
+      "next_actions": [
+        "Revalidate perception/recording with front world (-0.04,0.12,0.55) and +X heading; old camera evidence preserved",
+        "Revalidate wrist perception and collection with corrected right-side mount; prior dual-camera evidence uses historical left mount",
+        "Evaluate additional placements before broader P04 acceptance",
+        "Integrate P01/P02/P03 only after independent perception validation"
+      ],
+      "dual_camera_validation": {
+        "status": "one_teacher_episode_physics_and_serialization_verified",
+        "evidence": "artifacts/control/2026-11-05-p04-dual/report.json",
+        "dataset": "data/episodes/p04_latest_start_dual_20261105/accepted",
+        "episodes": 1,
+        "frames_per_camera": 2040,
+        "return_completed": true
+      }
+    }
+  },
+  "front_keypoints": {
+    "status": "P01_contract_and_P02_adapter_tested_detector_pending",
+    "implementation": "src/soarm/perception/front_keypoints.py",
+    "documentation": "docs/front_keypoints.md",
+    "evidence": "artifacts/perception/2026-11-05-front-keypoints.json",
+    "tests_passed": 14,
+    "unresolved": [
+      "Visual keypoint model and dataset absent",
+      "Held-out image accuracy and real calibration unverified"
+    ],
+    "next_actions": [
+      "Prepare P06 annotated image dataset using landmark contract",
+      "Train and evaluate official CUDA visual keypoint estimator"
+    ],
+    "P04_scope": "User reports P04 running; this task does not change its control or scene implementation"
+  },
+  "sim_to_real_offline_alignment": {
+    "status": "zero_padding_rechecked_low_approach_possible_lift_blocked_by_calibrated_range",
+    "evidence": "artifacts/sim_to_real/2026-11-05-offline-progress.json",
+    "documentation": "docs/sim_to_real_offline_report_2026-11-05.md",
+    "reference_audit": "artifacts/sim_to_real/2026-11-05-reference-audit/report.json",
+    "full_video_validation": "artifacts/sim_to_real/2026-11-05-reference-full-video.json",
+    "experimental_teacher": "src/soarm/sim_to_real/adapted_teacher.py",
+    "latest_preflight": "artifacts/sim_to_real/2026-11-05-zero-padding-baseline-current/report.json",
+    "tests_passed": 15,
+    "new_admitted_episodes": 0,
+    "next_actions": [
+      "Simulation only: explicitly apply experimental refit1234 candidate and reproject archived floor contacts into a new bound plane; keep independent-validation status pending",
+      "Rerun guarded bare-finger approach/descent/close/vertical lift/place/return; preserve old scenes/datasets and failure evidence",
+      "After successful adapted physics, validate small dual-camera recordings before broader collection and live vision/ACT gates",
+      "Defer independent joint4 measurements, physical TCP/camera calibration and real policy evaluation until robot is reacquired"
+    ],
+    "hardware_connected": false,
+    "motor_commands_sent": 0,
+    "zero_padding_review": {
+      "evidence": "artifacts/sim_to_real/2026-11-05-zero-padding-workspace-low/report.json",
+      "floor_padding_m": 0,
+      "endpoint_candidates": 156,
+      "strict_endpoints": 2,
+      "physical_probes": 2,
+      "successful_picks": 0,
+      "original_x_220mm": "68mm height IK rejected;25mm approach hits box wall",
+      "alternate_x_200mm": "approach/align/descend/close completed;65mm lift IK rejected",
+      "sampled_min_floor_clearance_m": 0.002467978040342468,
+      "vertical_descent_max_xy_error_m": 0.0006585855627920148,
+      "tests_passed": 14,
+      "test_evidence": "artifacts/sim_to_real/2026-11-05-zero-padding-tests.txt",
+      "hardware_connected": false,
+      "motor_commands_sent": 0,
+      "documentation": "docs/zero_padding_review_2026-11-05.md"
+    }
+  },
+  "floor_padding_change": {
+    "padding_m": 0.0,
+    "evidence": "artifacts/control/floor_padding_removed_20261105_152230/change.json",
+    "plane_equation_preserved": true,
+    "hardware_connected": false
   }
 }

@@ -1,0 +1,343 @@
+{
+  "scope": "offline_inverse_and_model_guard_diagnostics",
+  "hardware_commands_sent": 0,
+  "verified_for_hardware": false,
+  "samples": [
+    {
+      "sample": 1,
+      "selected_joint": "shoulder_pan",
+      "inverse_within_observed_ranges": false,
+      "inverse_error": "OUTSIDE CAPTURE RANGE: wrist_flex, gripper",
+      "static_model_guard": "passed",
+      "hypothetical_small_paths": [
+        {
+          "delta_deg": -0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: wrist_flex, gripper"
+        },
+        {
+          "delta_deg": 0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: wrist_flex, gripper"
+        }
+      ]
+    },
+    {
+      "sample": 2,
+      "selected_joint": "shoulder_pan",
+      "inverse_within_observed_ranges": false,
+      "inverse_error": "OUTSIDE CAPTURE RANGE: wrist_flex, gripper",
+      "static_model_guard": "passed",
+      "hypothetical_small_paths": [
+        {
+          "delta_deg": -0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: shoulder_pan, wrist_flex, gripper"
+        },
+        {
+          "delta_deg": 0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: wrist_flex, gripper"
+        }
+      ]
+    },
+    {
+      "sample": 3,
+      "selected_joint": "shoulder_pan",
+      "inverse_within_observed_ranges": false,
+      "inverse_error": "OUTSIDE CAPTURE RANGE: wrist_flex, gripper",
+      "static_model_guard": "passed",
+      "hypothetical_small_paths": [
+        {
+          "delta_deg": -0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: wrist_flex, gripper"
+        },
+        {
+          "delta_deg": 0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: shoulder_pan, wrist_flex, gripper"
+        }
+      ]
+    },
+    {
+      "sample": 4,
+      "selected_joint": "shoulder_lift",
+      "inverse_within_observed_ranges": false,
+      "inverse_error": "OUTSIDE CAPTURE RANGE: wrist_flex, gripper",
+      "static_model_guard": "passed",
+      "hypothetical_small_paths": [
+        {
+          "delta_deg": -0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: wrist_flex, gripper"
+        },
+        {
+          "delta_deg": 0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: wrist_flex, gripper"
+        }
+      ]
+    },
+    {
+      "sample": 5,
+      "selected_joint": "shoulder_lift",
+      "inverse_within_observed_ranges": false,
+      "inverse_error": "OUTSIDE CAPTURE RANGE: wrist_flex, gripper",
+      "static_model_guard": "passed",
+      "hypothetical_small_paths": [
+        {
+          "delta_deg": -0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: wrist_flex, gripper"
+        },
+        {
+          "delta_deg": 0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: wrist_flex, gripper"
+        }
+      ]
+    },
+    {
+      "sample": 6,
+      "selected_joint": "shoulder_lift",
+      "inverse_within_observed_ranges": false,
+      "inverse_error": "OUTSIDE CAPTURE RANGE: shoulder_lift, gripper",
+      "static_model_guard": "passed",
+      "hypothetical_small_paths": [
+        {
+          "delta_deg": -0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: shoulder_lift, gripper"
+        },
+        {
+          "delta_deg": 0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: shoulder_lift, gripper"
+        }
+      ]
+    },
+    {
+      "sample": 7,
+      "selected_joint": "elbow_flex",
+      "inverse_within_observed_ranges": false,
+      "inverse_error": "OUTSIDE CAPTURE RANGE: gripper",
+      "static_model_guard": "passed",
+      "hypothetical_small_paths": [
+        {
+          "delta_deg": -0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: gripper"
+        },
+        {
+          "delta_deg": 0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: gripper"
+        }
+      ]
+    },
+    {
+      "sample": 8,
+      "selected_joint": "elbow_flex",
+      "inverse_within_observed_ranges": false,
+      "inverse_error": "OUTSIDE CAPTURE RANGE: gripper",
+      "static_model_guard": "passed",
+      "hypothetical_small_paths": [
+        {
+          "delta_deg": -0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: gripper"
+        },
+        {
+          "delta_deg": 0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: gripper"
+        }
+      ]
+    },
+    {
+      "sample": 9,
+      "selected_joint": "elbow_flex",
+      "inverse_within_observed_ranges": false,
+      "inverse_error": "OUTSIDE CAPTURE RANGE: elbow_flex, gripper",
+      "static_model_guard": "passed",
+      "hypothetical_small_paths": [
+        {
+          "delta_deg": -0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: elbow_flex, gripper"
+        },
+        {
+          "delta_deg": 0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: elbow_flex, gripper"
+        }
+      ]
+    },
+    {
+      "sample": 10,
+      "selected_joint": "wrist_flex",
+      "inverse_within_observed_ranges": false,
+      "inverse_error": "OUTSIDE CAPTURE RANGE: elbow_flex, wrist_flex, gripper",
+      "static_model_guard": "passed",
+      "hypothetical_small_paths": [
+        {
+          "delta_deg": -0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: elbow_flex, wrist_flex, gripper"
+        },
+        {
+          "delta_deg": 0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: elbow_flex, gripper"
+        }
+      ]
+    },
+    {
+      "sample": 11,
+      "selected_joint": "wrist_flex",
+      "inverse_within_observed_ranges": false,
+      "inverse_error": "OUTSIDE CAPTURE RANGE: elbow_flex, gripper",
+      "static_model_guard": "passed",
+      "hypothetical_small_paths": [
+        {
+          "delta_deg": -0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: elbow_flex, gripper"
+        },
+        {
+          "delta_deg": 0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: elbow_flex, gripper"
+        }
+      ]
+    },
+    {
+      "sample": 12,
+      "selected_joint": "wrist_flex",
+      "inverse_within_observed_ranges": false,
+      "inverse_error": "OUTSIDE CAPTURE RANGE: elbow_flex, gripper",
+      "static_model_guard": "rejected",
+      "guard_error": "MotionRejected: Robot/environment collision in offline_pose: table/, penetration=-0.004597460098715034",
+      "hypothetical_small_paths": []
+    },
+    {
+      "sample": 13,
+      "selected_joint": "wrist_roll",
+      "inverse_within_observed_ranges": false,
+      "inverse_error": "OUTSIDE CAPTURE RANGE: elbow_flex, gripper",
+      "static_model_guard": "rejected",
+      "guard_error": "MotionRejected: Robot/environment collision in offline_pose: table/, penetration=-0.004994248664086681",
+      "hypothetical_small_paths": []
+    },
+    {
+      "sample": 14,
+      "selected_joint": "wrist_roll",
+      "inverse_within_observed_ranges": false,
+      "inverse_error": "OUTSIDE CAPTURE RANGE: elbow_flex, gripper",
+      "static_model_guard": "passed",
+      "hypothetical_small_paths": [
+        {
+          "delta_deg": -0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: elbow_flex, gripper"
+        },
+        {
+          "delta_deg": 0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: elbow_flex, wrist_roll, gripper"
+        }
+      ]
+    },
+    {
+      "sample": 15,
+      "selected_joint": "wrist_roll",
+      "inverse_within_observed_ranges": false,
+      "inverse_error": "OUTSIDE CAPTURE RANGE: elbow_flex, wrist_roll, gripper",
+      "static_model_guard": "passed",
+      "hypothetical_small_paths": [
+        {
+          "delta_deg": -0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: elbow_flex, wrist_roll, gripper"
+        },
+        {
+          "delta_deg": 0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: elbow_flex, gripper"
+        }
+      ]
+    },
+    {
+      "sample": 16,
+      "selected_joint": "gripper",
+      "inverse_within_observed_ranges": false,
+      "inverse_error": "OUTSIDE CAPTURE RANGE: elbow_flex, gripper",
+      "static_model_guard": "passed",
+      "hypothetical_small_paths": [
+        {
+          "delta_deg": -0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: elbow_flex, gripper"
+        },
+        {
+          "delta_deg": 0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: elbow_flex, gripper"
+        }
+      ]
+    },
+    {
+      "sample": 17,
+      "selected_joint": "gripper",
+      "inverse_within_observed_ranges": false,
+      "inverse_error": "OUTSIDE CAPTURE RANGE: elbow_flex",
+      "static_model_guard": "passed",
+      "hypothetical_small_paths": [
+        {
+          "delta_deg": -0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: elbow_flex"
+        },
+        {
+          "delta_deg": 0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: elbow_flex"
+        }
+      ]
+    },
+    {
+      "sample": 18,
+      "selected_joint": "gripper",
+      "inverse_within_observed_ranges": false,
+      "inverse_error": "OUTSIDE CAPTURE RANGE: elbow_flex",
+      "static_model_guard": "passed",
+      "hypothetical_small_paths": [
+        {
+          "delta_deg": -0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: elbow_flex"
+        },
+        {
+          "delta_deg": 0.5,
+          "result": "rejected",
+          "error": "OUTSIDE CAPTURE RANGE: elbow_flex"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "samples": 18,
+    "inverse_in_range": 0,
+    "static_guard_passed": 16,
+    "small_paths_passed": 0
+  },
+  "limitations": [
+    "Captured poses are not the current real pose",
+    "No physical scene registration or independent angle validation",
+    "No transitions between separate captures are approved",
+    "Offline paths are hypothetical; no motion or physics rollout executed"
+  ],
+  "candidate": "artifacts/control/2026-11-05-display-mapping-candidate.json",
+  "pairs": "artifacts/control/joint_labeled_capture_20261105.json"
+}

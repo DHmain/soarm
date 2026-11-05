@@ -1,0 +1,712 @@
+{
+  "date": "2026-11-04",
+  "episodes": 50,
+  "frames_per_camera": 63000,
+  "total_camera_frames": 126000,
+  "physical_successes": 50,
+  "failed_attempts": 0,
+  "min_sigma": 0.017972920771721756,
+  "max_condition": 20.08949064875024,
+  "max_vertical_xy_error_m": 0.0015694540019274424,
+  "max_command_rate_rad_s": 0.5000023280873569,
+  "video_copies_hash_verified": 100,
+  "initial_cube_x_m": [
+    0.2206845272251041,
+    0.220183665578339,
+    0.21976459561483302,
+    0.21920264223100427,
+    0.22054043159299616,
+    0.22022031856053648,
+    0.21945203900553953,
+    0.22058090720520593,
+    0.21950285266337938,
+    0.22035037499741125,
+    0.22098132643873208,
+    0.22096106321824047,
+    0.2206559103232144,
+    0.2208251801482227,
+    0.22028121440354975,
+    0.2204128675965971,
+    0.2197875680650328,
+    0.2205201853449648,
+    0.21902580513003822,
+    0.220519068024115,
+    0.2209185363728094,
+    0.21967851346660508,
+    0.22090417284012476,
+    0.22070313379390744,
+    0.2192411123763445,
+    0.22058856470816327,
+    0.21932970847650468,
+    0.2193318029122716,
+    0.21946091909362647,
+    0.22059046704918903,
+    0.22010575485705963,
+    0.21982285973040103,
+    0.21964485755396496,
+    0.21999787918448876,
+    0.22016701860215496,
+    0.21939746977618194,
+    0.22002316369443906,
+    0.22066480614669182,
+    0.21991129598640957,
+    0.22024850042376,
+    0.21915336686510092,
+    0.2195529707578859,
+    0.22029203656865062,
+    0.21912732790717895,
+    0.22026882424536376,
+    0.21911554203720426,
+    0.22088465127465995,
+    0.2196195662385514,
+    0.2190578303788941,
+    0.22081331260828144
+  ],
+  "phase_frames": {
+    "approach": 120,
+    "align": 60,
+    "descend": 180,
+    "close": 300,
+    "lift": 90,
+    "transfer": 90,
+    "lower": 120,
+    "release": 180,
+    "retreat": 90,
+    "settle": 30
+  },
+  "source_revisions": [
+    {
+      "episode": 0,
+      "source_sha256": {
+        "src/soarm/recording/collect_pilot.py": "9a01bbc61d2f2e512ef73c4b2d1eebae8eb45520f52848df8406a0ccd7eeb727",
+        "src/soarm/recording/generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8",
+        "src/soarm/recording/collect_reference.py": "78d37b48d63370b804537bbb95fb6934b214406fe86ba52caf93d66941847d44",
+        "src/soarm/recording/reference_episode.py": "07866ad6f61b5e42bf7d684773c2c098f6a819fe9d50e25d1ed4071d57c4e872",
+        "src/soarm/pick_place.py": "5f1b9b48e58c0f5a7efbc6e8b022dc2f66300dea292ed5f1f821f1a441db2525",
+        "src/soarm/control/vision_expert.py": "7f793db075d3a240d8622a72c9e39f4d21123f10f02279be224605440fef202c"
+      },
+      "temporary_png_compression": 6
+    },
+    {
+      "episode": 1,
+      "source_sha256": {
+        "src/soarm/recording/collect_pilot.py": "9a01bbc61d2f2e512ef73c4b2d1eebae8eb45520f52848df8406a0ccd7eeb727",
+        "src/soarm/recording/generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8",
+        "src/soarm/recording/collect_reference.py": "78d37b48d63370b804537bbb95fb6934b214406fe86ba52caf93d66941847d44",
+        "src/soarm/recording/reference_episode.py": "07866ad6f61b5e42bf7d684773c2c098f6a819fe9d50e25d1ed4071d57c4e872",
+        "src/soarm/pick_place.py": "5f1b9b48e58c0f5a7efbc6e8b022dc2f66300dea292ed5f1f821f1a441db2525",
+        "src/soarm/control/vision_expert.py": "7f793db075d3a240d8622a72c9e39f4d21123f10f02279be224605440fef202c"
+      },
+      "temporary_png_compression": 6
+    },
+    {
+      "episode": 2,
+      "source_sha256": {
+        "src/soarm/recording/collect_pilot.py": "9a01bbc61d2f2e512ef73c4b2d1eebae8eb45520f52848df8406a0ccd7eeb727",
+        "src/soarm/recording/generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8",
+        "src/soarm/recording/collect_reference.py": "78d37b48d63370b804537bbb95fb6934b214406fe86ba52caf93d66941847d44",
+        "src/soarm/recording/reference_episode.py": "07866ad6f61b5e42bf7d684773c2c098f6a819fe9d50e25d1ed4071d57c4e872",
+        "src/soarm/pick_place.py": "5f1b9b48e58c0f5a7efbc6e8b022dc2f66300dea292ed5f1f821f1a441db2525",
+        "src/soarm/control/vision_expert.py": "7f793db075d3a240d8622a72c9e39f4d21123f10f02279be224605440fef202c"
+      },
+      "temporary_png_compression": 6
+    },
+    {
+      "episode": 3,
+      "source_sha256": {
+        "src/soarm/recording/collect_pilot.py": "9a01bbc61d2f2e512ef73c4b2d1eebae8eb45520f52848df8406a0ccd7eeb727",
+        "src/soarm/recording/generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8",
+        "src/soarm/recording/collect_reference.py": "78d37b48d63370b804537bbb95fb6934b214406fe86ba52caf93d66941847d44",
+        "src/soarm/recording/reference_episode.py": "07866ad6f61b5e42bf7d684773c2c098f6a819fe9d50e25d1ed4071d57c4e872",
+        "src/soarm/pick_place.py": "5f1b9b48e58c0f5a7efbc6e8b022dc2f66300dea292ed5f1f821f1a441db2525",
+        "src/soarm/control/vision_expert.py": "7f793db075d3a240d8622a72c9e39f4d21123f10f02279be224605440fef202c"
+      },
+      "temporary_png_compression": 6
+    },
+    {
+      "episode": 4,
+      "source_sha256": {
+        "src/soarm/recording/collect_pilot.py": "9a01bbc61d2f2e512ef73c4b2d1eebae8eb45520f52848df8406a0ccd7eeb727",
+        "src/soarm/recording/generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8",
+        "src/soarm/recording/collect_reference.py": "78d37b48d63370b804537bbb95fb6934b214406fe86ba52caf93d66941847d44",
+        "src/soarm/recording/reference_episode.py": "07866ad6f61b5e42bf7d684773c2c098f6a819fe9d50e25d1ed4071d57c4e872",
+        "src/soarm/pick_place.py": "5f1b9b48e58c0f5a7efbc6e8b022dc2f66300dea292ed5f1f821f1a441db2525",
+        "src/soarm/control/vision_expert.py": "7f793db075d3a240d8622a72c9e39f4d21123f10f02279be224605440fef202c"
+      },
+      "temporary_png_compression": 6
+    },
+    {
+      "episode": 5,
+      "source_sha256": {
+        "src/soarm/recording/collect_pilot.py": "9a01bbc61d2f2e512ef73c4b2d1eebae8eb45520f52848df8406a0ccd7eeb727",
+        "src/soarm/recording/generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8",
+        "src/soarm/recording/collect_reference.py": "78d37b48d63370b804537bbb95fb6934b214406fe86ba52caf93d66941847d44",
+        "src/soarm/recording/reference_episode.py": "07866ad6f61b5e42bf7d684773c2c098f6a819fe9d50e25d1ed4071d57c4e872",
+        "src/soarm/pick_place.py": "5f1b9b48e58c0f5a7efbc6e8b022dc2f66300dea292ed5f1f821f1a441db2525",
+        "src/soarm/control/vision_expert.py": "7f793db075d3a240d8622a72c9e39f4d21123f10f02279be224605440fef202c"
+      },
+      "temporary_png_compression": 6
+    },
+    {
+      "episode": 6,
+      "source_sha256": {
+        "src/soarm/recording/collect_pilot.py": "9a01bbc61d2f2e512ef73c4b2d1eebae8eb45520f52848df8406a0ccd7eeb727",
+        "src/soarm/recording/generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8",
+        "src/soarm/recording/collect_reference.py": "78d37b48d63370b804537bbb95fb6934b214406fe86ba52caf93d66941847d44",
+        "src/soarm/recording/reference_episode.py": "07866ad6f61b5e42bf7d684773c2c098f6a819fe9d50e25d1ed4071d57c4e872",
+        "src/soarm/pick_place.py": "5f1b9b48e58c0f5a7efbc6e8b022dc2f66300dea292ed5f1f821f1a441db2525",
+        "src/soarm/control/vision_expert.py": "7f793db075d3a240d8622a72c9e39f4d21123f10f02279be224605440fef202c"
+      },
+      "temporary_png_compression": 6
+    },
+    {
+      "episode": 7,
+      "source_sha256": {
+        "src/soarm/recording/collect_pilot.py": "9a01bbc61d2f2e512ef73c4b2d1eebae8eb45520f52848df8406a0ccd7eeb727",
+        "src/soarm/recording/generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8",
+        "src/soarm/recording/collect_reference.py": "78d37b48d63370b804537bbb95fb6934b214406fe86ba52caf93d66941847d44",
+        "src/soarm/recording/reference_episode.py": "07866ad6f61b5e42bf7d684773c2c098f6a819fe9d50e25d1ed4071d57c4e872",
+        "src/soarm/pick_place.py": "5f1b9b48e58c0f5a7efbc6e8b022dc2f66300dea292ed5f1f821f1a441db2525",
+        "src/soarm/control/vision_expert.py": "7f793db075d3a240d8622a72c9e39f4d21123f10f02279be224605440fef202c"
+      },
+      "temporary_png_compression": 6
+    },
+    {
+      "episode": 8,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 9,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 10,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 11,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 12,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 13,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 14,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 15,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 16,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 17,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 18,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 19,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 20,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 21,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 22,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 23,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 24,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 25,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 26,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 27,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 28,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 29,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 30,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 31,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 32,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 33,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 34,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 35,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 36,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 37,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 38,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 39,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 40,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 41,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 42,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 43,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 44,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 45,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 46,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 47,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 48,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    },
+    {
+      "episode": 49,
+      "source_sha256": {
+        "collect_reference.py": "01e53d99ee0403041cdf0ed7cf50e3cc25617b04987a8e337bedc42791377244",
+        "reference_episode.py": "4544216d7a7d7c454be9cf5d3f5a99f61580e022612328ba2c9c4be4fb7ce5ec",
+        "generate_motion.py": "099aee81850500cec7fe62075d3ab75f43ad0a77e2a9ffd73053f58cbf03fec8"
+      },
+      "temporary_png_compression": 1
+    }
+  ],
+  "indexed_readback": [
+    {
+      "episode": 0,
+      "local_frame": 0,
+      "global_frame": 0,
+      "phase": "approach",
+      "rgb_mean_errors": {
+        "front": 1.11042490641276,
+        "wrist": 0.37253579457600905
+      }
+    },
+    {
+      "episode": 0,
+      "local_frame": 360,
+      "global_frame": 360,
+      "phase": "close",
+      "rgb_mean_errors": {
+        "front": 1.1327379353841138,
+        "wrist": 1.6866183471679719
+      }
+    },
+    {
+      "episode": 0,
+      "local_frame": 749,
+      "global_frame": 749,
+      "phase": "lift",
+      "rgb_mean_errors": {
+        "front": 1.119807434082034,
+        "wrist": 1.5399598693847665
+      }
+    },
+    {
+      "episode": 0,
+      "local_frame": 960,
+      "global_frame": 960,
+      "phase": "release",
+      "rgb_mean_errors": {
+        "front": 1.1210434977213595,
+        "wrist": 1.5683856201171906
+      }
+    },
+    {
+      "episode": 0,
+      "local_frame": 1259,
+      "global_frame": 1259,
+      "phase": "settle",
+      "rgb_mean_errors": {
+        "front": 1.1100067138671932,
+        "wrist": 1.6028903706868505
+      }
+    },
+    {
+      "episode": 24,
+      "local_frame": 0,
+      "global_frame": 30240,
+      "phase": "approach",
+      "rgb_mean_errors": {
+        "front": 1.0981663004557305,
+        "wrist": 0.37603196461995436
+      }
+    },
+    {
+      "episode": 24,
+      "local_frame": 360,
+      "global_frame": 30600,
+      "phase": "close",
+      "rgb_mean_errors": {
+        "front": 1.1243079630533828,
+        "wrist": 1.6730699157714852
+      }
+    },
+    {
+      "episode": 24,
+      "local_frame": 749,
+      "global_frame": 30989,
+      "phase": "lift",
+      "rgb_mean_errors": {
+        "front": 1.1234402465820352,
+        "wrist": 1.5554692077636716
+      }
+    },
+    {
+      "episode": 24,
+      "local_frame": 960,
+      "global_frame": 31200,
+      "phase": "release",
+      "rgb_mean_errors": {
+        "front": 1.1315667724609426,
+        "wrist": 1.5639312744140597
+      }
+    },
+    {
+      "episode": 24,
+      "local_frame": 1259,
+      "global_frame": 31499,
+      "phase": "settle",
+      "rgb_mean_errors": {
+        "front": 1.1107357788085892,
+        "wrist": 1.6015681966145863
+      }
+    },
+    {
+      "episode": 49,
+      "local_frame": 0,
+      "global_frame": 61740,
+      "phase": "approach",
+      "rgb_mean_errors": {
+        "front": 1.1051218668619782,
+        "wrist": 0.37391611893971755
+      }
+    },
+    {
+      "episode": 49,
+      "local_frame": 360,
+      "global_frame": 62100,
+      "phase": "close",
+      "rgb_mean_errors": {
+        "front": 1.1413500976562432,
+        "wrist": 1.6772444152832051
+      }
+    },
+    {
+      "episode": 49,
+      "local_frame": 749,
+      "global_frame": 62489,
+      "phase": "lift",
+      "rgb_mean_errors": {
+        "front": 1.1180573527018254,
+        "wrist": 1.565237426757811
+      }
+    },
+    {
+      "episode": 49,
+      "local_frame": 960,
+      "global_frame": 62700,
+      "phase": "release",
+      "rgb_mean_errors": {
+        "front": 1.1170566813151055,
+        "wrist": 1.5466532389322936
+      }
+    },
+    {
+      "episode": 49,
+      "local_frame": 1259,
+      "global_frame": 62999,
+      "phase": "settle",
+      "rgb_mean_errors": {
+        "front": 1.1107259114583314,
+        "wrist": 1.6100329081217453
+      }
+    }
+  ],
+  "passed": true,
+  "split_counts": {
+    "train": 45,
+    "val": 5
+  },
+  "units": "MuJoCo arm/gripper radians; real motor mapping not established",
+  "scope": "Physical outcome and guard summaries, all video byte-copy checks, phase order, command rate, episode split, and merged indexed readback. Full merged-video decoder validation is tracked separately."
+}

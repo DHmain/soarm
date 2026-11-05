@@ -1,0 +1,28 @@
+Date: 2026-11-05; activated lerobot
+Command: python -m unittest discover -s tests -p test_front_keypoints.py -v
+test_bbox_or_body_center_cannot_replace_grasp_center (test_front_keypoints.FrontKeypointTests.test_bbox_or_body_center_cannot_replace_grasp_center) ... ok
+test_box_opening_is_supported (test_front_keypoints.FrontKeypointTests.test_box_opening_is_supported) ... ok
+test_frame_camera_and_timestamp_mismatch_rejected (test_front_keypoints.FrontKeypointTests.test_frame_camera_and_timestamp_mismatch_rejected) ... ok
+test_height_corrected_pair_connects_to_p02 (test_front_keypoints.FrontKeypointTests.test_height_corrected_pair_connects_to_p02) ... ok
+test_hidden_or_unknown_visibility_rejected (test_front_keypoints.FrontKeypointTests.test_hidden_or_unknown_visibility_rejected) ... ok
+test_invalid_threshold_rejected (test_front_keypoints.FrontKeypointTests.test_invalid_threshold_rejected) ... ok
+test_low_or_invalid_confidence_rejected (test_front_keypoints.FrontKeypointTests.test_low_or_invalid_confidence_rejected) ... ok
+test_stale_and_outside_image_rejected (test_front_keypoints.FrontKeypointTests.test_stale_and_outside_image_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.032s
+
+OK
+
+Command: python -m unittest discover -s tests -p test_planar_alignment.py -v
+test_calibration_validation_and_snapshot (test_planar_alignment.PlanarAlignmentTests.test_calibration_validation_and_snapshot) ... ok
+test_height_correction_removes_false_xy_error (test_planar_alignment.PlanarAlignmentTests.test_height_correction_removes_false_xy_error) ... ok
+test_reject_behind_and_parallel_planes (test_planar_alignment.PlanarAlignmentTests.test_reject_behind_and_parallel_planes) ... ok
+test_reject_invalid_or_outside_keypoint_and_height (test_planar_alignment.PlanarAlignmentTests.test_reject_invalid_or_outside_keypoint_and_height) ... ok
+test_reject_stale_future_and_invalid_clock (test_planar_alignment.PlanarAlignmentTests.test_reject_stale_future_and_invalid_clock) ... ok
+test_relative_error_sign_and_tilted_camera (test_planar_alignment.PlanarAlignmentTests.test_relative_error_sign_and_tilted_camera) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.038s
+
+OK
