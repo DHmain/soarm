@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-06T16:51:32.015595",
+  "status": "floor_contact_viewer_ready_awaiting_operator",
+  "source_candidate": "artifacts/control/2026-11-05-display-mapping-refit1234.json",
+  "samples_file": "artifacts/control/floor_contact_refit1234_20261106_v1.json",
+  "report_pending": "artifacts/control/floor_contact_refit1234_20261106_v1_viewer.json",
+  "hardware_control_enabled": false,
+  "observed_output": "Follower feedback mirror ready",
+  "previous_validation_viewer": "closed via SIGINT",
+  "active_plane_modified": false
+}

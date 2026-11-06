@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-06",
+  "action": "SIGINT follower-only validation viewer",
+  "pid": 96052,
+  "process_exists_after": false,
+  "device_holders_stdout": "",
+  "device_holders_stderr": "",
+  "motor_or_torque_commands_sent_by_cleanup": 0
+}

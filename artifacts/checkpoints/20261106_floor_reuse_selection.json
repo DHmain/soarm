@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-06T16:53:22.494869",
+  "request": "Reuse previous floor calibration; new capture cancelled",
+  "selected_plane": "context/floor_plane_refit1234.json",
+  "source_plane": "artifacts/control/2026-11-06-refit1234-floor/plane.json",
+  "source_contacts": "artifacts/control/floor_contact_20261105.json",
+  "candidate_binding_checked": true,
+  "padding_m": 0,
+  "new_capture_preserved_not_used": "artifacts/control/floor_contact_refit1234_20261106_v1.json",
+  "runtime_profiles_modified": false,
+  "motor_commands_sent": 0
+}

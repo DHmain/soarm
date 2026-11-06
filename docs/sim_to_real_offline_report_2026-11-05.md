@@ -109,3 +109,44 @@ MUJOCO_GL=egl PYTHONPATH=src python -m soarm.sim_to_real.validate_adapted_scene 
 - [최신 제한 범위 검사](../artifacts/sim_to_real/2026-11-05-adapted-calibrated-limits/report.json)
 - [접근 자세 범위 진단](../artifacts/sim_to_real/2026-11-05-approach-range-diagnosis.json)
 - [형상·경로·카메라·바닥 테스트 15개](../artifacts/sim_to_real/2026-11-05-adaptation-tests.txt)
+
+
+## 2026-11-06 새 후보/바닥의 격리 시뮬레이션 연결
+
+`RealConditionTeacher`는 선택적인 `candidate_path`와 `floor_path`를 함께 받아 새 후보를 명시적으로 실험할 수 있다. 둘 중 하나만 주거나 평면 해시가 후보와 다르면 거부한다. 기본 기존 실험 설정은 유지한다. `measured` 시작은 후보를 명시했을 때 기록된 실물 피드백을 해당 후보로 다시 변환하며, 과거 시뮬 각도를 재사용하지 않는다.
+
+실행 예: `MUJOCO_GL=egl PYTHONPATH=src python -m soarm.sim_to_real.validate_adapted_scene --candidate artifacts/control/2026-11-05-display-mapping-refit1234.json --floor context/floor_plane_refit1234.json --output <새 결과 폴더>`. 실제 USB·웹 제어 프로필은 변경하지 않는다. 결과는 출력 폴더 `report.json`으로 판정하며 교사 성공을 live 비전이나 실제 제어 성공으로 간주하지 않는다.
+
+2026-11-06 실행 결과: `artifacts/sim_to_real/2026-11-06-refit1234-preflight/report.json`. 접근·정렬·수직 하강·닫기·수직 상승 경로 실행, 큐브 중심 Z는 약2.488mm로 바닥에 남아 파지 실패 검출 후 이송 전 중단. 상승 IK 거부는 이번 고정 배치에서 재현되지 않았다. 최소 scaled sigma 0.03229, 최대 condition 14.556, 하강 XY 최대1.267mm, 상승0.961mm. 기존 장면·초기자세·50개 manifest 해시 동일, 성공 학습 시연0개, USB/모터 명령0. 관련 회귀4개 통과. 다음은 bare-finger 접촉·파지 중심 진단.
+
+
+## 2026-11-06 실물 파지 참고와 22mm 가정
+
+`artifacts/control/real_grasp_20261106_v1/grasp_001.json`과 JPEG 1개를 저장했다. 토크OFF·수동 지지 참고이며 자력 파지 성공은 미검증. 사용자가 큐브 한 변을 약22mm로 가정하도록 지시했다. `RealConditionTeacher(cube_size_m=.022)` 및 검증 CLI `--cube-size-mm 22`로 격리 적용하며 기본/기존25mm 장면·데이터는 유지한다. 질량·마찰은 미측정 기존 가정이다. 관련 회귀5개 통과.
+
+정적 FK/렌더: `artifacts/sim_to_real/2026-11-06-real-grasp-review-22mm/report.json`. 실물 그리퍼16.164→후보 시뮬8.456도, 기존 교사 닫힘−8.594도. 하향축 차이2.712도, 재활용 평면 대비 최저 손가락−1.795mm. 실제 물체좌표·TCP 측정으로 단정하지 않고, 큐브 위치를 임의 배치하지 않은 로봇 정적 영상만 생성했다. 이 참고 자세는 자동 이동 경로가 아니다.
+
+
+## 2026-11-06 22mm 파지 접촉 진단
+
+고정 배치에서 상자 벽이 moving jaw를 방해하여 닫힘 명령−0.15rad에도 실제 약1.015rad로 벌어진 상태가 유지됐다. 첫 두 진단 실행은 after_step 계측 연결 오류로 전체 안전검증 근거에서 제외하며, `artifacts/sim_to_real/2026-11-06-contact-diagnostic-audit.json`에 구분했다. 수정된 계측은 기존 충돌·바닥·하향축 검사를 먼저 호출하며 예외를 전파한다. 관련 회귀2개 통과.
+
+상자를 옆으로 옮긴 guarded 반복에서는 양측 접촉이 생겼지만 미끄러짐으로 실패했다. 기존 물리 작업대 z=−10mm와 재사용 바닥 평면은 큐브 부근 약6mm 차이여서 `--align-table-plane`으로 격리된 물리 지지면과 큐브/상자 지지를 해당 평면에 맞추는 옵션을 추가했다. 실물 평면 정확도를 새로 입증한 것은 아니며 기본·기존 데이터는 유지한다.
+
+평면 정합 실험은 큐브 접근/상승 높이와 상자 이송 높이를 분리한다. 큐브 위47mm의 접근 높이를 사용하고, 상자 이송은 기존 rim 기반 placement_plan을 유지한다. `--box-delta X Y`는 시뮬 상자 실험 위치이며 실제 상자 위치 추정값이 아니다. 임계값·특이점·분기 변경 검사는 완화하지 않았다.
+
+`2026-11-06-22mm-separated-clearance/report.json`에서는 cube Z 약6.65→38.38mm, 상승1500스텝 모두 양측접촉. 이후 먼 상자 이송 IK 거부로 전체 성공은 아님. 가까운 상자 재검증은 `2026-11-06-22mm-near-box/report.json`을 따른다. 실제 USB·모터 명령0이며 privileged teacher 시뮬 실험이다.
+
+
+### 가까운 상자와 이송 중 손실
+
+`2026-11-06-22mm-near-box/report.json`: box XY=(.22,.09), 평면 정합, 큐브 접근/상승 높이=관측 cube top+47mm. cube 중심은 close 약6.65mm→lift50.4mm, 상승1500스텝 모두 양쪽 손가락 접촉. 이송 초기에 미끄러져 cube Z 약5.9mm로 떨어졌고, 투입 성공 판정은 false였다. 이후 task의 transfer/lower에서 cube 중심의 평면상 높이가 half-size+10mm 아래면 즉시 MotionRejected하도록 손실 평가를 추가했다. simulator truth는 이 privileged 교사 진단/성공평가에만 사용한다. 실물 정책이나 학생 인식 입력이 아니다. 손실 중단 반복은 `2026-11-06-22mm-transport-loss-stop/report.json`을 따른다.
+
+
+## 2026-11-06 현재 세션 요약
+
+실물 파지 참고 1개와 wrist JPEG를 `artifacts/control/real_grasp_20261106_v1/`에 저장했다. 큐브는 사용자 추정에 따라 22mm로 격리 실험에 적용했다. 이전 접촉 평면을 refit1234에 묶어 재사용했고 추가 여유는0mm다. 실험 상자를 파지 동선에서 분리하고 작업 지지면을 해당 평면에 정합했다. 실물 위치·TCP·질량·마찰·비전 보정은 확정하지 않았다.
+
+파지·수직 상승에서는 양측 접촉을 유지해 큐브 중심이 약6.7mm에서50.4mm까지 올랐다. 측면 이송에서 미끄러짐이 감지되어 하강/놓기 전에 중단했다. 별도 물체 손실 정지 반복 근거 `artifacts/sim_to_real/2026-11-06-22mm-transport-loss-stop/report.json`. 전체 과제 성공0, 새 학습 에피소드0, 실물 모터 명령0. 관련 장면/접촉 회귀10개 통과. 다음은 이송 중 파지 유지 개선이며 경로·특이점 가드는 유지한다.
+
+상세 기계 판독형 진행 요약: `artifacts/sim_to_real/2026-11-06-progress-summary.json`.

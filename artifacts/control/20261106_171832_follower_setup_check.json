@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-06T17:18:31.224126",
+  "mode": "read_only_follower_setup_check",
+  "motor_commands_sent": 0,
+  "identity": {
+    "port": "/dev/ttyACM0",
+    "motor_readback_sha256": "41954f5f7302f7f7b84713b57bfb8097fd4e78b50df2447304b797b8088e4bb4"
+  },
+  "real": [
+    -2.4615384615384617,
+    -104.04395604395604,
+    98.15384615384616,
+    65.67032967032966,
+    -0.4835164835164835,
+    3.420523138832998
+  ],
+  "torque": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "position_mode": true,
+  "status": "readback_passed_calibration_cache_matches"
+}

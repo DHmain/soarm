@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-06",
+  "status": "implemented_unit_verified_gui_unverified",
+  "changes": [
+    "Show live/frozen real values and candidate observed ranges",
+    "Reject independent-validation saves outside real calibration range",
+    "Show saved per-joint span, deficient joints and minimum pose count guidance"
+  ],
+  "verification": {
+    "pose_pair_tests": 9,
+    "display_mapping_tests": 10,
+    "python_compile": "passed"
+  },
+  "test_command": "PYTHONPATH=src python -m unittest discover -s tests -p test_pose_pairs.py",
+  "tests_log": "artifacts/control/2026-11-06-validation-guidance/tests.txt",
+  "hardware_io": false,
+  "gui_validation": false,
+  "new_samples_collected": 0
+}

@@ -203,7 +203,9 @@ def run(args, report):
             pairs = PosePairs(args.pose_pairs, {'robot_id':args.follower_id,
                 'cached_calibration_sha256':display_candidate.data['calibration_sha256'] if display_candidate else alignment.data['cached_calibration_sha256'],
                 'motor_readback_sha256':display_candidate.data['motor_readback_sha256'] if display_candidate else alignment.data['motor_readback_sha256'],
-                'starting_display_alignment':str(args.display_candidate if display_candidate else args.display_alignment or args.save_alignment)})
+                'starting_display_alignment':str(args.display_candidate if display_candidate else args.display_alignment or args.save_alignment)},
+                real_bounds=[j['observed_real_range'] for j in display_candidate.data['joints']]
+                if getattr(args, 'independent_validation', False) else None)
             pairs.document['metadata']['finger_visualization'] = 'bare_fingers_added_pads_hidden' if getattr(args,'bare_fingers',False) else 'teacher_added_pads'
             if getattr(args,'independent_validation',False):
                 pairs.document['metadata']['purpose']='independent_validation'
@@ -325,7 +327,7 @@ def run(args, report):
                     'pan, lift, elbow, wrist_flex, wrist_roll, gripper\n'
                     + ', '.join(f'{v:.1f}' for v in fq) + '\n'
                     + ', '.join(f'{v:.1f}' for v in np.rad2deg(displayed)) + '\n'
-                    + (pairs.panel() if pairs is not None else floor_probe.panel() if floor_probe else 'Inactive\n'+(candidate_warning or 'Live follower feedback display')))])
+                    + (pairs.panel(fq) if pairs is not None else floor_probe.panel() if floor_probe else 'Inactive\n'+(candidate_warning or 'Live follower feedback display')))])
                 if pairs is not None:
                     report['saved_pose_pairs'] = len(pairs.document['paired_joint_samples'])
                 viewer.sync(state_only=True)

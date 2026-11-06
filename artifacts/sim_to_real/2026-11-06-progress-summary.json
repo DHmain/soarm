@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-06",
+  "objective": "Record progress toward real cube grasp demonstration",
+  "hardware": {
+    "available": "follower only",
+    "robot_id": "my_follower_arm",
+    "port_at_latest_read": "/dev/ttyACM0",
+    "calibration_cache_match": true,
+    "torque_readback": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "motor_commands_sent_during_latest_capture_and_simulation": 0
+  },
+  "real_grasp_reference": {
+    "capture": "artifacts/control/real_grasp_20261106_v1/grasp_001.json",
+    "wrist_image": "artifacts/control/real_grasp_20261106_v1/grasp_001.jpg",
+    "captured_joint_values": [
+      -16.0879120879,
+      11.032967033,
+      27.2087912088,
+      58.2857142857,
+      -0.3956043956,
+      16.163648558
+    ],
+    "cube_side_assumption_mm": 22,
+    "assumption_source": "user approximate estimate",
+    "verified_motorized_grasp": false
+  },
+  "simulation": {
+    "candidate": "artifacts/control/2026-11-05-display-mapping-refit1234.json",
+    "floor": "context/floor_plane_refit1234.json",
+    "plane_reused_from": "artifacts/control/floor_contact_20261105.json",
+    "floor_padding_mm": 0,
+    "isolated_options": {
+      "cube_size_mm": 22,
+      "box_xy_m": [
+        0.22,
+        0.09
+      ],
+      "support_aligned_to_reused_plane": true
+    },
+    "grasp_lift_verified": true,
+    "cube_center_z_before_lift_m": 0.006653061198889847,
+    "cube_center_z_after_lift_m": 0.0503955990815032,
+    "bilateral_contact_steps_during_lift": 1500,
+    "transport_result": "cube slipped during lateral transfer; guarded stop before lower/release",
+    "transport_stop_evidence": "artifacts/sim_to_real/2026-11-06-22mm-transport-loss-stop/report.json",
+    "full_task_success": false,
+    "successful_new_demonstrations": 0,
+    "min_scaled_spatial_sigma": 0.032596498260834696,
+    "max_scaled_spatial_condition": 14.556138842693217
+  },
+  "implementation": [
+    "src/soarm/sim_to_real/adapted_teacher.py",
+    "src/soarm/sim_to_real/validate_adapted_scene.py",
+    "src/soarm/control/vision_expert.py"
+  ],
+  "verification": {
+    "scene_tests_passed": 8,
+    "contact_guard_tests_passed": 2,
+    "compile": "passed",
+    "source_scene_and_dataset_hashes_unchanged": true
+  },
+  "issues": [
+    "Transport grip retention inadequate",
+    "22mm size, mass and friction provisional",
+    "Actual grasp pose was manually supported; no force sensor evidence",
+    "Physical TCP/table registration and live perception remain unverified"
+  ],
+  "next_actions": [
+    "Improve jaw contact/retention through lateral transfer without loosening floor/Jacobian/orientation/branch guards",
+    "Repeat isolated guarded grasp/lift/transfer/place/return",
+    "Validate dual-camera serialization before new episode collection"
+  ],
+  "updated_at": "2026-11-06T17:40:17.759827"
+}

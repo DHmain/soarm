@@ -13,37 +13,65 @@ from ..vision import Cameras
 from ..pick_place import ROOT
 
 
+def contact_diagnostic_callback(original_after_step,contact_summary):
+    def diagnose(task,phase):
+        if original_after_step is not None:original_after_step(task,phase)
+        summary=contact_summary.setdefault(phase,{'steps':0,'bilateral_cube_contact_steps':0,'pairs':[]})
+        summary['steps']+=1
+        cube=task.model.geom('cube').id
+        fingers=set()
+        for contact in task.data.contact:
+            if cube not in (contact.geom1,contact.geom2):continue
+            other=contact.geom2 if contact.geom1==cube else contact.geom1
+            body=task.model.body(task.model.geom_bodyid[other]).name
+            if body not in ['gripper','moving_jaw_so101_v1']:continue
+            fingers.add(body)
+            if body not in summary['pairs']:summary['pairs'].append(body)
+        if len(fingers)==2:summary['bilateral_cube_contact_steps']+=1
+    return diagnose
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--align-table-plane',action='store_true',help='Align isolated support geometry to reused captured plane; physical registration remains unverified')
+    parser.add_argument('--box-delta',nargs=2,type=float,default=[.10,-.09],help='Experimental box XY offset from legacy .22,.09')
+    parser.add_argument('--cube-size-mm',type=float,default=25.,help='Assumed cube side; mass/friction remain provisional')
     parser.add_argument('--start-pose',choices=['measured','real','zero'],default='measured')
+    parser.add_argument('--candidate',type=Path,help='Experimental display candidate; must be paired with --floor')
+    parser.add_argument('--floor',type=Path,help='Plane bound to the experimental candidate')
     parser.add_argument('--render-only',action='store_true')
     args=parser.parse_args();out=args.output
+    if (args.candidate is None)!=(args.floor is None):parser.error('--candidate and --floor must be supplied together')
     if out.exists():raise ValueError('Use a new output directory')
     out.mkdir(parents=True)
     preserved=['scenes/cube_box.xml','context/simulation_start_pose.json','data/episodes/so101_floor_pilot50_20261104/pilot_manifest.json']
     before={p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in preserved}
     report={'created_at':datetime.now().isoformat(),'source':'privileged_simulator_teacher',
-        'command_context':f'MUJOCO_GL=egl PYTHONPATH=src python -m soarm.sim_to_real.validate_adapted_scene --start-pose {args.start_pose} --output {out}'+(' --render-only' if args.render_only else ''),
+        'command_context':f'MUJOCO_GL=egl PYTHONPATH=src python -m soarm.sim_to_real.validate_adapted_scene --start-pose {args.start_pose} --output {out}'+(' --render-only' if args.render_only else '')+(f' --candidate {args.candidate} --floor {args.floor}' if args.candidate else '')+f' --cube-size-mm {args.cube_size_mm} --box-delta {args.box_delta[0]} {args.box_delta[1]}'+(' --align-table-plane' if args.align_table_plane else ''),
         'implementation_sha256':{p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in
             ['src/soarm/sim_to_real/adapted_teacher.py','src/soarm/sim_to_real/validate_adapted_scene.py']},
         'scope':'Isolated real-condition experiment; no USB, training or live detector',
         'hardware_connected':False,'motor_commands_sent':0,'start_pose':args.start_pose,
         'changes':['Added pads removed from compiled geometry','Mount100x100x10mm, table z=-.01 in base frame',
-                   '25mm-cube bare grasp reference -10.5mm local X: -12.5mm geometry +2mm side clearance; not real TCP calibration',
+                   'Bare grasp reference -10.5mm local X; experimental model reference, not real TCP calibration',
                    'Cube support and provisional raised box support shifted with table',
                    'Front height interpreted relative to tabletop; shifted by -10mm',
                    'Actuator target ranges intersect calibrated real ranges; mechanical joint limits unchanged',
                    'Captured-plane clearance loaded from current configuration'],
         'unresolved':['Real camera intrinsics/extrinsics unmeasured','Historical dataset calibration not stored',
-                      '25mm cube and raised box support retained as provisional task geometry',
+                      'Cube side is an explicit approximate assumption; mass/friction and box support remain provisional',
                       'Bare-finger grasp TCP/contact friction and camera housing/cables not calibrated'],
         'successful_trainable_episodes':0}
     task=None;recorder=MotionRecorder()
     try:
-        task=RealConditionTeacher(start_pose=args.start_pose)
+        task=RealConditionTeacher(start_pose=args.start_pose,candidate_path=args.candidate,floor_path=args.floor,cube_size_m=args.cube_size_mm/1000,box_delta=args.box_delta,align_table_plane=args.align_table_plane)
+        report['configuration']={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [task.candidate_path,task.floor_path]}
+        report['assumed_cube_side_mm']=args.cube_size_mm
+        report['box_delta_m']=args.box_delta
+        report['table_aligned_to_captured_plane']=args.align_table_plane
         report['floor_padding_m']=task.floor.padding
-        report['geometry']={'table_top_z_m':float(task.model.geom('table').pos[2]+task.model.geom('table').size[2]),
+        report['geometry']={'table_top_z_m':float((task.data.geom('table').xpos+task.data.geom('table').xmat.reshape(3,3)[:,2]*task.model.geom('table').size[2])[2]),
             'cube_center_z_m':float(task.data.body('cube').xpos[2]),
             'box_floor_z_m':float(task.data.body('box').xpos[2]),
             'added_pad_geoms':[n for n in ['fixed_pad','moving_pad'] if any(task.model.geom(i).name==n for i in range(task.model.ngeom))]}
@@ -60,6 +88,10 @@ def main():
                 if current_phase[0]!=phase:
                     current_phase[0]=phase
                     print(f'Phase {phase}: sim_time={task.data.time:.3f}s',flush=True)
+            contact_summary={}
+            task.after_step=contact_diagnostic_callback(task.after_step,contact_summary)
+            report['cube_finger_contacts']=contact_summary
+            report['contact_diagnostics_preserve_original_after_step_guard']=True
             task.on_control=capture
             result=task.run();report['rollout']=result
             if not result['success']:raise RuntimeError('Physical cube-in-box success evaluator rejected rollout')

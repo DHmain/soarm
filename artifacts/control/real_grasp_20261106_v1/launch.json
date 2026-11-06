@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-06",
+  "command": "python -u scripts/capture_real_grasp.py --output artifacts/control/real_grasp_20261106_v1",
+  "status": "wrist_preview_ready_awaiting_operator_C",
+  "tests_passed": 3,
+  "motor_commands_sent": 0,
+  "physical_grasp_success_verified": false
+}

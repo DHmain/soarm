@@ -1,0 +1,50 @@
+{
+  "scope": "offline_static_model_projection_of_operator_grasp_reference",
+  "command": "MUJOCO_GL=egl PYTHONPATH=src python -m soarm.sim_to_real.review_grasp_reference --capture artifacts/control/real_grasp_20261106_v1/grasp_001.json --output artifacts/sim_to_real/2026-11-06-real-grasp-review-22mm --cube-size-mm 22.0",
+  "capture": "artifacts/control/real_grasp_20261106_v1/grasp_001.json",
+  "capture_sha256": "b6f1f4c48260ff8e69591abe3c137653dfefcdbfe9959bf704ec4e1aa5331ca5",
+  "real_pos": [
+    -16.087912087912088,
+    11.032967032967033,
+    27.208791208791208,
+    58.285714285714285,
+    -0.3956043956043956,
+    16.163648558014756
+  ],
+  "sim_deg": [
+    -13.782813413313967,
+    10.524425108295073,
+    18.314384375993964,
+    58.44920591942102,
+    -2.9986079711349123,
+    8.45565095848011
+  ],
+  "candidate_range_warning": "",
+  "outside_model_joint_indices": [],
+  "grasp_center_base_m": [
+    0.2461863529598668,
+    0.04977253600595731,
+    0.002908971201540697
+  ],
+  "downward_axis_angle_deg": 2.7119845962900415,
+  "bare_finger_min_plane_distance_m": -0.0017954776507428556,
+  "real_cube_size_m": 0.022,
+  "cube_size_source": "User approximate assumption, not measured",
+  "real_cube_pose_base": null,
+  "sim_cube_assumed_size_m": [
+    0.022,
+    0.022,
+    0.022
+  ],
+  "reference_gripper_sim_deg": 8.45565095848011,
+  "previous_teacher_closed_gripper_deg": -8.594366926962348,
+  "physical_grasp_success_verified": false,
+  "physics_steps": 0,
+  "motor_commands_sent": 0,
+  "limitations": [
+    "Single operator-supported static pose, not force-verified grasp",
+    "Physical cube dimensions and camera calibration not yet established",
+    "Model-based TCP, axis and clearance are estimates, not measured physical coordinates",
+    "Static renders hide cube/box because actual object pose is unknown"
+  ]
+}

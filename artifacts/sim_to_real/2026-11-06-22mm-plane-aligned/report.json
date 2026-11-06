@@ -1,0 +1,159 @@
+{
+  "created_at": "2026-11-06T17:31:38.386301",
+  "source": "privileged_simulator_teacher",
+  "command_context": "MUJOCO_GL=egl PYTHONPATH=src python -m soarm.sim_to_real.validate_adapted_scene --start-pose measured --output artifacts/sim_to_real/2026-11-06-22mm-plane-aligned --candidate artifacts/control/2026-11-05-display-mapping-refit1234.json --floor context/floor_plane_refit1234.json --cube-size-mm 22.0 --box-delta 0.1 0.0 --align-table-plane",
+  "implementation_sha256": {
+    "src/soarm/sim_to_real/adapted_teacher.py": "2d539b51a1f9cc94f8128f5dd78da6b914a352d813eeb2d6a09210882503389c",
+    "src/soarm/sim_to_real/validate_adapted_scene.py": "78c049f0a2cb59a957da146b766cd9c37f44ce25ce6daee4c30134aa29b57301"
+  },
+  "scope": "Isolated real-condition experiment; no USB, training or live detector",
+  "hardware_connected": false,
+  "motor_commands_sent": 0,
+  "start_pose": "measured",
+  "changes": [
+    "Added pads removed from compiled geometry",
+    "Mount100x100x10mm, table z=-.01 in base frame",
+    "25mm-cube bare grasp reference -10.5mm local X: -12.5mm geometry +2mm side clearance; not real TCP calibration",
+    "Cube support and provisional raised box support shifted with table",
+    "Front height interpreted relative to tabletop; shifted by -10mm",
+    "Actuator target ranges intersect calibrated real ranges; mechanical joint limits unchanged",
+    "Captured-plane clearance loaded from current configuration"
+  ],
+  "unresolved": [
+    "Real camera intrinsics/extrinsics unmeasured",
+    "Historical dataset calibration not stored",
+    "25mm cube and raised box support retained as provisional task geometry",
+    "Bare-finger grasp TCP/contact friction and camera housing/cables not calibrated"
+  ],
+  "successful_trainable_episodes": 0,
+  "configuration": {
+    "artifacts/control/2026-11-05-display-mapping-refit1234.json": "65ed5da1c9a70de1578d4ee507bb44b86a2e809dc18b302876eb45bf8613ad84",
+    "context/floor_plane_refit1234.json": "a8495db3f118c5326deadd991c6d4bfe36329f000e4a9bbd8e0b5dfeb1bbcd2d"
+  },
+  "assumed_cube_side_mm": 22.0,
+  "box_delta_m": [
+    0.1,
+    0.0
+  ],
+  "table_aligned_to_captured_plane": true,
+  "floor_padding_m": 0.0,
+  "geometry": {
+    "table_top_z_m": -0.013900608035202565,
+    "cube_center_z_m": 0.006723896304552865,
+    "box_floor_z_m": 0.029846398991117004,
+    "added_pad_geoms": []
+  },
+  "rendered": true,
+  "cube_finger_contacts": {
+    "approach": {
+      "steps": 2000,
+      "bilateral_cube_contact_steps": 0,
+      "pairs": []
+    },
+    "align": {
+      "steps": 1000,
+      "bilateral_cube_contact_steps": 0,
+      "pairs": []
+    }
+  },
+  "outcome": "rejected",
+  "error": "MotionRejected: Vertical phase lost downward tool orientation",
+  "trace": [
+    {
+      "vertical": false,
+      "max_xy_error_m": 0.0,
+      "phase": "approach",
+      "cube": [
+        0.21939577648062333,
+        7.27921158586186e-05,
+        0.006707499775624432
+      ],
+      "qpos": [
+        -0.004279268517528503,
+        -0.2238273162757603,
+        0.23864607176122282,
+        1.5165383167980675,
+        0.0008334803333957018,
+        0.7999974888833066
+      ],
+      "target": [
+        -0.004279268517528498,
+        -0.22416781871129168,
+        0.2383000718879402,
+        1.516528677108656,
+        0.0008334836700278951,
+        0.8
+      ],
+      "tcp": [
+        0.2193683703345561,
+        6.120397137947535e-05,
+        0.0769333096024064
+      ]
+    },
+    {
+      "vertical": false,
+      "max_xy_error_m": 0.0,
+      "phase": "align",
+      "cube": [
+        0.2193498860585776,
+        7.83206343874735e-05,
+        0.0067053362275980586
+      ],
+      "qpos": [
+        -0.004344267554020589,
+        -0.2245929280148359,
+        0.2394294491204954,
+        1.516538314736978,
+        0.000823177705089963,
+        0.7999974889277613
+      ],
+      "target": [
+        -0.004344266022235966,
+        -0.22493311248945116,
+        0.23908345076109405,
+        1.5165286771090674,
+        0.0008232119679433854,
+        0.8
+      ],
+      "tcp": [
+        0.219276802881142,
+        7.247285712849965e-05,
+        0.07693242189149657
+      ]
+    }
+  ],
+  "sim_time_s": 6.001999999999561,
+  "recorded_diagnostic_frames": 181,
+  "qpos_rad": [
+    -0.004344424743313705,
+    -0.22415461208762674,
+    0.239034369378172,
+    1.5165497169098685,
+    0.0007892769819124014,
+    0.7999974710550184
+  ],
+  "min_sigma": 0.03226787978106064,
+  "max_condition": 14.556138842693217,
+  "originals_unchanged": true,
+  "bare_grasp_plan": {
+    "original_target_m": [
+      0.21939577648062333,
+      7.27921158586186e-05,
+      -0.0007925002243755674
+    ],
+    "planned_target_m": [
+      0.21939577648062333,
+      7.27921158586186e-05,
+      0.0069889671592352235
+    ],
+    "predicted_min_jaw_sweep_clearance_m": 0.0024994435971859175,
+    "tracking_budget_m": 0.002,
+    "jaw_sweep_samples": 51,
+    "physical_TCP_calibrated": false
+  },
+  "preserved_source_hashes": {
+    "scenes/cube_box.xml": "01fd14ad474e7b93fa6e256f0e24a75c9281a6b1cdca1278ffbee3d4e7481937",
+    "context/simulation_start_pose.json": "87286de6fe76bda71ff1b1c4d7322ab8cd6212458abf7c0e27c44dc6018a113e",
+    "data/episodes/so101_floor_pilot50_20261104/pilot_manifest.json": "c1c56cc4236f6bebc1277d9b28566fa589587236602fba15c6b424caaa4adcc7"
+  }
+}

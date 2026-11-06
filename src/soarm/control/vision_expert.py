@@ -62,6 +62,9 @@ class VisionExpert(BoxTask):
         place = np.r_[np.asarray(box['center_world'])[:2], release_z]
         return place, max(clearance, release_z + .01)
 
+    def approach_clearance(self, cube, box):
+        return max(float(cube['top_z_m'])+.015, float(box['rim_z_m'])+.03)
+
     def run_vision(self):
         self.trace=[]
         front=self._fresh('front',{'cube','box'})
@@ -70,7 +73,7 @@ class VisionExpert(BoxTask):
         # Tip reference sits 7.5mm below the desired cube center in this simulated jaw geometry.
         grasp=np.r_[self.cube_estimate[:2],self.cube_estimate[2]-.0075]
         rim=float(front['box']['rim_z_m'])
-        clearance=max(float(front['cube']['top_z_m'])+.015,rim+.03)
+        clearance=self.approach_clearance(front['cube'],front['box'])
         self.move('approach',np.r_[grasp[:2],clearance],.8,4)
         wrist=self._fresh('wrist',{'cube'})['cube']
         if np.linalg.norm(np.array(wrist['center_world'])[:2]-self.cube_estimate[:2])>.004:

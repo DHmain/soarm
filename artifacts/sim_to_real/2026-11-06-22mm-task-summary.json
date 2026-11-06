@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-06",
+  "status": "grasp_and_vertical_lift_observed_transport_loss_rejected",
+  "evidence": "artifacts/sim_to_real/2026-11-06-22mm-transport-loss-stop/report.json",
+  "tests": {
+    "scene": 8,
+    "contact_guard_chaining": 2
+  },
+  "hardware_commands_sent": 0,
+  "new_trainable_episodes": 0,
+  "limitations": [
+    "One fixed simulated layout",
+    "Actual cube side assumed22mm; physical TCP and contact/friction unverified",
+    "Simulator truth used only by privileged teacher/evaluator"
+  ],
+  "implementation": [
+    "src/soarm/sim_to_real/adapted_teacher.py",
+    "src/soarm/sim_to_real/validate_adapted_scene.py",
+    "src/soarm/control/vision_expert.py"
+  ]
+}

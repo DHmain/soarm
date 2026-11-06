@@ -11,7 +11,7 @@ SO101 로봇 암의 물리 시뮬레이션, front/wrist 카메라 인식, 성공
 | 영역 | 완료·관찰한 내용 | 남은 일 |
 |---|---|---|
 | 기본 시뮬레이션 | SO101 관절·그리퍼, 큐브·상자·두 가상 카메라, 경로 검사 구현 | 여러 배치에서의 동작 검증 |
-| 기존 교사 시연 | 성공 50개, 두 영상 각각 640×480·30 FPS·AV1, 카메라당63,000프레임 저장·정합 검증 | 기존 패드 장면의 제한된 배치 결과. 현재 실물 조건 데이터와 구분 |
+| 기존 Teacher 시연 | 성공 50개, 두 영상 각각 640×480·30 FPS·AV1, 카메라당63,000프레임 저장·정합 검증 | 기존 패드 장면의 제한된 배치 결과. 현재 실물 조건 데이터와 구분 |
 | 초기자세와 복귀 | 조정 초기자세로 P04 전체 작업·복귀 및 양카메라 기록 1개 검증 | 새 보정·패드 없는 조건으로 재검증 |
 | 인식 | 공식 YOLO CUDA40 epochs 학습·평가, 저장 검출 기반 정지 RGB-D 좌표 검증 | 변경된 카메라 시점의 live 추론·영상 폐루프 검증 |
 | front/wrist 역할 | front의 그리퍼·물체 상대 XY 계산과 키포인트 입력 계약 구현 | 실제 키포인트 검출 모델·데이터, wrist 정밀 정렬 연결 |
@@ -52,7 +52,7 @@ python scripts/show_initial_pose.py --check
 
 | 순서 | 작업 | 시작할 매뉴얼 |
 |---|---|---|
-| 1 | 모델·초기자세 확인, 기존 교사 동작1회 재현 | [scripts — 첫 실행](scripts/README.md#3-권장-첫-실행-모델--초기자세--물리-동작) |
+| 1 | 모델·초기자세 확인, 기존 Teacher 동작1회 재현 | [scripts — 첫 실행](scripts/README.md#3-권장-첫-실행-모델--초기자세--물리-동작) |
 | 2 | 패드 없는 모델의 현재 실패 재현, 작업공간 분석 | [src — 실물 조건 분석](src/README.md#8-sim_to_real-실물-조건-오프라인-분석) |
 | 3 | 새4번 후보와 새로 계산한 바닥을 실험 장면에 연결 | [최신 재개 문서](docs/resume_joint4_2026-11-05.md). 적용 코드 수정·재검증 필요 |
 | 4 | 집기→수직 상승→상자 투입→복귀 완성, 여러 배치 검사 | [동작 생성기](docs/motion_generator.md), [0mm 실험 결과](docs/zero_padding_review_2026-11-05.md) |
@@ -67,7 +67,7 @@ USB 없이도 기존 실물 영상 재생·분석과 웹 조종기 demo를 사�
 
 ```mermaid
 flowchart TD
-    S[MuJoCo 장면] --> T[정답 좌표를 쓰는 교사]
+    S[MuJoCo 장면] --> T[정답 좌표를 쓰는 Teacher]
     T --> G[관절 범위·특이점·충돌 검사]
     G --> R[NPZ 또는 두 영상·상태·Action]
     S --> Y[합성 탐지 데이터와 YOLO]
@@ -83,12 +83,12 @@ flowchart TD
 |---|---|---|
 | `data/detection/` | RGB 이미지·YOLO 라벨 | ACT 행동 데이터가 아님 |
 | `data/motion/` | 관절·Action·phase NPZ | 영상·영상 추정 학습 계약 없음 |
-| `data/episodes/`의 교사 데이터 | 두 영상·상태·Action, 교사 물리 재현 | 현재 ACT CLI가 요구하는 live 영상 추정 계약과 다름 |
+| `data/episodes/`의 Teacher 데이터 | 두 영상·상태·Action, Teacher 물리 재현 | 현재 ACT CLI가 요구하는 live 영상 추정 계약과 다름 |
 | live 수집 데이터 | 두 영상·관절·영상 추정 환경·Action | gate·정합 검사와 `training_contract.json` 필요 |
 | `so101_task001_20261104_111247/` | 별도 실물 참고 시연 | 메타데이터는 ball, 샘플 영상은 빨간 cube. 과거 영점·단위 대응 미확정 |
 | `artifacts/` 실패 NPZ·이미지 | 실패 원인 분석 | 성공 시연에 포함하지 않음 |
 
-동작은 **물체 위 XY 정렬 → 하향 자세로 수직 하강 → 안정화 후 닫기 → 수직 상승 → 측면 이동 → 상자 투입** 순서입니다. 분기 변경·특이점·경로 충돌을 거부합니다. `front`는 그리퍼 중심·큐브·상자를 영상에서 관측하고, `wrist`는 파지 정렬을 보완합니다. 카메라는 5번 `wrist_roll` 아래 `gripper`에 붙습니다. simulator 정답은 교사·라벨·평가용이며 학생 실행 입력으로 넘기지 않습니다.
+동작은 **물체 위 XY 정렬 → 하향 자세로 수직 하강 → 안정화 후 닫기 → 수직 상승 → 측면 이동 → 상자 투입** 순서입니다. 분기 변경·특이점·경로 충돌을 거부합니다. `front`는 그리퍼 중심·큐브·상자를 영상에서 관측하고, `wrist`는 파지 정렬을 보완합니다. 카메라는 5번 `wrist_roll` 아래 `gripper`에 붙습니다. simulator 정답은 Teacher·라벨·평가용이며 학생 실행 입력으로 넘기지 않습니다.
 
 ## 5. docs의 역할과 읽을 문서
 
@@ -102,8 +102,8 @@ flowchart TD
 | 학습 전체 목표·수락 기준 | [vision_training_workflow.md](docs/vision_training_workflow.md) | V01~V10, 정답/학생 분리, 카메라 역할 |
 | 학습 실행 | [training_commands.md](docs/training_commands.md) | YOLO 생성·학습·평가, ACT 전제와 명령. `simulation_training_run.md`는 호스트 실행 보조 |
 | 영상 제어 성공 시연 수집 | [simulation_collection.md](docs/simulation_collection.md) | CUDA 위치·물리 gate, 기록 계약, 저장 검증 |
-| 기존 교사 동작·복귀 | [motion_generator.md](docs/motion_generator.md) | NPZ 생성과 초기자세·옵션 |
-| 교사 두 영상·LeRobot 수집 | [reference_simulation_collection.md](docs/reference_simulation_collection.md) | reference schema, accepted/rejected, 병합·정합 검사 |
+| 기존 Teacher 동작·복귀 | [motion_generator.md](docs/motion_generator.md) | NPZ 생성과 초기자세·옵션 |
+| Teacher 두 영상·LeRobot 수집 | [reference_simulation_collection.md](docs/reference_simulation_collection.md) | reference schema, accepted/rejected, 병합·정합 검사 |
 | 영상 좌표 추정 | [position_estimation.md](docs/position_estimation.md) | 가상RGB-D·known geometry priors, replay/live 구분 |
 | front 기준점 계약 | [front_keypoints.md](docs/front_keypoints.md) | 그리퍼·큐브·상자 관측점과 상대XY 입력. 학습된 detector는 별도 필요 |
 | 실물 데이터 가상 재생 | [real_data_animation.md](docs/real_data_animation.md) | 물리 적분 없는 기록 상태 애니메이션 |

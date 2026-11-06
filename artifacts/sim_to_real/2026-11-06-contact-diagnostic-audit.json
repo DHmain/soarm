@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-06",
+  "scope": "Provenance correction for diagnostic experiments",
+  "reference_only_reports": [
+    "artifacts/sim_to_real/2026-11-06-22mm-contact-baseline/report.json",
+    "artifacts/sim_to_real/2026-11-06-22mm-box-separated/report.json"
+  ],
+  "reason": "Initial contact logging replaced after_step callback. Do not treat these runs as full floor/collision/orientation verification. Corrected wrapper chains original callback before logging.",
+  "guarded_repeat": "artifacts/sim_to_real/2026-11-06-22mm-box-separated-guarded/report.json",
+  "no_hardware_io": true
+}

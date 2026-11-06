@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-06T16:41:15.423522",
+  "status": "viewer_ready_process_running",
+  "observed_output": "Follower feedback mirror ready",
+  "poses_file": "artifacts/control/independent_validation_refit1234_20261106_v3.json",
+  "report_pending": "artifacts/control/independent_validation_refit1234_20261106_v4_viewer.json",
+  "follower_port": "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B14111556-if00",
+  "mode": "follower_only_observe_no_execute",
+  "gui_visual_inspection": "pending_operator",
+  "motor_control_enabled": false
+}

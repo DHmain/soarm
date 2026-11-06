@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-06T17:19:28.614821",
+  "scope": "offline_initial_motion_readiness_using_latest_feedback_not_current_live_pose",
+  "motor_commands_sent": 0,
+  "source": "artifacts/control/20261106_171832_follower_setup_check.json",
+  "start_real": [
+    -2.4615384615384617,
+    -104.04395604395604,
+    98.15384615384616,
+    65.67032967032966,
+    -0.4835164835164835,
+    3.420523138832998
+  ],
+  "start_range_warning": "OUTSIDE CAPTURE RANGE: shoulder_lift, elbow_flex",
+  "latest_observed_start": {
+    "sim_deg": [
+      -0.20155317169195763,
+      -102.09460457031771,
+      89.99947106103801,
+      65.8918379764829,
+      -3.0861423413881095,
+      -7.768576696466813
+    ],
+    "range_error": "OUTSIDE CAPTURE RANGE: shoulder_lift, elbow_flex",
+    "guard_error": "shoulder_lift exceeds model limits: -1.78188700 rad outside [-1.74532925, 1.74532925]"
+  },
+  "saved_simulation_initial": {
+    "sim_deg": [
+      -0.9874097755389197,
+      -99.999469011686,
+      89.83770574434472,
+      47.90638588824181,
+      3.209251807932565,
+      -6.127316403568977
+    ],
+    "range_error": "OUTSIDE CAPTURE RANGE: shoulder_lift, elbow_flex",
+    "guard": "passed"
+  },
+  "path_admitted": false
+}

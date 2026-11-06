@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-05",
+  "updated_at": "2026-11-06",
   "objective": "SO101 simulated pick-and-place -> 1000 successful demonstrations -> LeRobot dataset -> ACT training -> real robot evaluation",
-  "current_stage": "simulation_only_robot_returned_joint4_candidate_pending_independent_validation",
+  "current_stage": "22mm_guarded_grasp_lift_verified_transport_slip_detected_and_stopped",
   "constraints": [
     "Never modify, move, or generate files inside SO-ARM100/",
     "Reuse existing lerobot environment; do not reinstall based only on decord pip-check warning",
@@ -131,16 +131,10 @@
   ],
   "next_actions": [
     {
-      "action": "Simulation only: explicitly apply experimental refit1234 candidate and reproject archived floor contacts into a new bound plane; keep independent-validation status pending"
+      "action": "Improve jaw retention through lateral transfer; retain all motion guards and current floor configuration."
     },
     {
-      "action": "Rerun guarded bare-finger approach/descent/close/vertical lift/place/return; preserve old scenes/datasets and failure evidence"
-    },
-    {
-      "action": "After successful adapted physics, validate small dual-camera recordings before broader collection and live vision/ACT gates"
-    },
-    {
-      "action": "Defer independent joint4 measurements, physical TCP/camera calibration and real policy evaluation until robot is reacquired"
+      "action": "Repeat guarded isolated task through place/release/return and validate recordings before collecting demonstrations."
     }
   ],
   "initial_experiment_plan": {
@@ -338,7 +332,7 @@
       }
     },
     "follower": {
-      "port": "/dev/ttyACM1",
+      "port": "/dev/ttyACM0",
       "robot_id": "my_follower_arm",
       "calibration_file": "/home/ssafy/.cache/huggingface/lerobot/calibration/robots/so_follower/my_follower_arm.json",
       "calibration_file_status": "cache written to motor with original Lock state restored; readback and reconnect match; torque OFF 2026-11-04 17:26",
@@ -365,16 +359,19 @@
         "scope": "Current readback used as coordinate reference, not independent physical calibration proof"
       },
       "latest_connection_check": {
-        "evidence": "artifacts/control/hardware_recheck_20261105_092531.json",
-        "status": "connected_read_only",
-        "port": "/dev/ttyACM1",
-        "calibration_match_currently_verified": false
+        "status": "connected_read_only_all_six_motors_responded",
+        "port": "/dev/ttyACM0",
+        "calibration_match_currently_verified": true,
+        "evidence": "artifacts/checkpoints/20261106_160123_device_recheck/report.json"
       },
       "latest_torque_status": {
         "status": "all_six_torque_off_readback_verified",
-        "evidence": "artifacts/control/torque_off_20261105_143211.json",
-        "user_requested": true
-      }
+        "evidence": "artifacts/checkpoints/20261106_160123_device_recheck/report.json",
+        "date": "2026-11-06"
+      },
+      "preferred_port": "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B14111556-if00",
+      "usb_serial": "5B14111556",
+      "port_note": "Stored /dev/ttyACM1 is historical; identify by USB serial before use."
     },
     "calibration_path_convention": "Existing LeRobot cache files are active references; calibration/so101_<role>/<robot_id>/calibration.json is an optional project archive convention only.",
     "note": "Use existing IDs and cached calibration files. No hardware connection or calibration executed.",
@@ -419,7 +416,13 @@
           ],
           "historical_datasets_preserved": true,
           "fresh_detector_compatibility_verified": false
-        }
+        },
+        "current_device_status": "Live capture verified; gripper fingers visible in inspected frame after auto-exposure settling; 113 frames over 5 seconds. Calibration unverified.",
+        "candidate_device_path": "/dev/v4l/by-id/usb-Innomaker_Innomaker-U20CAM-720P_SN0001-video-index0",
+        "current_evidence": "artifacts/checkpoints/20261106_160212_camera_check/report.json",
+        "current_device_path": "/dev/v4l/by-id/usb-Innomaker_Innomaker-U20CAM-720P_SN0001-video-index0",
+        "current_device": "/dev/video0",
+        "inspected_frame": "artifacts/checkpoints/20261106_160212_camera_check/frame_113.jpg"
       },
       "reported_capture": {
         "width": 640,
@@ -976,7 +979,24 @@
       "motor_commands_sent": 0,
       "saved_samples": 4,
       "plane": "context/floor_plane.json",
-      "evidence": "artifacts/control/2026-11-05-floor-plane-padding.json"
+      "evidence": "artifacts/control/2026-11-05-floor-plane-padding.json",
+      "refit1234_reprojection": {
+        "status": "offline_candidate_saved_not_active",
+        "plane": "artifacts/control/2026-11-06-refit1234-floor/plane.json",
+        "evidence": "artifacts/control/2026-11-06-refit1234-floor/report.json",
+        "max_residual_m": 0.00017525004297026803,
+        "max_leave_one_out_m": 0.000912431799432966,
+        "tests_passed": 12,
+        "physical_plane_verified": false,
+        "padding_m": 0
+      },
+      "selected_refit1234_plane": {
+        "path": "context/floor_plane_refit1234.json",
+        "status": "user_selected_archived_reprojection",
+        "evidence": "artifacts/checkpoints/20261106_floor_reuse_selection.json",
+        "new_capture_cancelled": true,
+        "physical_verification": false
+      }
     },
     "web_controller": {
       "status": "implemented_24_tests_passed_server_stopped",
@@ -1023,11 +1043,59 @@
       "historical_calibration_verified": false
     },
     "availability": {
-      "status": "returned_by_user",
-      "physical_robot_available": false,
-      "source": "User reported robot returned; only simulator remains",
-      "usb_measurements": "deferred_until_robot_reacquired",
-      "last_physical_torque": "Last observed OFF before prior viewer read failure; device is no longer available"
+      "status": "user_reported_follower_only",
+      "physical_robot_available": true,
+      "leader_available": false,
+      "source": "2026-11-06 user reports follower arm only; supersedes prior returned-equipment note",
+      "device_connection_verified": true,
+      "last_physical_torque": "All six OFF readback 2026-11-06; no torque writes"
+    },
+    "independent_validation_guidance": {
+      "status": "implemented_unit_verified_gui_pending",
+      "evidence": "artifacts/control/2026-11-06-validation-guidance/report.json",
+      "source": "src/soarm/control/pose_pairs.py",
+      "documentation": "docs/leader_follower_mujoco.md",
+      "new_hardware_verification": false,
+      "latest_capture_result": {
+        "poses": 4,
+        "offline_passed": true,
+        "evidence": "artifacts/control/20261106_164733_v3_capture_review/report.json",
+        "scope": "Operator visual confirmation; no independent angle metrology or real control validation"
+      }
+    },
+    "web_live_monitor": {
+      "status": "implementation_in_progress_deferred_by_user_server_stopped",
+      "entrypoint": "scripts/follower_monitor.py",
+      "unit_tests_passed": 3,
+      "real_streaming_verified": false
+    },
+    "latest_setup_check": {
+      "evidence": "artifacts/control/20261106_171832_follower_setup_check.json",
+      "calibration_cache_matches": true,
+      "all_torque_off": true,
+      "position_mode": true
+    },
+    "calibration_workflow_decision": "User says calibration sufficient; stop repetitive capture and move to task implementation. Do not expand thresholds or mark physical accuracy verified.",
+    "real_grasp_capture": {
+      "status": "one_reference_saved_and_reviewed",
+      "entrypoint": "scripts/capture_real_grasp.py",
+      "implementation": "src/soarm/recording/capture_real_grasp.py",
+      "output": "artifacts/control/real_grasp_20261106_v1",
+      "evidence": "artifacts/control/real_grasp_20261106_v1/launch.json",
+      "motor_commands_sent": 0,
+      "tests_passed": 3,
+      "captures": 1,
+      "reference": "artifacts/control/real_grasp_20261106_v1/grasp_001.json",
+      "image": "artifacts/control/real_grasp_20261106_v1/grasp_001.jpg",
+      "review": "artifacts/sim_to_real/2026-11-06-real-grasp-review-22mm/report.json",
+      "physical_grasp_success_verified": false
+    },
+    "task_cube_geometry": {
+      "assumed_side_m": 0.022,
+      "source": "2026-11-06 user: assume approximately 22mm",
+      "measured": false,
+      "scope": "Isolated real-condition experiment; legacy 25mm datasets unchanged",
+      "mass_and_friction": "provisional unchanged"
     }
   },
   "collection_boundary": {
@@ -1470,7 +1538,15 @@
     "previous_checkpoint_preserved": "artifacts/checkpoints/20261105_162353_joint4_handoff/previous_session_checkpoint.json",
     "motor_commands_sent_during_joint4_recalibration": 0,
     "robot_motion_authorized_by_this_save_request": false,
-    "followup": "Robot returned after checkpoint: current work is simulation-only; use README and latest handoff equipment note; USB validation deferred"
+    "followup": "2026-11-06 follower only available per user; identify follower USB and wrist camera, then resume independent validation; agent device nodes not visible.",
+    "latest_resume_review": "artifacts/checkpoints/20261106_follower_only_resume.json",
+    "latest_validation_launch": "artifacts/checkpoints/20261106_improved_validation_launch.json",
+    "latest_independent_validation": "artifacts/control/20261106_164733_v3_capture_review/report.json",
+    "process_cleanup": "artifacts/checkpoints/20261106_process_cleanup.json",
+    "process_status": "Validation viewer stopped by user request; follower and camera device ports unoccupied on check",
+    "latest_floor_capture_launch": "artifacts/checkpoints/20261106_new_floor_capture_launch.json",
+    "floor_capture_status": "Viewer exited; new calibration cancelled by user; previous contacts reused",
+    "initial_motion_readiness": "artifacts/control/2026-11-06-initial-motion-readiness.json"
   },
   "front_alignment": {
     "status": "P02_geometry_implemented_analytic_verified_only",
@@ -1561,7 +1637,31 @@
       "hardware_connected": false,
       "motor_commands_sent": 0,
       "documentation": "docs/zero_padding_review_2026-11-05.md"
-    }
+    },
+    "latest_refit1234_preflight": {
+      "status": "approach_descent_close_and_lift_motion_executed_cube_not_lifted",
+      "evidence": "artifacts/sim_to_real/2026-11-06-refit1234-preflight/report.json",
+      "tests_passed": 4,
+      "hardware_connected": false,
+      "motor_commands_sent": 0,
+      "successful_new_episodes": 0,
+      "min_scaled_spatial_sigma": 0.03228586115777315,
+      "max_scaled_spatial_condition": 14.556138842693217,
+      "descent_max_xy_error_m": 0.0012665500416811444,
+      "lift_max_xy_error_m": 0.0009612470179301771,
+      "originals_unchanged": true
+    },
+    "grasp_contact_progress": {
+      "status": "grasp_and_vertical_lift_passed_transport_loss_detected_guarded_stop",
+      "real_reference": "artifacts/control/real_grasp_20261106_v1/grasp_001.json",
+      "cube_side_assumption_mm": 22,
+      "full_task_success": false,
+      "transport_evidence": "artifacts/sim_to_real/2026-11-06-22mm-transport-loss-stop/report.json",
+      "successful_new_episodes": 0,
+      "hardware_commands_sent": 0,
+      "verification_tests_passed": 10
+    },
+    "latest_progress_record": "artifacts/sim_to_real/2026-11-06-progress-summary.json"
   },
   "floor_padding_change": {
     "padding_m": 0.0,

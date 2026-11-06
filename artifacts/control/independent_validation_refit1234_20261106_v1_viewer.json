@@ -1,0 +1,22 @@
+{
+  "created_at": "2026-11-06T15:59:26.399855",
+  "mode": "observe_only",
+  "hardware_connected": false,
+  "hardware_was_connected": false,
+  "hardware_control_verified": false,
+  "pipeline": "leader -> guarded follower command -> post-command follower feedback -> coordinate conversion -> MuJoCo follower display",
+  "control_mode": "relative joint changes from activation anchors",
+  "follower_only": true,
+  "check_only": false,
+  "commands_sent": 0,
+  "post_command_feedback_reads": 0,
+  "frames": 0,
+  "physics_steps": 0,
+  "completed": false,
+  "preflight_passed": true,
+  "mapping_verified": false,
+  "coordinate_interpretation": "approximate_degrees_gripper_100deg",
+  "finger_visualization": "bare_fingers_added_pads_hidden_physics_off",
+  "exit_policy": "Follower retains last goal and torque; leader torque remains disabled if teleoperation was armed",
+  "error": "RuntimeError: FeetechMotorsBus motor check failed on port '/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B14111556-if00':\n\nMissing motor IDs:\n  - 1 (expected model: 777)\n  - 2 (expected model: 777)\n  - 3 (expected model: 777)\n  - 4 (expected model: 777)\n  - 5 (expected model: 777)\n  - 6 (expected model: 777)\n\nFull expected motor list (id: model_number):\n{1: 777, 2: 777, 3: 777, 4: 777, 5: 777, 6: 777}\n\nFull found motor list (id: model_number):\n{}"
+}

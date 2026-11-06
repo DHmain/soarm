@@ -1,0 +1,275 @@
+{
+  "created_at": "2026-11-06T17:32:43.028982",
+  "source": "privileged_simulator_teacher",
+  "command_context": "MUJOCO_GL=egl PYTHONPATH=src python -m soarm.sim_to_real.validate_adapted_scene --start-pose measured --output artifacts/sim_to_real/2026-11-06-22mm-separated-clearance --candidate artifacts/control/2026-11-05-display-mapping-refit1234.json --floor context/floor_plane_refit1234.json --cube-size-mm 22.0 --box-delta 0.1 0.0 --align-table-plane",
+  "implementation_sha256": {
+    "src/soarm/sim_to_real/adapted_teacher.py": "51ce9afa7679e96595ed41c629cec057e220f3349d5bcf7626067c3e8f863d18",
+    "src/soarm/sim_to_real/validate_adapted_scene.py": "78c049f0a2cb59a957da146b766cd9c37f44ce25ce6daee4c30134aa29b57301"
+  },
+  "scope": "Isolated real-condition experiment; no USB, training or live detector",
+  "hardware_connected": false,
+  "motor_commands_sent": 0,
+  "start_pose": "measured",
+  "changes": [
+    "Added pads removed from compiled geometry",
+    "Mount100x100x10mm, table z=-.01 in base frame",
+    "25mm-cube bare grasp reference -10.5mm local X: -12.5mm geometry +2mm side clearance; not real TCP calibration",
+    "Cube support and provisional raised box support shifted with table",
+    "Front height interpreted relative to tabletop; shifted by -10mm",
+    "Actuator target ranges intersect calibrated real ranges; mechanical joint limits unchanged",
+    "Captured-plane clearance loaded from current configuration"
+  ],
+  "unresolved": [
+    "Real camera intrinsics/extrinsics unmeasured",
+    "Historical dataset calibration not stored",
+    "25mm cube and raised box support retained as provisional task geometry",
+    "Bare-finger grasp TCP/contact friction and camera housing/cables not calibrated"
+  ],
+  "successful_trainable_episodes": 0,
+  "configuration": {
+    "artifacts/control/2026-11-05-display-mapping-refit1234.json": "65ed5da1c9a70de1578d4ee507bb44b86a2e809dc18b302876eb45bf8613ad84",
+    "context/floor_plane_refit1234.json": "a8495db3f118c5326deadd991c6d4bfe36329f000e4a9bbd8e0b5dfeb1bbcd2d"
+  },
+  "assumed_cube_side_mm": 22.0,
+  "box_delta_m": [
+    0.1,
+    0.0
+  ],
+  "table_aligned_to_captured_plane": true,
+  "floor_padding_m": 0.0,
+  "geometry": {
+    "table_top_z_m": -0.013900608035202565,
+    "cube_center_z_m": 0.006723896304552865,
+    "box_floor_z_m": 0.029846398991117004,
+    "added_pad_geoms": []
+  },
+  "rendered": true,
+  "cube_finger_contacts": {
+    "approach": {
+      "steps": 2000,
+      "bilateral_cube_contact_steps": 0,
+      "pairs": []
+    },
+    "align": {
+      "steps": 1000,
+      "bilateral_cube_contact_steps": 0,
+      "pairs": []
+    },
+    "descend": {
+      "steps": 3000,
+      "bilateral_cube_contact_steps": 0,
+      "pairs": [
+        "gripper"
+      ]
+    },
+    "close": {
+      "steps": 5000,
+      "bilateral_cube_contact_steps": 2785,
+      "pairs": [
+        "gripper",
+        "moving_jaw_so101_v1"
+      ]
+    },
+    "lift": {
+      "steps": 1500,
+      "bilateral_cube_contact_steps": 1500,
+      "pairs": [
+        "gripper",
+        "moving_jaw_so101_v1"
+      ]
+    }
+  },
+  "outcome": "rejected",
+  "error": "RuntimeError: IK unreachable [0.3        0.09       0.06869338]: residual=[-0.00429751 -0.00148096 -0.00503363  0.01374793  0.00477064  0.00106449\n  0.00020494]",
+  "trace": [
+    {
+      "vertical": false,
+      "max_xy_error_m": 0.0,
+      "phase": "approach",
+      "cube": [
+        0.21939577648062333,
+        7.279211585861456e-05,
+        0.006707499775624431
+      ],
+      "qpos": [
+        -0.0043084981129878725,
+        -0.1561691874766258,
+        0.34144895534429887,
+        1.3862193424184128,
+        8.792944886447552e-11,
+        0.7999975912373348
+      ],
+      "target": [
+        -0.004308498112987879,
+        -0.15652927548495627,
+        0.34111123458659864,
+        1.386214366959946,
+        2.554194668950252e-11,
+        0.8
+      ],
+      "tcp": [
+        0.21940533736243356,
+        6.115431717632232e-05,
+        0.053182579313900705
+      ]
+    },
+    {
+      "vertical": false,
+      "max_xy_error_m": 0.0,
+      "phase": "align",
+      "cube": [
+        0.2193498860585776,
+        7.832063438746912e-05,
+        0.0067053362275980586
+      ],
+      "qpos": [
+        -0.004373179897067441,
+        -0.15696916015586435,
+        0.342308839119822,
+        1.3861590970983093,
+        6.066290579286942e-11,
+        0.7999975912364679
+      ],
+      "target": [
+        -0.004373179897100397,
+        -0.15732891610447194,
+        0.34197112130374785,
+        1.3861541216009694,
+        -1.694946918093935e-12,
+        0.8
+      ],
+      "tcp": [
+        0.21931176010951392,
+        7.242469521159377e-05,
+        0.053182663710343206
+      ]
+    },
+    {
+      "vertical": true,
+      "max_xy_error_m": 0.00023240174900317315,
+      "phase": "descend",
+      "cube": [
+        0.22270275806849318,
+        3.71097921096334e-05,
+        0.006861127830778187
+      ],
+      "qpos": [
+        -0.004373321937869868,
+        -0.0299110577436641,
+        0.560926391689317,
+        1.0404664180794116,
+        2.501948460856292e-08,
+        0.7999975911922629
+      ],
+      "target": [
+        -0.0043731798971350785,
+        -0.030286711736723298,
+        0.5606233150530663,
+        1.0404597234829212,
+        -1.3956016267282836e-12,
+        0.8
+      ],
+      "tcp": [
+        0.21928592585395368,
+        7.233751231063934e-05,
+        0.006894493529231341
+      ]
+    },
+    {
+      "vertical": false,
+      "max_xy_error_m": 0.0,
+      "phase": "close",
+      "cube": [
+        0.22219420740272736,
+        -1.5546946337304658e-05,
+        0.006652633878187391
+      ],
+      "qpos": [
+        -0.0043777119949902936,
+        -0.030542620345442258,
+        0.5604195878158379,
+        1.0404902493866832,
+        1.0642756703883677e-08,
+        0.1742631031504788
+      ],
+      "target": [
+        -0.004373185476893352,
+        -0.03028619396103464,
+        0.5606221819092487,
+        1.0404608772638404,
+        -1.3299011665205668e-07,
+        -0.15000000000000002
+      ],
+      "tcp": [
+        0.2194643779125279,
+        7.391082434835211e-05,
+        0.007052790846177506
+      ]
+    },
+    {
+      "vertical": true,
+      "max_xy_error_m": 0.00023922734729156278,
+      "phase": "lift",
+      "cube": [
+        0.2165474396625752,
+        -0.0007036000960014386,
+        0.038376108916672876
+      ],
+      "qpos": [
+        -0.0043731821793443724,
+        -0.15693528722562608,
+        0.34234026990761707,
+        1.3861577387772495,
+        1.800652274355447e-11,
+        0.07043229894660166
+      ],
+      "target": [
+        -0.004373179897220098,
+        -0.15732891610020427,
+        0.3419711212992469,
+        1.3861541216034525,
+        -2.421431929304934e-12,
+        -0.15
+      ],
+      "tcp": [
+        0.2193042025379026,
+        7.239205598060764e-05,
+        0.05317318842614224
+      ]
+    }
+  ],
+  "sim_time_s": 24.999999999997023,
+  "recorded_diagnostic_frames": 750,
+  "qpos_rad": [
+    -0.0043731821793443724,
+    -0.15693528722562608,
+    0.34234026990761707,
+    1.3861577387772495,
+    1.800652274355447e-11,
+    0.07043229894660166
+  ],
+  "min_sigma": 0.03356588501566611,
+  "max_condition": 14.556138842693217,
+  "originals_unchanged": true,
+  "bare_grasp_plan": {
+    "original_target_m": [
+      0.21939577648062333,
+      7.279211585861456e-05,
+      -0.0007925002243755691
+    ],
+    "planned_target_m": [
+      0.21939577648062333,
+      7.279211585861456e-05,
+      0.006988962487198483
+    ],
+    "predicted_min_jaw_sweep_clearance_m": 0.0024994401865555266,
+    "tracking_budget_m": 0.002,
+    "jaw_sweep_samples": 51,
+    "physical_TCP_calibrated": false
+  },
+  "preserved_source_hashes": {
+    "scenes/cube_box.xml": "01fd14ad474e7b93fa6e256f0e24a75c9281a6b1cdca1278ffbee3d4e7481937",
+    "context/simulation_start_pose.json": "87286de6fe76bda71ff1b1c4d7322ab8cd6212458abf7c0e27c44dc6018a113e",
+    "data/episodes/so101_floor_pilot50_20261104/pilot_manifest.json": "c1c56cc4236f6bebc1277d9b28566fa589587236602fba15c6b424caaa4adcc7"
+  }
+}

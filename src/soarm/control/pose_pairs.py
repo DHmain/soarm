@@ -10,13 +10,16 @@ from ..recording.initial_pose import JOINT_NAMES
 
 
 class PosePairs:
-    def __init__(self, path, metadata):
+    def __init__(self, path, metadata, real_bounds=None):
         self.path = Path(path)
         if self.path.exists():
             raise ValueError(f'Pose-pair output exists; choose a new path: {path}')
         self.document = {'schema_version':2,'source':'operator_visual_pose_pairs',
             'verified':False,'scene_registration_verified':False,'metadata':metadata,
             'paired_joint_samples':[],'hardware_commands_sent':0}
+        self.real_bounds = None if real_bounds is None else np.asarray(real_bounds, float)
+        if self.real_bounds is not None and (self.real_bounds.shape != (6, 2) or not np.isfinite(self.real_bounds).all() or np.any(self.real_bounds[:, 0] > self.real_bounds[:, 1])):
+            raise ValueError("Expected six finite ordered real calibration ranges")
         self.editing = False
         self.selected = 0
         self.status = 'C: freeze stationary real pose; 1..6: joint; F7/F8: virtual -/+0.5deg; ENTER: save; R: cancel'
@@ -76,6 +79,9 @@ class PosePairs:
             violation = self.limit_status(limits)
             if violation:
                 raise ValueError(violation)
+            real_violation = self.real_range_status(self.real)
+            if real_violation:
+                raise ValueError(real_violation)
             validation=self.document['metadata'].get('purpose')=='independent_validation'
             if validation and len(self.reviewed_joints)!=6:
                 raise ValueError('Validation: select each joint 1..6 and press F9 after visual review (6 required)')
@@ -102,10 +108,41 @@ class PosePairs:
             self.editing = False
             self.status = f'Saved {len(self.document["paired_joint_samples"])} pose pairs; move to another pose, then C'
 
-    def panel(self):
-        samples=self.document['paired_joint_samples']
-        count=sum(p.get('selected_joint_name')==JOINT_NAMES[self.selected] for p in samples)
-        return f'Joint {self.selected+1}: {JOINT_NAMES[self.selected]} | joint pairs {count} | total {len(samples)}\n{self.status}'
+    def real_range_status(self, real):
+        if self.real_bounds is None or self.document['metadata'].get('purpose') != 'independent_validation':
+            return ''
+        bad = np.flatnonzero((real < self.real_bounds[:, 0]) | (real > self.real_bounds[:, 1]))
+        return ('Save blocked; outside REAL calibration range: ' + '; '.join(
+            f'{JOINT_NAMES[i]} {real[i]:.2f} [{self.real_bounds[i,0]:.2f}, {self.real_bounds[i,1]:.2f}]'
+            for i in bad)) if len(bad) else ''
+
+    def panel(self, live_real=None):
+        samples = self.document['paired_joint_samples']
+        count = sum(p.get('selected_joint_name') == JOINT_NAMES[self.selected] for p in samples)
+        lines = [f'Joint {self.selected+1}: {JOINT_NAMES[self.selected]} | joint pairs {count} | total {len(samples)}', self.status]
+        if self.document['metadata'].get('purpose') != 'independent_validation':
+            return '\n'.join(lines)
+        current = self.real if self.editing else live_real
+        if current is not None:
+            current = np.asarray(current, float)
+            lines.append('FROZEN real values' if self.editing else 'LIVE real values')
+            if self.real_bounds is not None:
+                for i, name in enumerate(JOINT_NAMES):
+                    lo, hi = self.real_bounds[i]
+                    excess = max(lo-current[i], current[i]-hi, 0.)
+                    lines.append(f'{i+1} {name}: {current[i]:.2f} [{lo:.2f}, {hi:.2f}]' + (f' OUT by {excess:.2f}' if excess else ' OK'))
+            violation = self.real_range_status(current)
+            if violation:
+                lines.append(violation)
+        if samples:
+            span = np.ptp(np.asarray([r['real_pos'] for r in samples]), axis=0)
+            lines.append('SAVED span (need >=5 each; arm deg / gripper units):')
+            lines.extend(f'{name}: {span[i]:.2f}' + (' NEED MORE' if span[i] < 5 else ' OK') for i, name in enumerate(JOINT_NAMES))
+            ready = len(samples) >= 3 and bool(np.all(span >= 5))
+            lines.append('Coverage ready; run offline validator' if ready else 'Coverage incomplete; vary deficient joints and save more poses')
+        else:
+            lines.append('Need >=3 poses and span >=5 for all six joints')
+        return '\n'.join(lines)
 
     def limit_status(self, limits):
         bad = np.flatnonzero((self.sim < limits[:,0]) | (self.sim > limits[:,1]))

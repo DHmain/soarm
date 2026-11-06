@@ -1,0 +1,35 @@
+{
+  "scope": "offline_geometry_only_no_hardware_no_scene_activation",
+  "command": "PYTHONPATH=src python -m soarm.control.reproject_floor --contacts artifacts/control/floor_contact_20261105.json --candidate artifacts/control/2026-11-05-display-mapping-refit1234.json --output-dir artifacts/control/2026-11-06-refit1234-floor",
+  "contacts": 4,
+  "max_residual_m": 0.00017525004297026803,
+  "tilt_deg": 2.6799168877979263,
+  "padding_m": 0.0,
+  "candidate_binding_checked": true,
+  "leave_one_out": [
+    {
+      "held_out_contact": 1,
+      "distance_m": 0.00040753088570081274
+    },
+    {
+      "held_out_contact": 2,
+      "distance_m": -0.00044164100851112713
+    },
+    {
+      "held_out_contact": 3,
+      "distance_m": 0.000912431799432966
+    },
+    {
+      "held_out_contact": 4,
+      "distance_m": -0.0007779142086762718
+    }
+  ],
+  "independent_physical_validation": false,
+  "motor_commands_sent": 0,
+  "active_profiles_modified": false,
+  "limitations": [
+    "Reuses archived operator contacts; not new measurements",
+    "Leave-one-out reuses the same contact set, not independent physical verification",
+    "Lowest-Z modeled surface assumes horizontal contact; mesh and mapping bias remain"
+  ]
+}

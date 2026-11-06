@@ -1,0 +1,234 @@
+{
+  "created_at": "2026-11-06T16:54:40.915223",
+  "source": "privileged_simulator_teacher",
+  "command_context": "MUJOCO_GL=egl PYTHONPATH=src python -m soarm.sim_to_real.validate_adapted_scene --start-pose measured --output artifacts/sim_to_real/2026-11-06-refit1234-preflight --candidate artifacts/control/2026-11-05-display-mapping-refit1234.json --floor context/floor_plane_refit1234.json",
+  "implementation_sha256": {
+    "src/soarm/sim_to_real/adapted_teacher.py": "57799b3aa3493bc853898d5a5ca77751eca3036bb329d2e6c8d2e3520311eba9",
+    "src/soarm/sim_to_real/validate_adapted_scene.py": "32b2e79c789fb47fce4ccbf6b8ff3c60e4615ada89a6024b61e0a8e6d4aacbc2"
+  },
+  "scope": "Isolated real-condition experiment; no USB, training or live detector",
+  "hardware_connected": false,
+  "motor_commands_sent": 0,
+  "start_pose": "measured",
+  "changes": [
+    "Added pads removed from compiled geometry",
+    "Mount100x100x10mm, table z=-.01 in base frame",
+    "25mm-cube bare grasp reference -10.5mm local X: -12.5mm geometry +2mm side clearance; not real TCP calibration",
+    "Cube support and provisional raised box support shifted with table",
+    "Front height interpreted relative to tabletop; shifted by -10mm",
+    "Actuator target ranges intersect calibrated real ranges; mechanical joint limits unchanged",
+    "Captured-plane clearance loaded from current configuration"
+  ],
+  "unresolved": [
+    "Real camera intrinsics/extrinsics unmeasured",
+    "Historical dataset calibration not stored",
+    "25mm cube and raised box support retained as provisional task geometry",
+    "Bare-finger grasp TCP/contact friction and camera housing/cables not calibrated"
+  ],
+  "successful_trainable_episodes": 0,
+  "configuration": {
+    "artifacts/control/2026-11-05-display-mapping-refit1234.json": "65ed5da1c9a70de1578d4ee507bb44b86a2e809dc18b302876eb45bf8613ad84",
+    "context/floor_plane_refit1234.json": "a8495db3f118c5326deadd991c6d4bfe36329f000e4a9bbd8e0b5dfeb1bbcd2d"
+  },
+  "floor_padding_m": 0.0,
+  "geometry": {
+    "table_top_z_m": -0.010000000000000002,
+    "cube_center_z_m": 0.0025000000000000005,
+    "box_floor_z_m": 0.019999999999999997,
+    "added_pad_geoms": []
+  },
+  "rendered": true,
+  "outcome": "rejected",
+  "error": "MotionRejected: Bare-finger cube did not lift; do not continue transfer",
+  "trace": [
+    {
+      "vertical": false,
+      "max_xy_error_m": 0.0,
+      "phase": "approach",
+      "cube": [
+        0.21999999999999584,
+        8.3601292555363315e-16,
+        0.0024880161520011474
+      ],
+      "qpos": [
+        -0.003956793770473216,
+        -0.16338423935133137,
+        0.23966859403610155,
+        1.495218506116203,
+        4.1347544086201035e-09,
+        0.7999975912470817
+      ],
+      "target": [
+        -0.003956793770473222,
+        -0.163744794062612,
+        0.23932743772635423,
+        1.4952135310940051,
+        4.072033979991258e-09,
+        0.8
+      ],
+      "tcp": [
+        0.21992562150016612,
+        -2.9429807955026754e-07,
+        0.06789736224729695
+      ]
+    },
+    {
+      "vertical": false,
+      "max_xy_error_m": 0.0,
+      "phase": "align",
+      "cube": [
+        0.21999999999999584,
+        8.544348562012675e-16,
+        0.002488016152001148
+      ],
+      "qpos": [
+        -0.003956793899520451,
+        -0.16338402647400574,
+        0.23966828584845973,
+        1.4952187535056731,
+        6.116787738270282e-11,
+        0.7999975912474768
+      ],
+      "target": [
+        -0.003956793899527992,
+        -0.16374458125645028,
+        0.23932712955511648,
+        1.4952137785012019,
+        -1.5660749303505815e-12,
+        0.8
+      ],
+      "tcp": [
+        0.21992562238189123,
+        -2.942980322944485e-07,
+        0.06789737213792137
+      ]
+    },
+    {
+      "vertical": true,
+      "max_xy_error_m": 0.0012665500416811444,
+      "phase": "descend",
+      "cube": [
+        0.22391960395720156,
+        -7.204005926136293e-05,
+        0.002487970598906275
+      ],
+      "qpos": [
+        -0.003996249058406232,
+        -0.02693880074127038,
+        0.5530712128552309,
+        1.0407029917786401,
+        4.096325894670276e-05,
+        1.0154521134985737
+      ],
+      "target": [
+        -0.003956793927066056,
+        -0.025634547103135293,
+        0.5547606279869232,
+        1.0416702488570313,
+        -7.092196417480905e-10,
+        0.8
+      ],
+      "tcp": [
+        0.22067280216119423,
+        1.0106186976269063e-05,
+        0.0074342201388470225
+      ]
+    },
+    {
+      "vertical": false,
+      "max_xy_error_m": 0.0,
+      "phase": "close",
+      "cube": [
+        0.22435300257532273,
+        -6.749355744529758e-05,
+        0.0024880161520011335
+      ],
+      "qpos": [
+        -0.00399714016803434,
+        -0.026973231642279293,
+        0.5530300092321709,
+        1.040682599973574,
+        4.182045544329482e-05,
+        1.0150575910723787
+      ],
+      "target": [
+        -0.003956793929934079,
+        -0.025634546639938475,
+        0.5547606273355948,
+        1.0416702493644465,
+        -7.858742581640592e-10,
+        -0.15000000000000002
+      ],
+      "tcp": [
+        0.22068897283633623,
+        1.0338502721911119e-05,
+        0.007444793567939867
+      ]
+    },
+    {
+      "vertical": true,
+      "max_xy_error_m": 0.0009612470179301771,
+      "phase": "lift",
+      "cube": [
+        0.22435300257532273,
+        -6.749355744527409e-05,
+        0.0024880161520011326
+      ],
+      "qpos": [
+        -0.003956793899546292,
+        -0.16338714685609024,
+        0.23966516675134317,
+        1.495215634325263,
+        -4.5590276827213996e-11,
+        -0.14999928480878255
+      ],
+      "target": [
+        -0.003956793899537457,
+        -0.16374458125674377,
+        0.2393271295554574,
+        1.4952137785009998,
+        -1.5110864500638498e-12,
+        -0.15
+      ],
+      "tcp": [
+        0.21992678356865777,
+        -2.897041296415258e-07,
+        0.06789830348815619
+      ]
+    }
+  ],
+  "sim_time_s": 24.999999999997023,
+  "recorded_diagnostic_frames": 750,
+  "qpos_rad": [
+    -0.003956793899546292,
+    -0.16338714685609024,
+    0.23966516675134317,
+    1.495215634325263,
+    -4.5590276827213996e-11,
+    -0.14999928480878255
+  ],
+  "min_sigma": 0.03228586115777315,
+  "max_condition": 14.556138842693217,
+  "originals_unchanged": true,
+  "bare_grasp_plan": {
+    "original_target_m": [
+      0.21999999999999584,
+      8.3601292555363315e-16,
+      -0.005011983847998853
+    ],
+    "planned_target_m": [
+      0.21999999999999584,
+      8.3601292555363315e-16,
+      0.007017492548435315
+    ],
+    "predicted_min_jaw_sweep_clearance_m": 0.002499452405077632,
+    "tracking_budget_m": 0.002,
+    "jaw_sweep_samples": 51,
+    "physical_TCP_calibrated": false
+  },
+  "preserved_source_hashes": {
+    "scenes/cube_box.xml": "01fd14ad474e7b93fa6e256f0e24a75c9281a6b1cdca1278ffbee3d4e7481937",
+    "context/simulation_start_pose.json": "87286de6fe76bda71ff1b1c4d7322ab8cd6212458abf7c0e27c44dc6018a113e",
+    "data/episodes/so101_floor_pilot50_20261104/pilot_manifest.json": "c1c56cc4236f6bebc1277d9b28566fa589587236602fba15c6b424caaa4adcc7"
+  }
+}

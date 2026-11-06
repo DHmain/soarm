@@ -25,3 +25,10 @@
 
 보정값이나 표시 매핑을 바꾸면 바닥 좌표도 재검증한다. 현재 설정은 물리적으로
 검증된 안전 평면이나 연속 경로 보장을 뜻하지 않는다.
+
+
+## 2026-11-06 refit1234 오프라인 재투영
+
+새 실행부는 `PYTHONPATH=src python -m soarm.control.reproject_floor --contacts artifacts/control/floor_contact_20261105.json --candidate artifacts/control/2026-11-05-display-mapping-refit1234.json --output-dir <새 출력 폴더>`다. 보정 해시와 실물 범위를 검사한 뒤 기존 접촉의 실물값을 새 후보로 변환하고 모델 표면점을 다시 계산한다. 출력 폴더가 있으면 거부하며 활성 설정은 변경하지 않는다.
+
+결과: `artifacts/control/2026-11-06-refit1234-floor/plane.json`, 접촉 4개, padding 0mm, 적합 최대 잔차 0.175mm, 기울기 2.680도, 한 점 제외 예측 최대 0.912mm. 기존 접촉 재사용으로 새 독립 실측은 아니며, 활성 교사·웹 프로필은 여전히 기존 평면을 사용한다. 새 물리 접촉 검증과 장면 등록 후 명시적으로 적용해야 한다. 관련 자동 검사 12개 통과.

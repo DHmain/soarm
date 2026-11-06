@@ -1,0 +1,9 @@
+{
+  "mode": "follower_only_read_only",
+  "poses_file": "artifacts/control/independent_validation_refit1234_20261106_v2.json",
+  "report_pending": "artifacts/control/independent_validation_refit1234_20261106_v3_viewer.json",
+  "previous_viewer_completed": true,
+  "previous_commands_sent": 0,
+  "port_ownership_before_launch": "no holders reported by fuser",
+  "date": "2026-11-06"
+}

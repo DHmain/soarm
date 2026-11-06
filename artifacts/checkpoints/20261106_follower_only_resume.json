@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-06",
+  "request": "Identify interruption point; follower arm only; pay attention to wrist camera and my_follower_arm ports",
+  "hardware_availability": "user_reported_follower_only_no_leader",
+  "follower_id": "my_follower_arm",
+  "expected_follower_usb_serial": "5B14111556",
+  "preferred_follower_port": "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B14111556-if00",
+  "historical_follower_port": "/dev/ttyACM1",
+  "wrist_camera_historical_index": 2,
+  "wrist_camera_current_port": "unverified; rediscover before use; do not assume index 2",
+  "device_observation": {
+    "command": "ls -l /dev/serial/by-id /dev/v4l/by-id /dev/ttyACM* /dev/video*",
+    "result": "No matching paths visible in current agent session; host connection not determined"
+  },
+  "resume_point": "refit1234 independent validation; saved samples 0; previous viewer stopped on USB Present_Position sync-read failure",
+  "next_actions": [
+    "Identify follower by USB serial and wrist camera by current device identity/image",
+    "Check port ownership, calibration and current torque before validation",
+    "Collect at least 3 new independent poses using follower-only validation viewer without execute",
+    "Validate mapping; reproject old floor contacts using new candidate before guarded control"
+  ],
+  "motor_commands_sent": 0,
+  "camera_capture_performed": false
+}

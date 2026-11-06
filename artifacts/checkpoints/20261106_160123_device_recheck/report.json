@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-06T16:01:23.110389",
+  "serial_devices": [
+    "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B14111556-if00"
+  ],
+  "video_devices": [
+    "/dev/v4l/by-id/usb-Innomaker_Innomaker-U20CAM-720P_SN0001-video-index0",
+    "/dev/v4l/by-id/usb-Innomaker_Innomaker-U20CAM-720P_SN0001-video-index1"
+  ],
+  "motor_commands_sent": 0,
+  "follower_port": "/dev/ttyACM0",
+  "motor_connection": "passed",
+  "calibration_matches_cache": true,
+  "torque": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "positions": {
+    "shoulder_pan": -1.054945054945055,
+    "shoulder_lift": -103.25274725274726,
+    "elbow_flex": 97.18681318681318,
+    "wrist_flex": 73.31868131868131,
+    "wrist_roll": 9.714285714285714,
+    "gripper": 0.8718980549966466
+  },
+  "camera_frame_read": true,
+  "camera_frame": "artifacts/checkpoints/20261106_160123_device_recheck/camera.jpg",
+  "image_mean": 0.7641417100694444
+}

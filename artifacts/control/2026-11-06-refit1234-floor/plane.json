@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "frame": "robot_base",
+  "source": "operator_contact_model_coordinates",
+  "normal": [
+    -0.04642066980445235,
+    0.005592398623458783,
+    0.9989063251839696
+  ],
+  "offset_m": 0.014471957119898508,
+  "padding_m": 0.0,
+  "equation": "normal dot point_base_m + offset_m = 0; positive above floor",
+  "max_residual_m": 0.00017525004297026803,
+  "tilt_deg": 2.6799168877979263,
+  "contacts": 4,
+  "calibration_sha256": "2651cc7c35ad71507d501b514e2418cdc53b6a5ef65335e51e4ac94e32e80109",
+  "motor_readback_sha256": "41954f5f7302f7f7b84713b57bfb8097fd4e78b50df2447304b797b8088e4bb4",
+  "verified_physical_plane": false,
+  "scope": "Bare-finger surfaces; other robot/environment checks remain required",
+  "limitations": [
+    "Tight fit does not separate mapping bias from actual floor tilt",
+    "Finite mesh/path sampling; not continuous-path or hardware certification"
+  ],
+  "candidate": "artifacts/control/2026-11-05-display-mapping-refit1234.json",
+  "candidate_sha256": "65ed5da1c9a70de1578d4ee507bb44b86a2e809dc18b302876eb45bf8613ad84",
+  "source_file": "artifacts/control/floor_contact_20261105.json",
+  "source_sha256": "14b90eebc53c6a34b3ee40bfd2e22cd7c80413d9d3c501eb8eaefa2b4d83ea73",
+  "status": "offline_reprojected_candidate_not_active_physical_verification_pending"
+}

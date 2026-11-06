@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "scope": "operator_contact_model_coordinates",
+  "verified": false,
+  "metadata": {
+    "candidate": "artifacts/control/2026-11-05-display-mapping-refit1234.json",
+    "calibration_sha256": "2651cc7c35ad71507d501b514e2418cdc53b6a5ef65335e51e4ac94e32e80109",
+    "motor_readback_sha256": "41954f5f7302f7f7b84713b57bfb8097fd4e78b50df2447304b797b8088e4bb4",
+    "frame": "robot_base",
+    "expected_tabletop_z_m": -0.01
+  },
+  "samples": [
+    {
+      "point_base_m": [
+        0.2429057020619893,
+        -0.011013697245451062,
+        -0.0053964965416320315
+      ],
+      "geom_id": 29,
+      "geom_name": "",
+      "body_name": "gripper",
+      "definition": "lowest modeled surface on gripper/moving-jaw bodies, excluding added pads",
+      "captured_at": "2026-11-06T16:51:24.300136",
+      "real_pos": [
+        0.6153846153846154,
+        21.054945054945055,
+        13.934065934065934,
+        66.9010989010989,
+        8.043956043956044,
+        1.7437961099932933
+      ],
+      "sim_rad": [
+        0.05000687722986478,
+        0.35486639483627125,
+        0.08554189783446507,
+        1.171679261948633,
+        0.09432966300664417,
+        -0.17284595091177923
+      ],
+      "diagnostic_warning": "",
+      "contact_confirmed_by": "operator_C_key_not_force_sensor"
+    },
+    {
+      "point_base_m": [
+        0.258577350001872,
+        0.15881403056032106,
+        0.00023306838739292624
+      ],
+      "geom_id": 29,
+      "geom_name": "",
+      "body_name": "gripper",
+      "definition": "lowest modeled surface on gripper/moving-jaw bodies, excluding added pads",
+      "captured_at": "2026-11-06T16:51:35.614791",
+      "real_pos": [
+        -38.417582417582416,
+        59.73626373626374,
+        -52.175824175824175,
+        90.9010989010989,
+        7.868131868131868,
+        1.7437961099932933
+      ],
+      "sim_rad": [
+        -0.6289914599134132,
+        1.0155631572877013,
+        -1.0803290711842928,
+        1.5938491737818106,
+        0.09127413706748799,
+        -0.17284595091177923
+      ],
+      "diagnostic_warning": "OUTSIDE CAPTURE RANGE: wrist_flex",
+      "contact_confirmed_by": "operator_C_key_not_force_sensor"
+    },
+    {
+      "point_base_m": [
+        0.20138715994762027,
+        -0.21707586276551882,
+        -0.0007669693178229409
+      ],
+      "geom_id": 29,
+      "geom_name": "",
+      "body_name": "gripper",
+      "definition": "lowest modeled surface on gripper/moving-jaw bodies, excluding added pads",
+      "captured_at": "2026-11-06T16:51:42.940891",
+      "real_pos": [
+        50.9010989010989,
+        60.175824175824175,
+        -52.527472527472526,
+        90.9010989010989,
+        8.043956043956044,
+        1.7437961099932933
+      ],
+      "sim_rad": [
+        0.9247524827387724,
+        1.0230710750428313,
+        -1.0865305125088607,
+        1.5938491737818106,
+        0.09432966300664417,
+        -0.17284595091177923
+      ],
+      "diagnostic_warning": "OUTSIDE CAPTURE RANGE: wrist_flex",
+      "contact_confirmed_by": "operator_C_key_not_force_sensor"
+    },
+    {
+      "point_base_m": [
+        0.14459275229808605,
+        -0.05644322558286925,
+        -0.009907105991475124
+      ],
+      "geom_id": 29,
+      "geom_name": "",
+      "body_name": "gripper",
+      "definition": "lowest modeled surface on gripper/moving-jaw bodies, excluding added pads",
+      "captured_at": "2026-11-06T16:51:54.692215",
+      "real_pos": [
+        25.494505494505493,
+        -23.34065934065934,
+        67.64835164835165,
+        51.51648351648352,
+        8.043956043956044,
+        1.7437961099932933
+      ],
+      "sim_rad": [
+        0.48279185338199915,
+        -0.40343329843184744,
+        1.032812060162206,
+        0.9010575235940319,
+        0.09432966300664417,
+        -0.17284595091177923
+      ],
+      "diagnostic_warning": "",
+      "contact_confirmed_by": "operator_C_key_not_force_sensor"
+    }
+  ],
+  "limitations": [
+    "Operator must touch bare finger lowest surface to actual tabletop",
+    "Contact not sensor-verified; mesh and mapping errors affect coordinates",
+    "Single point does not determine table tilt or XY/yaw registration"
+  ],
+  "hardware_commands_sent": 0
+}

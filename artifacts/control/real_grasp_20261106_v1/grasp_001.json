@@ -1,0 +1,42 @@
+{
+  "captured_at": "2026-11-06T17:22:32.205941",
+  "joint_names": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll",
+    "gripper"
+  ],
+  "real_pos": [
+    -16.087912087912088,
+    11.032967032967033,
+    27.208791208791208,
+    58.285714285714285,
+    -0.3956043956043956,
+    16.163648558014756
+  ],
+  "torque": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "display_sim_rad": [
+    -0.24055547425036677,
+    0.1836858700193098,
+    0.3196463078369018,
+    1.0201310884700563,
+    -0.05233558207285131,
+    0.14757894962489226
+  ],
+  "range_warning": "",
+  "image": "artifacts/control/real_grasp_20261106_v1/grasp_001.jpg",
+  "feedback_time_unix": 1793953352.1867666,
+  "frame_read_time_unix": 1793953352.1978607,
+  "timestamp_scope": "Host read times; camera exposure timestamp not available",
+  "operator_trigger": "C key",
+  "physical_grasp_success_verified": false
+}

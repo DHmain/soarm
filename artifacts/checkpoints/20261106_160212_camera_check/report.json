@@ -1,0 +1,151 @@
+{
+  "date": "2026-11-06T16:02:12.970375",
+  "devices": [
+    "/dev/v4l/by-id/usb-Innomaker_Innomaker-U20CAM-720P_SN0001-video-index0",
+    "/dev/v4l/by-id/usb-Innomaker_Innomaker-U20CAM-720P_SN0001-video-index1"
+  ],
+  "checks": [
+    {
+      "command": [
+        "v4l2-ctl",
+        "--list-devices"
+      ],
+      "output": "Innomaker-U20CAM-720P  : Innoma (usb-0000:00:14.0-3.4.3):\n\t/dev/video0\n\t/dev/video1\n\t/dev/media0\n\n",
+      "error": ""
+    },
+    {
+      "command": [
+        "v4l2-ctl",
+        "-d",
+        "/dev/video0",
+        "--all"
+      ],
+      "output": "Driver Info:\n\tDriver name      : uvcvideo\n\tCard type        : Innomaker-U20CAM-720P  : Innoma\n\tBus info         : usb-0000:00:14.0-3.4.3\n\tDriver version   : 6.8.12\n\tCapabilities     : 0x84a00001\n\t\tVideo Capture\n\t\tMetadata Capture\n\t\tStreaming\n\t\tExtended Pix Format\n\t\tDevice Capabilities\n\tDevice Caps      : 0x04200001\n\t\tVideo Capture\n\t\tStreaming\n\t\tExtended Pix Format\nMedia Driver Info:\n\tDriver name      : uvcvideo\n\tModel            : Innomaker-U20CAM-720P  : Innoma\n\tSerial           : SN0001\n\tBus info         : usb-0000:00:14.0-3.4.3\n\tMedia version    : 6.8.12\n\tHardware revision: 0x00000100 (256)\n\tDriver version   : 6.8.12\nInterface Info:\n\tID               : 0x03000002\n\tType             : V4L Video\nEntity Info:\n\tID               : 0x00000001 (1)\n\tName             : Innomaker-U20CAM-720P  : Innoma\n\tFunction         : V4L2 I/O\n\tFlags            : default\n\tPad 0x01000007   : 0: Sink\n\t  Link 0x02000010: from remote pad 0x100000a of entity 'Extension 3' (Video Pixel Formatter): Data, Enabled, Immutable\nPriority: 2\nVideo input : 0 (Camera 1: ok)\nFormat Video Capture:\n\tWidth/Height      : 640/480\n\tPixel Format      : 'YUYV' (YUYV 4:2:2)\n\tField             : None\n\tBytes per Line    : 1280\n\tSize Image        : 614400\n\tColorspace        : sRGB\n\tTransfer Function : Rec. 709\n\tYCbCr/HSV Encoding: ITU-R 601\n\tQuantization      : Default (maps to Limited Range)\n\tFlags             : \nCrop Capability Video Capture:\n\tBounds      : Left 0, Top 0, Width 640, Height 480\n\tDefault     : Left 0, Top 0, Width 640, Height 480\n\tPixel Aspect: 1/1\nSelection Video Capture: crop_default, Left 0, Top 0, Width 640, Height 480, Flags: \nSelection Video Capture: crop_bounds, Left 0, Top 0, Width 640, Height 480, Flags: \nStreaming Parameters Video Capture:\n\tCapabilities     : timeperframe\n\tFrames per second: 30.000 (30/1)\n\tRead buffers     : 0\n\nUser Controls\n\n                     brightness 0x00980900 (int)    : min=-64 max=64 step=1 default=0 value=0\n                       contrast 0x00980901 (int)    : min=0 max=64 step=1 default=32 value=32\n                     saturation 0x00980902 (int)    : min=0 max=128 step=1 default=64 value=64\n                            hue 0x00980903 (int)    : min=-40 max=40 step=1 default=0 value=0\n        white_balance_automatic 0x0098090c (bool)   : default=1 value=1\n                          gamma 0x00980910 (int)    : min=72 max=500 step=1 default=100 value=100\n                           gain 0x00980913 (int)    : min=0 max=100 step=1 default=0 value=0\n           power_line_frequency 0x00980918 (menu)   : min=0 max=2 default=1 value=1 (50 Hz)\n\t\t\t\t0: Disabled\n\t\t\t\t1: 50 Hz\n\t\t\t\t2: 60 Hz\n      white_balance_temperature 0x0098091a (int)    : min=2800 max=6500 step=1 default=4600 value=4600 flags=inactive\n                      sharpness 0x0098091b (int)    : min=0 max=6 step=1 default=3 value=3\n         backlight_compensation 0x0098091c (int)    : min=0 max=192 step=1 default=80 value=80\n\nCamera Controls\n\n                  auto_exposure 0x009a0901 (menu)   : min=0 max=3 default=3 value=3 (Aperture Priority Mode)\n\t\t\t\t1: Manual Mode\n\t\t\t\t3: Aperture Priority Mode\n         exposure_time_absolute 0x009a0902 (int)    : min=1 max=5000 step=1 default=156 value=156 flags=inactive\n     exposure_dynamic_framerate 0x009a0903 (bool)   : default=0 value=1\n",
+      "error": ""
+    },
+    {
+      "command": [
+        "v4l2-ctl",
+        "-d",
+        "/dev/video0",
+        "--list-formats-ext"
+      ],
+      "output": "ioctl: VIDIOC_ENUM_FMT\n\tType: Video Capture\n\n\t[0]: 'MJPG' (Motion-JPEG, compressed)\n\t\tSize: Discrete 1280x720\n\t\t\tInterval: Discrete 0.033s (30.000 fps)\n\t\tSize: Discrete 800x600\n\t\t\tInterval: Discrete 0.033s (30.000 fps)\n\t\tSize: Discrete 640x480\n\t\t\tInterval: Discrete 0.033s (30.000 fps)\n\t\tSize: Discrete 320x240\n\t\t\tInterval: Discrete 0.033s (30.000 fps)\n\t[1]: 'YUYV' (YUYV 4:2:2)\n\t\tSize: Discrete 1280x720\n\t\t\tInterval: Discrete 0.100s (10.000 fps)\n\t\tSize: Discrete 800x600\n\t\t\tInterval: Discrete 0.050s (20.000 fps)\n\t\tSize: Discrete 640x480\n\t\t\tInterval: Discrete 0.033s (30.000 fps)\n\t\tSize: Discrete 320x240\n\t\t\tInterval: Discrete 0.033s (30.000 fps)\n",
+      "error": ""
+    }
+  ],
+  "opened": true,
+  "frames": [
+    {
+      "path": "artifacts/checkpoints/20261106_160212_camera_check/frame_1.jpg",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "mean": 252.72999565972222,
+      "max": 255,
+      "std": 4.711329384149806
+    },
+    {
+      "path": "artifacts/checkpoints/20261106_160212_camera_check/frame_30.jpg",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "mean": 237.2492111545139,
+      "max": 255,
+      "std": 39.22381101041399
+    },
+    {
+      "path": "artifacts/checkpoints/20261106_160212_camera_check/frame_90.jpg",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "mean": 182.18249782986112,
+      "max": 242,
+      "std": 57.361235429153396
+    },
+    {
+      "path": "artifacts/checkpoints/20261106_160212_camera_check/frame_107.jpg",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "mean": 167.64365776909722,
+      "max": 228,
+      "std": 54.79289901210045
+    },
+    {
+      "path": "artifacts/checkpoints/20261106_160212_camera_check/frame_108.jpg",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "mean": 167.6538259548611,
+      "max": 228,
+      "std": 54.81228262647814
+    },
+    {
+      "path": "artifacts/checkpoints/20261106_160212_camera_check/frame_109.jpg",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "mean": 167.6130718315972,
+      "max": 224,
+      "std": 54.79367204746299
+    },
+    {
+      "path": "artifacts/checkpoints/20261106_160212_camera_check/frame_110.jpg",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "mean": 172.57830295138888,
+      "max": 230,
+      "std": 53.99210093398719
+    },
+    {
+      "path": "artifacts/checkpoints/20261106_160212_camera_check/frame_111.jpg",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "mean": 172.5436078559028,
+      "max": 234,
+      "std": 54.04667947954458
+    },
+    {
+      "path": "artifacts/checkpoints/20261106_160212_camera_check/frame_112.jpg",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "mean": 172.57435221354166,
+      "max": 230,
+      "std": 54.02762614730472
+    },
+    {
+      "path": "artifacts/checkpoints/20261106_160212_camera_check/frame_113.jpg",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "mean": 170.79184353298612,
+      "max": 228,
+      "std": 53.73590461264939
+    }
+  ],
+  "frames_read": 113
+}

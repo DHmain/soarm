@@ -130,3 +130,12 @@ C와 Enter 사이 실제 팔이 움직이면 저장을 거부한다. 가상 관�
 도구이며, 수집만으로 `sim_to_real_mapping.json`을 검증 완료로 생성하지 않는다.
 
 순차 실기 재생 준비의 최신 초기 정렬은 `context/follower_display_alignment_v3.json`이다. follower 보정값을 동기화하고 재연결 검증한 뒤, 사용자가 초기자세 준비를 확인한 상태에서 최신 수동 조정 가상 초기자세에 대응시켰다. 이전 v1/v2는 과거 좌표·가상 타깃 기준이다. 현재 독립 자세쌍 출력은 `artifacts/control/2026-11-04-sequential-independent-pose-pairs.json`이며 측정·검증은 진행 중이다.
+
+
+## 2026-11-06 독립 검증 수집 안내 개선
+
+`--independent-validation`에서는 표시 후보의 `observed_real_range`를 읽어 실물값과 보정 실측 범위를 표시한다. C로 고정한 동안은 고정값, 그 외에는 현재 피드백값을 표시한다. 범위를 벗어난 실물 자세는 Enter 저장 전에 거부한다. 이는 시뮬 관절 한계 검사와 별도이며 보정 범위를 자동 확장하지 않는다.
+
+저장 샘플의 관절별 최대−최소 변화량을 표시하고, 5 미만인 관절은 `NEED MORE`로 안내한다. 최소 3개와 모든 관절 변화량 5 이상은 수집 범위 조건일 뿐이며, 화면의 준비 안내가 최종 검증 통과나 실물 제어 승인을 의미하지 않는다. 수집 후 `soarm.control.validate_mapping_poses`로 별도 검증한다. 팔 관절값 단위는 도, 그리퍼는 실물 보정 단위다.
+
+검증 근거: `artifacts/control/2026-11-06-validation-guidance/report.json`. 자동 검사만 수행했으며 새 GUI 표시와 실물 저장 차단은 아직 현장 검증하지 않았다.

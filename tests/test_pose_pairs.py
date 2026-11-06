@@ -9,6 +9,32 @@ from soarm.control.teleop_mujoco import preflight
 
 
 class PosePairTests(unittest.TestCase):
+    def test_real_range_blocks_capture_even_with_valid_virtual_limits(self):
+        with tempfile.TemporaryDirectory() as temp:
+            p = PosePairs(Path(temp)/'pairs.json', {'purpose':'independent_validation'},
+                          real_bounds=np.tile([-10., 10.], (6, 1)))
+            h = np.zeros((10, 6)); h[:, 1] = -11.
+            q = np.zeros(6); bounds = np.tile([-2., 2.], (6, 1))
+            p.handle(67, h, q, bounds)
+            for key in range(49, 55):
+                p.handle(key, h, q, bounds); p.handle(298, h, q, bounds)
+            with self.assertRaisesRegex(ValueError, 'REAL calibration range.*shoulder_lift'):
+                p.handle(257, h, q, bounds)
+            self.assertEqual(json.loads(p.path.read_text())['paired_joint_samples'], [])
+            self.assertIn('OUT by 1.00', p.panel(h[-1]))
+
+    def test_saved_span_identifies_stationary_wrist_despite_three_poses(self):
+        with tempfile.TemporaryDirectory() as temp:
+            p = PosePairs(Path(temp)/'pairs.json', {'purpose':'independent_validation'},
+                          real_bounds=np.tile([-100., 100.], (6, 1)))
+            p.document['paired_joint_samples'] = [
+                {'real_pos':[v, v, v, v, 3., v]} for v in (0., 10., 20.)]
+            panel = p.panel(np.zeros(6))
+            self.assertIn('wrist_roll: 0.00 NEED MORE', panel)
+            self.assertIn('Coverage incomplete', panel)
+            p.document['paired_joint_samples'][-1]['real_pos'][4] = 8.
+            self.assertIn('Coverage ready; run offline validator', p.panel(np.zeros(6)))
+
     def test_validation_requires_all_reviews_and_records_unique_ids(self):
         with tempfile.TemporaryDirectory() as temp:
             p=PosePairs(Path(temp)/'pairs.json',{'purpose':'independent_validation'})

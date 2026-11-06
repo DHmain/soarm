@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-06T16:06:10.148860",
+  "command": "python -u scripts/teleop_mujoco.py --follower-only --follower-id my_follower_arm --follower-port /dev/serial/by-id/usb-1a86_USB_Single_Serial_5B14111556-if00 --display-candidate artifacts/control/2026-11-05-display-mapping-refit1234.json --bare-fingers --independent-validation --pose-pairs artifacts/control/independent_validation_refit1234_20261106_v1.json --report artifacts/control/independent_validation_refit1234_20261106_v2_viewer.json",
+  "observed_output": "Follower feedback mirror ready. SPACE arm/pause (--execute only). Close window to stop.",
+  "status": "viewer_running_awaiting_operator_independent_pose_capture",
+  "motor_control_enabled": false,
+  "pose_samples_verified": 0,
+  "final_report_pending": "artifacts/control/independent_validation_refit1234_20261106_v2_viewer.json"
+}
