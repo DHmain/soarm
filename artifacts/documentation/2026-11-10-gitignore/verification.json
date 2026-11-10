@@ -1,0 +1,96 @@
+{
+  "command": "git check-ignore --no-index -v <path>",
+  "checks": [
+    {
+      "path": "src.tar.gz",
+      "ignored": true,
+      "passed": true
+    },
+    {
+      "path": "scripts.tar.gz",
+      "ignored": true,
+      "passed": true
+    },
+    {
+      "path": "data/example/file.parquet",
+      "ignored": true,
+      "passed": true
+    },
+    {
+      "path": ".deps/package/file.py",
+      "ignored": true,
+      "passed": true
+    },
+    {
+      "path": "src/soarm/__pycache__/vision.cpython-312.pyc",
+      "ignored": true,
+      "passed": true
+    },
+    {
+      "path": ".env.local",
+      "ignored": true,
+      "passed": true
+    },
+    {
+      "path": "context/follower_web_poses.json",
+      "ignored": true,
+      "passed": true
+    },
+    {
+      "path": ".cache/test",
+      "ignored": true,
+      "passed": true
+    },
+    {
+      "path": ".tox/test",
+      "ignored": true,
+      "passed": true
+    },
+    {
+      "path": "src/soarm/vision.py",
+      "ignored": false,
+      "passed": true
+    },
+    {
+      "path": "scripts/collect_simulation.sh",
+      "ignored": false,
+      "passed": true
+    },
+    {
+      "path": "context/state.json",
+      "ignored": false,
+      "passed": true
+    },
+    {
+      "path": "context/follower_web_control.json",
+      "ignored": false,
+      "passed": true
+    },
+    {
+      "path": ".env.example",
+      "ignored": false,
+      "passed": true
+    },
+    {
+      "path": ".env.local.example",
+      "ignored": false,
+      "passed": true
+    },
+    {
+      "path": "docs/example.zip",
+      "ignored": false,
+      "passed": true
+    },
+    {
+      "path": "artifacts/documentation/2026-11-10-source-comments/verification.json",
+      "ignored": false,
+      "passed": true
+    },
+    {
+      "path": "artifacts/control/example-report.json",
+      "ignored": false,
+      "passed": true
+    }
+  ],
+  "tracked_files_removed": false
+}

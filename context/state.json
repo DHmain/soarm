@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-06",
+  "updated_at": "2026-11-10",
   "objective": "SO101 simulated pick-and-place -> 1000 successful demonstrations -> LeRobot dataset -> ACT training -> real robot evaluation",
   "current_stage": "22mm_guarded_grasp_lift_verified_transport_slip_detected_and_stopped",
   "constraints": [
@@ -1668,5 +1668,35 @@
     "evidence": "artifacts/control/floor_padding_removed_20261105_152230/change.json",
     "plane_equation_preserved": true,
     "hardware_connected": false
+  },
+  "source_documentation": {
+    "status": "korean_comments_added_static_equivalence_verified",
+    "date": "2026-11-10",
+    "files": 121,
+    "evidence": "artifacts/documentation/2026-11-10-source-comments/verification.json",
+    "full_source_markdown": "artifacts/documentation/2026-11-10-source-comments/all_source_commented.md",
+    "verification": "Python AST/non-comment tokens; shell and JS syntax; comment-stripped markup/CSS identity",
+    "runtime_verified": false,
+    "unresolved": [
+      "Static call name matches do not resolve method receiver identity."
+    ],
+    "next_actions": [
+      "Read source comments alongside existing workflow docs; runtime milestones unchanged."
+    ]
+  },
+  "gitignore_cleanup": {
+    "status": "verified",
+    "date": "2026-11-10",
+    "evidence": "artifacts/documentation/2026-11-10-gitignore/verification.json",
+    "changes": [
+      "Grouped rules with Korean explanations",
+      "Ignored root source archives and additional Python environment/test caches"
+    ],
+    "checks_passed": 18,
+    "tracked_files_removed": false,
+    "unresolved": [],
+    "next_actions": [
+      "Keep generated datasets and weights separately; retain source and verification evidence in Git."
+    ]
   }
 }

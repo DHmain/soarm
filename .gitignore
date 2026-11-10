@@ -1,17 +1,24 @@
-# Source, docs, context calibration, and verification evidence stay versionable.
-# Ignoring a path does not untrack files already committed.
+# 소스·문서·보정 설정·검증 근거는 Git으로 관리합니다.
+# 이미 추적 중인 파일은 아래 규칙을 추가해도 추적 해제되지 않습니다.
 
-# Python environments, dependencies, and caches
+# Python 가상환경·로컬 의존성·캐시
 /.deps/
 /.venv/
 /venv/
+/env/
+/.cache/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.tox/
+.nox/
+.hypothesis/
 .ipynb_checkpoints/
 *.egg-info/
+
+# 빌드·테스트 커버리지 산출물
 /build/
 /dist/
 .coverage
@@ -19,33 +26,45 @@ __pycache__/
 coverage.xml
 htmlcov/
 
-# Generated datasets and model checkpoints (store separately from source)
+# 생성 데이터·학습 가중치: 소스와 별도로 보관합니다.
 /data/
-# Imported LeRobot recordings live at the project root as well as data/.
+# 루트로 가져온 LeRobot 에피소드도 포함합니다.
 /so101_task*/
 /ssafy_task/
 *.pt
 *.pth
 *.ckpt
 *.safetensors
+
+# 학습 실행 디렉터리
 /runs/
 /wandb/
 /mlruns/
 /tensorboard/
 
-# Local runtime caches; retain reports and other verification evidence
+# 로컬 실행 캐시: artifacts/의 보고서·이미지·검증 근거는 유지합니다.
 /artifacts/environment/hf_datasets_cache/
 /artifacts/environment/ultralytics/
 /MUJOCO_LOG.TXT
 
-# Mutable web-controller pose slots (keep calibrated profiles in context/).
+# 웹 조종기의 변경 가능한 자세 슬롯: 보정 프로필은 계속 관리합니다.
 /context/follower_web_poses.json
 /context/follower_web_poses_demo.json
-# Atomic JSON writes can leave a temporary file after interruption.
+# JSON 저장 중 중단되어 남은 임시 파일
 /context/*.json.tmp
 /artifacts/**/*.json.tmp
 
-# Local credentials and machine-specific settings
+# 루트에 만든 소스 백업 압축 파일 (예: src.tar.gz, scripts.tar.gz)
+# docs/ 등 하위 디렉터리의 자료에는 적용하지 않습니다.
+/*.tar
+/*.tar.gz
+/*.tgz
+/*.tar.bz2
+/*.tar.xz
+/*.zip
+/*.7z
+
+# 로컬 인증 정보·장치별 설정: 예제 환경 설정은 관리합니다.
 .env
 .env.*
 !.env.example
@@ -54,7 +73,7 @@ htmlcov/
 /.codex/
 /.agents/
 
-# Editor and operating-system temporary files
+# 편집기·운영체제 임시 파일
 .idea/
 .vscode/
 *.swp

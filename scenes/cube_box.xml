@@ -1,23 +1,41 @@
+<!-- 장면 입력: MuJoCo가 이 XML을 읽어 모델을 만듭니다. pos/size 단위는 m이며 box size는 반길이입니다. -->
 <mujoco model="so101_cube_into_box">
+  <!-- 모델 재사용: 원본 로봇 XML을 읽습니다. 원본 파일 자체는 수정하지 않습니다. -->
   <include file="../SO-ARM100/Simulation/SO101/so101_new_calib.xml"/>
+  <!-- 에셋 경로: 원본 로봇의 메시 파일을 찾을 기준 디렉터리입니다. -->
   <compiler meshdir="../SO-ARM100/Simulation/SO101/assets"/>
+  <!-- 물리 시간 설정: timestep은 한 번의 시뮬레이션 적분에 사용하는 초 단위 간격입니다. -->
   <option timestep="0.002"/>
+  <!-- 영상 출력 크기: 오프스크린 렌더러가 사용할 버퍼의 가로·세로 픽셀 수입니다. -->
   <visual><global offwidth="640" offheight="480"/></visual>
   <worldbody>
+    <!-- 조명 입력: 위치 pos와 방향 dir을 영상 렌더링에 전달합니다. -->
     <light pos="0 -0.3 1" dir="0 0 -1"/>
     <!-- Table top is z=0, matching the unmodified robot mounting origin. -->
+    <!-- 형상/접촉/색상 설정: 부모 좌표계의 pos와 반크기 size로 공간을 차지하며 렌더링·물리 접촉에 사용됩니다. -->
     <geom name="table" type="box" pos="0 -0.1 -0.025" size="0.4 0.4 0.025" rgba="0.45 0.42 0.38 1"/>
+    <!-- 카메라 입력: pos는 위치, xyaxes는 카메라 로컬 X/Y 축 방향이며 영상 관측 생성에 사용됩니다. -->
     <camera name="front" pos="0.42 -0.35 0.42" xyaxes="0.8877545314489294 0.4603171644550005 -0.0 -0.2923016917307632 0.5637246911950432 0.7725116138598739" fovy="48"/>
+    <!-- 형상/접촉/색상 설정: 부모 좌표계의 pos와 반크기 size로 공간을 차지하며 렌더링·물리 접촉에 사용됩니다. -->
     <geom name="pick_riser" type="box" pos="0.22 0 0.015" size="0.018 0.018 0.015" rgba="0.3 0.3 0.3 1"/>
+    <!-- 형상/접촉/색상 설정: 부모 좌표계의 pos와 반크기 size로 공간을 차지하며 렌더링·물리 접촉에 사용됩니다. -->
     <geom name="place_riser" type="box" pos="0.22 0.09 0.015" size="0.035 0.035 0.015" rgba="0.1 0.3 0.8 1"/>
+    <!-- 객체 좌표계: name으로 제어·평가 코드가 찾으며 pos는 부모 좌표계 기준 위치입니다. -->
     <body name="box" pos="0.22 0.09 0.03">
+      <!-- 형상/접촉/색상 설정: 부모 좌표계의 pos와 반크기 size로 공간을 차지하며 렌더링·물리 접촉에 사용됩니다. -->
       <geom name="box_left" type="box" pos="-0.04 0 0.009" size="0.003 0.04 0.009" rgba="0.1 0.3 0.8 1"/>
+      <!-- 형상/접촉/색상 설정: 부모 좌표계의 pos와 반크기 size로 공간을 차지하며 렌더링·물리 접촉에 사용됩니다. -->
       <geom name="box_right" type="box" pos="0.04 0 0.009" size="0.003 0.04 0.009" rgba="0.1 0.3 0.8 1"/>
+      <!-- 형상/접촉/색상 설정: 부모 좌표계의 pos와 반크기 size로 공간을 차지하며 렌더링·물리 접촉에 사용됩니다. -->
       <geom name="box_back" type="box" pos="0 0.04 0.009" size="0.04 0.003 0.009" rgba="0.1 0.3 0.8 1"/>
+      <!-- 형상/접촉/색상 설정: 부모 좌표계의 pos와 반크기 size로 공간을 차지하며 렌더링·물리 접촉에 사용됩니다. -->
       <geom name="box_front" type="box" pos="0 -0.04 0.009" size="0.04 0.003 0.009" rgba="0.1 0.3 0.8 1"/>
     </body>
+    <!-- 객체 좌표계: name으로 제어·평가 코드가 찾으며 pos는 부모 좌표계 기준 위치입니다. -->
     <body name="cube" pos="0.22 0 0.0425">
+      <!-- 자유 물체 운동: 큐브의 위치 3축과 회전 3축을 물리 엔진이 갱신할 수 있게 합니다. -->
       <freejoint name="cube_free"/>
+      <!-- 형상/접촉/색상 설정: 부모 좌표계의 pos와 반크기 size로 공간을 차지하며 렌더링·물리 접촉에 사용됩니다. -->
       <geom name="cube" type="box" size="0.0125 0.0125 0.0125" mass="0.025" friction="3 0.02 0.002" priority="1" solref="0.004 1" solimp="0.99 0.999 0.001" condim="4" rgba="0.85 0.15 0.08 1"/>
     </body>
   </worldbody>

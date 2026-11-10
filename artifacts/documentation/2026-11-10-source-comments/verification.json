@@ -1,0 +1,627 @@
+{
+  "date": "2026-11-10",
+  "scope": [
+    "src/",
+    "scripts/",
+    "tests/",
+    "scenes/"
+  ],
+  "excluded": [
+    "SO-ARM100/ (protected upstream)",
+    "archives, generated data, weights, artifacts"
+  ],
+  "files": 121,
+  "added_lines": 7952,
+  "checks": [
+    {
+      "path": "scenes/cube_box.xml",
+      "verification": "Comment-stripped markup identical; XML parsed",
+      "added_lines": 18
+    },
+    {
+      "path": "scenes/pick_place.xml",
+      "verification": "Comment-stripped markup identical; XML parsed",
+      "added_lines": 14
+    },
+    {
+      "path": "scripts/capture_real_grasp.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 6
+    },
+    {
+      "path": "scripts/check_control_headless.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 37
+    },
+    {
+      "path": "scripts/check_training_environment.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 38
+    },
+    {
+      "path": "scripts/collect_pilot_sim.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 8
+    },
+    {
+      "path": "scripts/collect_reference_sim.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 9
+    },
+    {
+      "path": "scripts/collect_simulation.sh",
+      "verification": "Non-comment shell lines identical; bash -n passed",
+      "added_lines": 18
+    },
+    {
+      "path": "scripts/control_robot.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 36
+    },
+    {
+      "path": "scripts/follower_monitor.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 6
+    },
+    {
+      "path": "scripts/follower_web.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 6
+    },
+    {
+      "path": "scripts/generate_motion.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 6
+    },
+    {
+      "path": "scripts/inspect_robot.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 12
+    },
+    {
+      "path": "scripts/install_yolo_runtime.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 18
+    },
+    {
+      "path": "scripts/preflight_pick_place.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 44
+    },
+    {
+      "path": "scripts/prepare_detection_data.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 5
+    },
+    {
+      "path": "scripts/preview_scene.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 19
+    },
+    {
+      "path": "scripts/replay_real_in_sim.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 7
+    },
+    {
+      "path": "scripts/replay_sim_on_real.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 6
+    },
+    {
+      "path": "scripts/setup_training_environment.sh",
+      "verification": "Non-comment shell lines identical; bash -n passed",
+      "added_lines": 11
+    },
+    {
+      "path": "scripts/show_initial_pose.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 6
+    },
+    {
+      "path": "scripts/teleop_mujoco.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 6
+    },
+    {
+      "path": "scripts/train_simulation.sh",
+      "verification": "Non-comment shell lines identical; bash -n passed",
+      "added_lines": 15
+    },
+    {
+      "path": "scripts/train_yolo_sim.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 5
+    },
+    {
+      "path": "scripts/validate_detection_data.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 5
+    },
+    {
+      "path": "src/soarm/__init__.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 2
+    },
+    {
+      "path": "src/soarm/box_task.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 70
+    },
+    {
+      "path": "src/soarm/control/__init__.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 2
+    },
+    {
+      "path": "src/soarm/control/audit_display_mapping.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 107
+    },
+    {
+      "path": "src/soarm/control/check_current_pose.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 80
+    },
+    {
+      "path": "src/soarm/control/check_mechanics.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 38
+    },
+    {
+      "path": "src/soarm/control/control_mapping_draft.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 38
+    },
+    {
+      "path": "src/soarm/control/display_alignment.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 58
+    },
+    {
+      "path": "src/soarm/control/fit_display_mapping.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 144
+    },
+    {
+      "path": "src/soarm/control/floor_clearance.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 60
+    },
+    {
+      "path": "src/soarm/control/floor_probe.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 69
+    },
+    {
+      "path": "src/soarm/control/initial_transition.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 62
+    },
+    {
+      "path": "src/soarm/control/live_monitor.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 127
+    },
+    {
+      "path": "src/soarm/control/monitor_server.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 70
+    },
+    {
+      "path": "src/soarm/control/pose_pairs.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 152
+    },
+    {
+      "path": "src/soarm/control/preview_slow_motion.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 60
+    },
+    {
+      "path": "src/soarm/control/refit_whole_pose.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 40
+    },
+    {
+      "path": "src/soarm/control/replay_hardware.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 348
+    },
+    {
+      "path": "src/soarm/control/reproject_floor.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 57
+    },
+    {
+      "path": "src/soarm/control/short_motor_test.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 103
+    },
+    {
+      "path": "src/soarm/control/teleop_mujoco.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 344
+    },
+    {
+      "path": "src/soarm/control/validate_mapping_poses.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 64
+    },
+    {
+      "path": "src/soarm/control/validate_vision.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 82
+    },
+    {
+      "path": "src/soarm/control/vision_expert.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 102
+    },
+    {
+      "path": "src/soarm/control/web/app.js",
+      "verification": "Non-comment JavaScript lines identical; node unavailable",
+      "added_lines": 25
+    },
+    {
+      "path": "src/soarm/control/web/index.html",
+      "verification": "Comment-stripped markup identical",
+      "added_lines": 10
+    },
+    {
+      "path": "src/soarm/control/web/monitor.css",
+      "verification": "Comment-stripped CSS identical",
+      "added_lines": 4
+    },
+    {
+      "path": "src/soarm/control/web/monitor.html",
+      "verification": "Comment-stripped markup identical",
+      "added_lines": 5
+    },
+    {
+      "path": "src/soarm/control/web/monitor.js",
+      "verification": "Non-comment JavaScript lines identical; node unavailable",
+      "added_lines": 29
+    },
+    {
+      "path": "src/soarm/control/web/styles.css",
+      "verification": "Comment-stripped CSS identical",
+      "added_lines": 4
+    },
+    {
+      "path": "src/soarm/control/web_controller.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 289
+    },
+    {
+      "path": "src/soarm/control/web_server.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 66
+    },
+    {
+      "path": "src/soarm/perception/__init__.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 2
+    },
+    {
+      "path": "src/soarm/perception/detector.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 22
+    },
+    {
+      "path": "src/soarm/perception/estimate_scene.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 43
+    },
+    {
+      "path": "src/soarm/perception/front_keypoints.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 29
+    },
+    {
+      "path": "src/soarm/perception/geometry.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 305
+    },
+    {
+      "path": "src/soarm/perception/observer.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 34
+    },
+    {
+      "path": "src/soarm/perception/planar_alignment.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 63
+    },
+    {
+      "path": "src/soarm/perception/validate_positions.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 207
+    },
+    {
+      "path": "src/soarm/pick_place.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 242
+    },
+    {
+      "path": "src/soarm/progress.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 52
+    },
+    {
+      "path": "src/soarm/recording/__init__.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 2
+    },
+    {
+      "path": "src/soarm/recording/camera_mount.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 18
+    },
+    {
+      "path": "src/soarm/recording/capture_real_grasp.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 86
+    },
+    {
+      "path": "src/soarm/recording/check_api.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 38
+    },
+    {
+      "path": "src/soarm/recording/collect.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 78
+    },
+    {
+      "path": "src/soarm/recording/collect_pilot.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 86
+    },
+    {
+      "path": "src/soarm/recording/collect_reference.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 89
+    },
+    {
+      "path": "src/soarm/recording/episode.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 68
+    },
+    {
+      "path": "src/soarm/recording/generate_motion.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 216
+    },
+    {
+      "path": "src/soarm/recording/initial_pose.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 32
+    },
+    {
+      "path": "src/soarm/recording/initial_pose_viewer.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 83
+    },
+    {
+      "path": "src/soarm/recording/reference_episode.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 183
+    },
+    {
+      "path": "src/soarm/recording/replay_real.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 138
+    },
+    {
+      "path": "src/soarm/recording/validate_dataset.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 84
+    },
+    {
+      "path": "src/soarm/sim_to_real/__init__.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 2
+    },
+    {
+      "path": "src/soarm/sim_to_real/adapted_teacher.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 178
+    },
+    {
+      "path": "src/soarm/sim_to_real/reference_audit.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 165
+    },
+    {
+      "path": "src/soarm/sim_to_real/review_grasp_reference.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 40
+    },
+    {
+      "path": "src/soarm/sim_to_real/review_workspace.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 75
+    },
+    {
+      "path": "src/soarm/sim_to_real/validate_adapted_scene.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 115
+    },
+    {
+      "path": "src/soarm/training/__init__.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 2
+    },
+    {
+      "path": "src/soarm/training/common.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 19
+    },
+    {
+      "path": "src/soarm/training/evaluate_yolo.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 36
+    },
+    {
+      "path": "src/soarm/training/prepare_detection.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 91
+    },
+    {
+      "path": "src/soarm/training/train_act.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 149
+    },
+    {
+      "path": "src/soarm/training/train_yolo.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 75
+    },
+    {
+      "path": "src/soarm/training/validate_detection.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 49
+    },
+    {
+      "path": "src/soarm/vision.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 96
+    },
+    {
+      "path": "tests/test_affine_control_mapping.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 95
+    },
+    {
+      "path": "tests/test_box_cameras.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 23
+    },
+    {
+      "path": "tests/test_capture_real_grasp.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 20
+    },
+    {
+      "path": "tests/test_contact_diagnostics.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 20
+    },
+    {
+      "path": "tests/test_display_alignment.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 35
+    },
+    {
+      "path": "tests/test_fit_display_mapping.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 86
+    },
+    {
+      "path": "tests/test_floor_clearance.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 58
+    },
+    {
+      "path": "tests/test_floor_probe.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 34
+    },
+    {
+      "path": "tests/test_front_keypoints.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 54
+    },
+    {
+      "path": "tests/test_hardware_replay.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 90
+    },
+    {
+      "path": "tests/test_live_monitor.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 88
+    },
+    {
+      "path": "tests/test_motion_guards.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 36
+    },
+    {
+      "path": "tests/test_perception_geometry.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 79
+    },
+    {
+      "path": "tests/test_planar_alignment.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 68
+    },
+    {
+      "path": "tests/test_pose_pairs.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 87
+    },
+    {
+      "path": "tests/test_real_animation.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 35
+    },
+    {
+      "path": "tests/test_real_condition_scene.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 76
+    },
+    {
+      "path": "tests/test_reference_recording.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 88
+    },
+    {
+      "path": "tests/test_reproject_floor.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 32
+    },
+    {
+      "path": "tests/test_short_motor_test.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 20
+    },
+    {
+      "path": "tests/test_teleop_mujoco.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 28
+    },
+    {
+      "path": "tests/test_teleop_pipeline.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 172
+    },
+    {
+      "path": "tests/test_training_contract.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 38
+    },
+    {
+      "path": "tests/test_vision_recording.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 58
+    },
+    {
+      "path": "tests/test_web_controller.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 123
+    },
+    {
+      "path": "tests/test_web_http.py",
+      "verification": "Python AST and non-comment tokens identical",
+      "added_lines": 45
+    }
+  ],
+  "runtime_behavior_tested": false,
+  "limitations": [
+    "Call sites are static simple-name matches, not resolved object dispatch.",
+    "No GUI, CUDA, training or physical motion was executed."
+  ]
+}
