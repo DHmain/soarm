@@ -1,0 +1,54 @@
+{
+  "created_at": "2026-11-11T08:48:01.155075+00:00",
+  "command_context": "python scripts/check_real_collection.py --output <report.json>",
+  "python": "/home/ssafy/miniforge3/envs/lerobot/bin/python",
+  "scope": "Device enumeration and cached calibration inventory only",
+  "devices": {},
+  "packages": {
+    "lerobot": "/home/ssafy/lerobot/src/lerobot/__init__.py",
+    "pyrealsense2": "/home/ssafy/miniforge3/envs/lerobot/lib/python3.12/site-packages/pyrealsense2/__init__.py",
+    "cv2": "/home/ssafy/miniforge3/envs/lerobot/lib/python3.12/site-packages/cv2/__init__.py",
+    "serial": "/home/ssafy/miniforge3/envs/lerobot/lib/python3.12/site-packages/serial/__init__.py"
+  },
+  "realsense": {
+    "devices": [],
+    "error": "RuntimeError: could not initialize udev monitor"
+  },
+  "cached_calibration": [
+    {
+      "path": "/home/ssafy/.cache/huggingface/lerobot/calibration/robots/so_follower/my_follower_ar.json",
+      "sha256": "22b731e303c4d7cce8c4d8647cdef1a2d121c9d3f339f9dc66d9905ea2d66892",
+      "current_device_match_verified": false
+    },
+    {
+      "path": "/home/ssafy/.cache/huggingface/lerobot/calibration/robots/so_follower/my_follower_arm.json",
+      "sha256": "2651cc7c35ad71507d501b514e2418cdc53b6a5ef65335e51e4ac94e32e80109",
+      "current_device_match_verified": false
+    },
+    {
+      "path": "/home/ssafy/.cache/huggingface/lerobot/calibration/teleoperators/so_leader/my_leader_arm.json",
+      "sha256": "6e112dffb8edb206e80a2896308b096f5e6ccc95a2d8477a1ab66f2e3bef3ed3",
+      "current_device_match_verified": false
+    }
+  ],
+  "expected_configuration": {
+    "leader": "SO101",
+    "follower": "SO101",
+    "front": "RGB camera",
+    "wrist": "existing RGB camera",
+    "rgbd": "RealSense D435i (separate third camera)"
+  },
+  "collection_ready": false,
+  "remaining_gates": [
+    "Identify distinct leader/follower ports and per-unit calibration",
+    "Verify D435i RGB/depth capture, alignment, depth scale and intrinsics",
+    "Identify distinct front/wrist RGB cameras and verify both captures",
+    "Register all three cameras, TCP and work surface",
+    "Verify guarded teleoperation and transmitted-action semantics",
+    "Verify synchronized RGB/depth/state/action storage and episode readback"
+  ],
+  "motor_ports_opened": false,
+  "motor_commands_sent": 0,
+  "camera_streams_started": false,
+  "new_episodes": 0
+}

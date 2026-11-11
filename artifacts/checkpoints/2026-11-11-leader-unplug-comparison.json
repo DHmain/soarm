@@ -1,0 +1,10 @@
+{
+  "before": "artifacts/checkpoints/2026-11-11-three-camera-preflight-host.json",
+  "after": "artifacts/checkpoints/2026-11-11-leader-unplugged-preflight.json",
+  "removed_serial_devices": {
+    "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B14111556-if00": "/dev/ttyACM1",
+    "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B14111663-if00": "/dev/ttyACM0"
+  },
+  "conclusion": "Both serial adapters disappeared; leader identity remains ambiguous. Reconnect only leader USB and enumerate again.",
+  "motor_commands_sent": 0
+}

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-10",
-  "objective": "SO101 simulated pick-and-place -> 1000 successful demonstrations -> LeRobot dataset -> ACT training -> real robot evaluation",
-  "current_stage": "22mm_guarded_grasp_lift_verified_transport_slip_detected_and_stopped",
+  "updated_at": "2026-11-11",
+  "objective": "Real SO101 leader-follower training demonstrations -> real-to-sim adaptation -> large-scale validated simulated episodes -> ACT/model training and simulation evaluation -> guarded sim-to-real evaluation",
+  "current_stage": "real_collection_three_camera_capture_verified_arm_identification_pending",
   "constraints": [
     "Never modify, move, or generate files inside SO-ARM100/",
     "Reuse existing lerobot environment; do not reinstall based only on decord pip-check warning",
@@ -131,10 +131,16 @@
   ],
   "next_actions": [
     {
-      "action": "Improve jaw retention through lateral transfer; retain all motion guards and current floor configuration."
+      "action": "Reconnect only leader USB, compare serial inventory and identify leader by stable USB serial; both adapters disappeared on unplug. Identify follower separately, then check per-unit calibration before motion."
     },
     {
-      "action": "Repeat guarded isolated task through place/release/return and validate recordings before collecting demonstrations."
+      "action": "Validate synchronized real observation and transmitted-action recording with one pilot episode, then collect successful training demonstrations."
+    },
+    {
+      "action": "Use real data to adapt and validate simulator motion, contact, cameras and timing; resolve transport slip before large-scale synthetic collection."
+    },
+    {
+      "action": "Generate validated simulated episodes, train ACT/model, evaluate held-out simulation rollouts, then perform guarded real evaluation."
     }
   ],
   "initial_experiment_plan": {
@@ -1526,6 +1532,13 @@
       "tracked_files_matching_ignore_rules": [],
       "data_files_deleted": 0,
       "tracked_files_removed": 0
+    },
+    "latest_real_sim_real_handoff": {
+      "date": "2026-11-11",
+      "master_plan": "docs/master_plan_real_sim_real.md",
+      "session_notes": "docs/session_2026-11-11.md",
+      "entry_point": "RESUME.md",
+      "scope": "Documentation and saved execution evidence; no new runtime verification"
     }
   },
   "session_checkpoint": {
@@ -1698,5 +1711,81 @@
     "next_actions": [
       "Keep generated datasets and weights separately; retain source and verification evidence in Git."
     ]
+  },
+  "real_to_sim_to_real": {
+    "status": "real_collection_preparation_in_progress",
+    "evidence": "artifacts/checkpoints/2026-11-11-real-sim-real-direction.json",
+    "stages": [
+      {
+        "id": "R2S01",
+        "name": "leader_follower_real_training_data_collection",
+        "status": "in_progress"
+      },
+      {
+        "id": "R2S02",
+        "name": "real_data_driven_simulator_adaptation_and_validation",
+        "status": "planned"
+      },
+      {
+        "id": "R2S03",
+        "name": "validated_large_scale_simulated_episode_generation",
+        "status": "planned"
+      },
+      {
+        "id": "R2S04",
+        "name": "model_training_and_held_out_simulation_policy_evaluation",
+        "status": "planned"
+      },
+      {
+        "id": "R2S05",
+        "name": "guarded_real_policy_evaluation_and_iteration",
+        "status": "planned"
+      }
+    ],
+    "configuration_user_reported": {
+      "robot_family": "SO101, same structure as prior experiments",
+      "leader": "included in collection design",
+      "front": "Separate RGB camera",
+      "wrist": "Existing wrist RGB camera",
+      "current_device_identity_and_calibration": "not reverified",
+      "rgbd": "Separate Intel RealSense D435i; SDK serial 243522072440",
+      "camera_count": 3
+    },
+    "prior_simulation_checkpoint": "22mm grasp and vertical lift verified; transport slip caused guarded stop; full adapted task not successful",
+    "unresolved": [
+      "Current leader/follower device identities and per-unit calibration",
+      "Installed camera/TCP/work-surface calibration and real recording contract",
+      "Simulator lateral-transfer grip loss",
+      "Real and simulated policy rollout performance"
+    ],
+    "collection_preflight": {
+      "status": "both_serial_adapters_disappeared_waiting_leader_only_reconnect",
+      "evidence": "artifacts/checkpoints/2026-11-11-three-camera-preflight-host.json",
+      "sandbox_evidence": "artifacts/checkpoints/2026-11-11-real-collection-preflight.json",
+      "entrypoint": "scripts/check_real_collection.py",
+      "verification": "Two serial adapters enumerated. D435i aligned RGB/depth plus two RGB snapshots captured; visual inspection suggests video0 front, video2 wrist. Synchronization, accuracy, extrinsics and arm identities unverified.",
+      "motor_commands_sent": 0,
+      "collection_ready": false,
+      "next_action": "Both serial adapters disappeared; leader identity remains ambiguous. Reconnect only leader USB and enumerate again.",
+      "camera_evidence": "artifacts/checkpoints/2026-11-11-three-camera-capture/report.json",
+      "latest_identity_check": "artifacts/checkpoints/2026-11-11-leader-unplug-comparison.json"
+    },
+    "camera_capture": {
+      "status": "single_capture_verified_not_synchronized_recording",
+      "evidence": "artifacts/checkpoints/2026-11-11-three-camera-capture/report.json",
+      "front_candidate": "/dev/video0",
+      "wrist_candidate": "/dev/video2",
+      "rgbd_sdk_serial": "243522072440",
+      "depth_valid_fraction": 0.7786360677083334,
+      "visual_observation": "Green cube and perforated basket visible. Historical red-cube/blue-box perception priors do not match current scene.",
+      "unresolved": [
+        "Confirm camera roles",
+        "Camera extrinsics and depth accuracy",
+        "Cross-camera/state/action timestamps",
+        "Adapt detector and geometry priors to actual cube and basket"
+      ]
+    },
+    "master_plan": "docs/master_plan_real_sim_real.md",
+    "latest_session_notes": "docs/session_2026-11-11.md"
   }
 }

@@ -1,0 +1,53 @@
+{
+  "created_at": "2026-11-11T08:48:41.082554+00:00",
+  "scope": "Individual camera snapshots; synchronization and extrinsics unverified",
+  "serial": "243522072440",
+  "rgb_nodes": {
+    "/dev/video0": {
+      "capture_passed": true,
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "role": "unassigned_front_or_wrist"
+    },
+    "/dev/video2": {
+      "capture_passed": true,
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "role": "unassigned_front_or_wrist"
+    }
+  },
+  "motor_commands_sent": 0,
+  "rgbd": {
+    "capture_passed": true,
+    "depth_scale_m": 0.0010000000474974513,
+    "depth_valid_fraction": 0.7786360677083334,
+    "aligned_to": "color",
+    "intrinsics": {
+      "width": 640,
+      "height": 480,
+      "fx": 607.4894409179688,
+      "fy": 607.484130859375,
+      "ppx": 311.5431213378906,
+      "ppy": 247.526611328125,
+      "coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "distortion_model": "distortion.inverse_brown_conrady",
+    "color_timestamp_ms": 1794386922685.7683,
+    "depth_timestamp_ms": 1794386922685.7512,
+    "color_timestamp_domain": "timestamp_domain.global_time",
+    "depth_timestamp_domain": "timestamp_domain.global_time"
+  },
+  "collection_ready": false
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-05",
+  "updated_at": "2026-11-11",
   "document": "docs/vision_training_workflow.md",
   "status": "V05_V06_implemented_waiting_host_gpu_execution",
   "active_phase": "V05",
@@ -304,5 +304,27 @@
     "dataset": "data/episodes/so101_floor_pilot50_20261104/dataset",
     "evidence": "artifacts/control/2026-11-04-pilot50-complete.json",
     "scope": "Privileged teacher, floor cube and box X=.32 m, dual 640x480 AV1 at 30 Hz; distinct from paused live-vision V05/V06 acceptance"
+  },
+  "project_direction": {
+    "status": "user_confirmed",
+    "evidence": "artifacts/checkpoints/2026-11-11-real-sim-real-direction.json",
+    "sequence": [
+      "R2S01: leader_follower_real_training_data_collection",
+      "R2S02: real_data_driven_simulator_adaptation_and_validation",
+      "R2S03: validated_large_scale_simulated_episode_generation",
+      "R2S04: model_training_and_held_out_simulation_policy_evaluation",
+      "R2S05: guarded_real_policy_evaluation_and_iteration"
+    ],
+    "immediate_priority": "Prepare and validate real leader-follower training episode collection",
+    "legacy_phase_scope": "V01-V10 historical verification scopes remain unchanged; this direction record does not complete any phase.",
+    "real_collection_preflight": "artifacts/checkpoints/2026-11-11-three-camera-capture/report.json",
+    "camera_configuration": {
+      "front": "RGB",
+      "wrist": "RGB",
+      "rgbd": "Separate D435i RGB-D",
+      "camera_count": 3
+    },
+    "master_plan": "docs/master_plan_real_sim_real.md",
+    "latest_session_notes": "docs/session_2026-11-11.md"
   }
 }

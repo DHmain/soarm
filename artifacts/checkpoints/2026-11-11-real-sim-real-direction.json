@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-11",
+  "scope": "User-confirmed project direction; planning only, no hardware commands or collection/training execution",
+  "source": "User conversation: real training data collection -> simulator adaptation -> large-scale simulated episodes -> model training -> real deployment",
+  "stages": [
+    {
+      "id": "R2S01",
+      "name": "leader_follower_real_training_data_collection",
+      "status": "planned"
+    },
+    {
+      "id": "R2S02",
+      "name": "real_data_driven_simulator_adaptation_and_validation",
+      "status": "planned"
+    },
+    {
+      "id": "R2S03",
+      "name": "validated_large_scale_simulated_episode_generation",
+      "status": "planned"
+    },
+    {
+      "id": "R2S04",
+      "name": "model_training_and_held_out_simulation_policy_evaluation",
+      "status": "planned"
+    },
+    {
+      "id": "R2S05",
+      "name": "guarded_real_policy_evaluation_and_iteration",
+      "status": "planned"
+    }
+  ],
+  "configuration_user_reported": {
+    "robot_family": "SO101, same structure as prior experiments",
+    "leader": "included in collection design",
+    "front": "RGB-D",
+    "wrist": "same configuration as prior experiments",
+    "current_device_identity_and_calibration": "not reverified"
+  },
+  "recording_requirements": [
+    "Synchronized front RGB/depth, wrist RGB, follower measured joint states and actual transmitted follower target commands",
+    "Preserve camera calibration, depth scale, timestamps, joint order/units, action semantics and episode provenance",
+    "Retain separate real/synthetic source identities; validate compatible contracts before mixing"
+  ],
+  "unresolved": [
+    "Current leader/follower device identities and per-unit calibration",
+    "Installed camera/TCP/work-surface calibration and real recording contract",
+    "Simulator lateral-transfer grip loss",
+    "Real and simulated policy rollout performance"
+  ],
+  "ros2": "Architecture option only; migration not authorized or implemented by this direction record",
+  "verification": {
+    "hardware_commands_sent": 0,
+    "new_episodes": 0,
+    "training_runs": 0,
+    "runtime_verified": false
+  }
+}

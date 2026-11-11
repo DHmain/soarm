@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-11",
+  "scope": "Documentation links and JSON validation only",
+  "master_plan": "docs/master_plan_real_sim_real.md",
+  "session_notes": "docs/session_2026-11-11.md",
+  "local_links_checked": 9,
+  "json_valid": true,
+  "motor_commands_sent": 0,
+  "new_episodes": 0,
+  "training_runs": 0,
+  "next_action": "Reconnect only leader USB, compare serial inventory and identify leader by stable USB serial; both adapters disappeared on unplug. Identify follower separately, then check per-unit calibration before motion."
+}
