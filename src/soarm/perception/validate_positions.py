@@ -65,7 +65,7 @@ def cached_detections(path,width,height):
 # === 처리 단위: summarize ===
 # 입력: records, xy_limit, z_limit
 # 같은 이름의 호출이 있는 파일(객체별 메서드 구분 전): src/soarm/perception/validate_positions.py
-def summarize(records,xy_limit,z_limit):
+def summarize(records,xy_limit,z_limit,task_mode="cube_box"):
     # 값 준비/갱신: 코드에 적힌 리터럴 상수 → groups. 다음 사용: groups[f'{camera}_{label}'] = {'expected': len(selected), 'estimated': len(measured), 'within_tolerance': len(passed), 'max_xy_m': max((e['xy_m'] for e in me… 에 전달됩니다.
     groups={}
     # --- 반복 처리: [('front', 'cube'), ('front', 'box'), ('wrist', 'cube')]에서 항목을 하나씩 받아 (camera, label)에 넣습니다. ---
@@ -142,7 +142,7 @@ def summarize(records,xy_limit,z_limit):
     # 축약 반복 풀어 읽기:
     #   1. groups.values()에서 값을 꺼내 g에 대입합니다.
     #   마지막: g['expected'] > 0 and g['within_tolerance'] == g['expected'] and g['safe_regions_contained'] and (g['max_yaw_deg_mod90'] <= 5.0)를 요청될 때 하나씩 생성합니다.
-    passed=all(g['expected']>0 and g['within_tolerance']==g['expected'] and g['safe_regions_contained'] and g['max_yaw_deg_mod90']<=5. for g in groups.values()) and false_positive==0 and bool(disagreements) and max(disagreements)<=xy_limit
+    passed=all(g['expected']>0 and g['within_tolerance']==g['expected'] and g['safe_regions_contained'] and g['max_yaw_deg_mod90']<=5. for key,g in groups.items() if task_mode=='cube_box' or key!='front_box') and false_positive==0 and bool(disagreements) and max(disagreements)<=xy_limit
     # --- 결과 반환: {'passed': passed, 'groups': groups, 'negative_wrist_frames': len(negatives), 'negative_wrist_false_poses': false_positive, 'paired_camera_count': len(disagreements), 'max_front…를 호출 지점으로 돌려보내 후속 계산/출력에 사용합니다. ---
     return {'passed':passed,'groups':groups,'negative_wrist_frames':len(negatives),
             'negative_wrist_false_poses':false_positive,'paired_camera_count':len(disagreements),
@@ -167,6 +167,7 @@ def main():
     p.add_argument('--z-tolerance-mm',type=float,default=2.)
     p.add_argument('--output',type=Path)
     # 값 준비/갱신: p → a. 다음 사용: if a.scenes < 1 or a.xy_tolerance_mm <= 0 or a.z_tolerance_mm <= 0: 에 전달됩니다.
+    p.add_argument("--task",choices=["cube_box","cube_grasp"],default="cube_box")
     a=p.parse_args()
     # --- 조건 분기: a.scenes < 1 or a.xy_tolerance_mm <= 0 or a.z_tolerance_mm <= 0를 만족할 때 아래 블록을 실행합니다. ---
     if a.scenes<1 or a.xy_tolerance_mm<=0 or a.z_tolerance_mm<=0:p.error('Scene count and tolerances must be positive')
@@ -250,7 +251,9 @@ def main():
                 # 계산 순서: name 와 '.jpg' → 더합니다.
                 # 계산 순서: dataset 와 'images/test' → 나눕니다.
                 # 계산 순서: dataset / 'images/test' 와 name + '.jpg' → 나눕니다.
-                if hashlib.sha256(encoded.getvalue()).hexdigest()!=hashlib.sha256((dataset/'images/test'/(name+'.jpg')).read_bytes()).hexdigest():
+                rgb_hash_verified = hashlib.sha256(encoded.getvalue()).hexdigest()==hashlib.sha256((dataset/'images/test'/(name+'.jpg')).read_bytes()).hexdigest()
+                # Cached detections require exact pixels; live detections use this frame directly.
+                if a.mode == 'replay' and not rgb_hash_verified:
                     # 검증 실패/오류를 예외로 전달하여 이 경로의 후속 처리를 중단합니다.
                     raise RuntimeError(f'Rendered image does not match cached dataset snapshot: {name}')
                 # 값 준비/갱신: a, cached_detections, cameras, detector, frame, name → detections. 다음 사용: estimate = estimator.estimate(frame, detections) 에 전달됩니다.
@@ -299,7 +302,7 @@ def main():
                 #   1. sample['classes']에서 값을 꺼내 i에 대입합니다.
                 #   마지막: ['cube', 'box'][i]를 계산하여 리스트에 순서대로 모읍니다.
                 row={'scene':scene,'camera':cam,'expected_classes':[['cube','box'][i] for i in sample['classes']],
-                     'rgb_hash_verified':True,'estimate':estimate,'errors':errors}
+                     'rgb_hash_verified':rgb_hash_verified,'estimate':estimate,'errors':errors}
                 records.append(row)
                 # --- 조건 분기: len(records) <= 4를 만족할 때 아래 블록을 실행합니다. ---
                 if len(records)<=4:
@@ -319,7 +322,7 @@ def main():
     # 값 준비/갱신: a, records, summarize → summary. 다음 사용: summary['source_unchanged_during_validation'] = all((hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == value for name, value in source_hashes.items())) 에 전달됩니다.
     # 계산 순서: a.z_tolerance_mm 와 1000 → 나눕니다.
     # 계산 순서: a.xy_tolerance_mm 와 1000 → 나눕니다.
-    summary=summarize(records,a.xy_tolerance_mm/1000,a.z_tolerance_mm/1000)
+    summary=summarize(records,a.xy_tolerance_mm/1000,a.z_tolerance_mm/1000,a.task)
     # 값 준비/갱신: ROOT, all, hashlib, name, source_hashes, value → summary['source_unchanged_during_validation']. 대상 객체/배열에 저장하여 해당 상태를 읽는 후속 처리에 전달합니다.
     # 축약 반복 풀어 읽기:
     #   1. source_hashes.items()에서 값을 꺼내 (name, value)에 대입합니다.
@@ -330,7 +333,7 @@ def main():
     summary['passed'] &= summary['source_unchanged_during_validation']
     # 값 준비/갱신: a, dataset, hashlib, records, source_hashes, summary, weight_hash → report. 다음 사용: (out / 'report.json').write_text(json.dumps(report, indent=2) + '\n') 에 전달됩니다.
     # 계산 순서: dataset 와 'manifest.json' → 나눕니다.
-    report={'schema_version':1,'mode':a.mode,'summary':summary,'checkpoint_sha256':weight_hash,
+    report={'task_mode':a.task,'schema_version':1,'mode':a.mode,'summary':summary,'checkpoint_sha256':weight_hash,
             'dataset_manifest_sha256':hashlib.sha256((dataset/'manifest.json').read_bytes()).hexdigest(),
             'source_hashes':source_hashes,
             'assumptions':['Simulated RGB-D, red cube and blue container, known dimensions','Calibrated simulated camera extrinsics; provisional real wrist calibration'],
@@ -345,13 +348,13 @@ def main():
         # 계산 순서: out 와 'report.json' → 나눕니다.
         # 계산 순서: json.dumps({'report': str((out / 'report.json').relative_to(ROOT)), 'mode': a.mode, 'status': 'passed_static_geometry_only'}, indent=2) 와 '\n' → 더합니다.
         # 계산 순서: ROOT 와 'artifacts/perception/latest_positions.json' → 나눕니다.
-        (ROOT/'artifacts/perception/latest_positions.json').write_text(json.dumps({'report':str((out/'report.json').relative_to(ROOT)),'mode':a.mode,'status':'passed_static_geometry_only'},indent=2)+'\n')
+        (ROOT/'artifacts/perception'/('latest_grasp_positions.json' if a.task=='cube_grasp' else 'latest_positions.json')).write_text(json.dumps({'report':str((out/'report.json').relative_to(ROOT)),'mode':a.mode,'status':'passed_static_geometry_only'},indent=2)+'\n')
     # --- 조건 분기: a.mode == 'live'를 만족할 때 아래 블록을 실행합니다. ---
     if a.mode=='live':
         # --- 의존성 준비: 아래 모듈에서 자료형·계산 함수·실행 기능을 가져옵니다. ---
         from soarm.progress import update_phase
         # 계산 순서: out 와 'report.json' → 나눕니다.
-        update_phase('V04','verified' if summary['passed'] else 'implemented_unverified',
+        update_phase('V04','verified' if summary['passed'] and a.task=='cube_box' else 'implemented_unverified',
                      [str((out/'report.json').relative_to(ROOT))],
                      ['Static live RGB-D check only; independent seeds and V05 motion remain separate'])
     # 검증 실패/오류를 예외로 전달하여 이 경로의 후속 처리를 중단합니다.

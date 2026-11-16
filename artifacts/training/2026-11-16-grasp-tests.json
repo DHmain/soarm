@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-16",
+  "commands": [
+    "python -m unittest discover -s tests -p test_vision_recording.py",
+    "python -m unittest discover -s tests -p test_training_contract.py",
+    "python -m unittest discover -s tests -p test_perception_geometry.py",
+    "python -m unittest discover -s tests -p test_motion_guards.py",
+    "bash -n scripts/train_cube_grasp.sh",
+    "git diff --check"
+  ],
+  "tests_passed": 29,
+  "scope": "unit/contract/negative guard checks; live evidence is separate",
+  "preview": "artifacts/training/2026-11-16-grasp-preview",
+  "preview_scope": "Episode 0 encoded video, frames 0/450/779, final front/wrist visually inspected"
+}

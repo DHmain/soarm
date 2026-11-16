@@ -19,9 +19,30 @@ from soarm.perception.geometry import PerceptionRejected
 from soarm.perception.observer import VisionObserver
 from soarm.recording.episode import EpisodeBuffer
 from soarm.recording.collect import gates
+from soarm.perception.validate_positions import summarize
 
 # === 자료형/동작 묶음: VisionRecording; 아래 필드와 메서드를 하나의 객체로 관리합니다. ===
 class VisionRecording(unittest.TestCase):
+    def test_grasp_gate_keeps_cube_checks_when_box_is_missing(self):
+        error = {'xy_m': .001, 'z_m': .001, 'xyz_m': .0014,
+                 'yaw_deg_mod90': 1.}
+        records = [
+            {'camera': 'front', 'scene': 1, 'expected_classes': ['cube','box'],
+             'errors': {'cube': error},
+             'estimate': {'poses': {'cube': {'center_world': [.22,0,.04]}}}},
+            {'camera': 'wrist', 'scene': 1, 'expected_classes': ['cube'],
+             'errors': {'cube': error},
+             'estimate': {'poses': {'cube': {'center_world': [.22,0,.04]}}}},
+        ]
+        self.assertFalse(summarize(records,.004,.002)['passed'])
+        self.assertTrue(summarize(records,.004,.002,'cube_grasp')['passed'])
+        records[1]['errors'] = {}
+        self.assertFalse(summarize(records,.004,.002,'cube_grasp')['passed'])
+
+    def test_unknown_task_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'Unknown task'):
+            VisionExpert(task_mode='unknown')
+
     # === 처리 단위: test_no_unobserved_truth_fallback ===
     # 입력: self (self는 호출한 객체에 저장된 상태입니다.)
     # 같은 이름의 호출이 있는 파일(객체별 메서드 구분 전): 정적 이름 검색에서 직접 호출을 찾지 못했습니다. 콜백·외부 호출 여부는 사용처를 확인합니다.

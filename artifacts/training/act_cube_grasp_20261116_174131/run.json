@@ -1,0 +1,186 @@
+{
+  "status": "completed",
+  "dataset": "/home/ssafy/robotics/soarm_mujoco/data/episodes/cube_grasp_20261116_174131",
+  "repo_id": "local/so101_cube_grasp_20261116_174131",
+  "seed": 101,
+  "train_episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9
+  ],
+  "validation_episodes": [
+    6,
+    7
+  ],
+  "steps_requested": 500,
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "chunk_size": 16,
+  "visual_initialization": "random ResNet18, not pretrained",
+  "contract": {
+    "task_mode": "cube_grasp",
+    "schema_version": 1,
+    "fps": 30,
+    "perception_source": "image_estimates",
+    "box_pose_source": "front_image_estimate",
+    "synchronization_verified": true,
+    "action_semantics": "joint_position_targets_next_control_interval",
+    "units": "arm_rad_gripper_rad",
+    "environment_feature_names": [
+      "cube.x_m",
+      "cube.y_m",
+      "cube.z_m",
+      "cube.yaw_rad",
+      "cube.confidence",
+      "cube.age_s",
+      "cube.valid",
+      "box.floor_x_m",
+      "box.floor_y_m",
+      "box.floor_z_m",
+      "box.yaw_rad",
+      "box.confidence",
+      "box.age_s",
+      "box.valid"
+    ],
+    "validation_report": "validation_report.json",
+    "gate_evidence": {
+      "positions": "artifacts/perception/positions_20261116_174136/report.json",
+      "control": "artifacts/control/live_vision_20261116_174146/report.json",
+      "weights_sha256": "1d8bc019436fac30fa65a7409b74edb27da4ce0a69648b23c8e8ee77b6b780d5"
+    },
+    "input_mode": "simulated RGB-D + official CUDA YOLO + known red/blue geometry",
+    "environment_feature_note": "Last visual measurements retained with explicit age and validity masks; not dense YOLO inference at 30Hz",
+    "hold_verification": [
+      {
+        "attempt": 0,
+        "recording": {
+          "frames": 780,
+          "nominal_fps": 30,
+          "physics_hz": 500,
+          "max_sampling_quantization_s": 0.0013341267903648202,
+          "camera_state_sim_time_matched": true,
+          "held_action_steps_verified": 13000
+        }
+      },
+      {
+        "attempt": 1,
+        "recording": {
+          "frames": 780,
+          "nominal_fps": 30,
+          "physics_hz": 500,
+          "max_sampling_quantization_s": 0.0013341267903648202,
+          "camera_state_sim_time_matched": true,
+          "held_action_steps_verified": 13000
+        }
+      },
+      {
+        "attempt": 2,
+        "recording": {
+          "frames": 780,
+          "nominal_fps": 30,
+          "physics_hz": 500,
+          "max_sampling_quantization_s": 0.0013341267903648202,
+          "camera_state_sim_time_matched": true,
+          "held_action_steps_verified": 13000
+        }
+      },
+      {
+        "attempt": 3,
+        "recording": {
+          "frames": 780,
+          "nominal_fps": 30,
+          "physics_hz": 500,
+          "max_sampling_quantization_s": 0.0013341267903648202,
+          "camera_state_sim_time_matched": true,
+          "held_action_steps_verified": 13000
+        }
+      },
+      {
+        "attempt": 4,
+        "recording": {
+          "frames": 780,
+          "nominal_fps": 30,
+          "physics_hz": 500,
+          "max_sampling_quantization_s": 0.0013341267903648202,
+          "camera_state_sim_time_matched": true,
+          "held_action_steps_verified": 13000
+        }
+      },
+      {
+        "attempt": 5,
+        "recording": {
+          "frames": 780,
+          "nominal_fps": 30,
+          "physics_hz": 500,
+          "max_sampling_quantization_s": 0.0013341267903648202,
+          "camera_state_sim_time_matched": true,
+          "held_action_steps_verified": 13000
+        }
+      },
+      {
+        "attempt": 6,
+        "recording": {
+          "frames": 780,
+          "nominal_fps": 30,
+          "physics_hz": 500,
+          "max_sampling_quantization_s": 0.0013341267903648202,
+          "camera_state_sim_time_matched": true,
+          "held_action_steps_verified": 13000
+        }
+      },
+      {
+        "attempt": 7,
+        "recording": {
+          "frames": 780,
+          "nominal_fps": 30,
+          "physics_hz": 500,
+          "max_sampling_quantization_s": 0.0013341267903648202,
+          "camera_state_sim_time_matched": true,
+          "held_action_steps_verified": 13000
+        }
+      },
+      {
+        "attempt": 8,
+        "recording": {
+          "frames": 780,
+          "nominal_fps": 30,
+          "physics_hz": 500,
+          "max_sampling_quantization_s": 0.0013341267903648202,
+          "camera_state_sim_time_matched": true,
+          "held_action_steps_verified": 13000
+        }
+      },
+      {
+        "attempt": 9,
+        "recording": {
+          "frames": 780,
+          "nominal_fps": 30,
+          "physics_hz": 500,
+          "max_sampling_quantization_s": 0.0013341267903648202,
+          "camera_state_sim_time_matched": true,
+          "held_action_steps_verified": 13000
+        }
+      }
+    ],
+    "seed": 2026,
+    "limits": "Small XY variations, fixed initial object yaw; no hardware transfer claim"
+  },
+  "statistics": "train episode tabular only; fixed RGB normalization",
+  "limitations": [
+    "Offline validation only; no closed-loop policy success claim",
+    "No hardware IO or Hub publishing"
+  ],
+  "steps_completed": 500,
+  "best_validation_loss": 0.22181349843740464,
+  "checkpoint_reload_verified": true,
+  "output_shape": [
+    4,
+    16,
+    6
+  ]
+}

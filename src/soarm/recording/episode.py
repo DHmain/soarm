@@ -10,6 +10,7 @@ from ..perception.observer import ENVIRONMENT_FEATURE_NAMES
 
 # 값 준비/갱신: 코드에 적힌 리터럴 상수 → PHASES. 다음 사용: row = {'observation.state': task.data.qpos[:6].astype(np.float32).copy(), 'observation.environment_state': self.observer.features(timestamp), 'observation.si… 에 전달됩니다.
 PHASES=['approach','align','descend','close','lift','transfer','lower','release','retreat','settle']
+PHASES.append('grasp_hold')
 # 값 준비/갱신: 코드에 적힌 리터럴 상수 → JOINT_NAMES. 다음 사용: f = {'observation.state': {'dtype': 'float32', 'shape': (6,), 'names': JOINT_NAMES}, 'action': {'dtype': 'float32', 'shape': (6,), 'names': JOINT_NAMES}, 'ob… 에 전달됩니다.
 JOINT_NAMES=['shoulder_pan','shoulder_lift','elbow_flex','wrist_flex','wrist_roll','gripper']
 
@@ -47,7 +48,9 @@ class EpisodeBuffer:
              'action':np.asarray(action,np.float32).copy(),
              'observation.rgb_mean':np.concatenate([rgb['front'].mean((0,1)),rgb['wrist'].mean((0,1))]).astype(np.float32),
              'observation.images.front':rgb['front'],'observation.images.wrist':rgb['wrist'],
-             'task':'Pick up the cube and place it inside the box'}
+             'task':('Pick up the red cube and hold it above the support'
+                     if getattr(task,'task_mode',None)=='cube_grasp'
+                     else 'Pick up the cube and place it inside the box')}
         self.rows.append(row);self.last_action=np.asarray(action).copy()
 
     # === 처리 단위: after_step ===

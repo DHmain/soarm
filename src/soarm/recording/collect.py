@@ -23,23 +23,24 @@ import numpy as np
 # === 처리 단위: gates ===
 # 입력: weights
 # 같은 이름의 호출이 있는 파일(객체별 메서드 구분 전): src/soarm/recording/collect.py, tests/test_vision_recording.py
-def gates(weights):
+def gates(weights,task_mode="cube_box"):
     # 값 준비/갱신: hashlib, weights → w_hash. 다음 사용: if pose_report['mode'] != 'live' or not pose_report['summary']['passed'] or pose_report['checkpoint_sha256'] != w_hash: 에 전달됩니다.
     w_hash=hashlib.sha256(weights.read_bytes()).hexdigest()
     # 값 준비/갱신: ROOT, json → positions. 다음 사용: pose_report = json.loads((ROOT / positions['report']).read_text()) 에 전달됩니다.
     # 계산 순서: ROOT 와 'artifacts/perception/latest_positions.json' → 나눕니다.
-    positions=json.loads((ROOT/'artifacts/perception/latest_positions.json').read_text())
+    positions=json.loads((ROOT/'artifacts/perception'/('latest_grasp_positions.json' if task_mode=='cube_grasp' else 'latest_positions.json')).read_text())
     # 값 준비/갱신: ROOT, json, positions → pose_report. 다음 사용: if pose_report['mode'] != 'live' or not pose_report['summary']['passed'] or pose_report['checkpoint_sha256'] != w_hash: 에 전달됩니다.
     # 계산 순서: ROOT 와 positions['report'] → 나눕니다.
     pose_report=json.loads((ROOT/positions['report']).read_text())
     # --- 조건 분기: pose_report['mode'] != 'live' or not pose_report['summary']['passed'] or pose_report['checkpoint_sha256'] != w_hash를 만족할 때 아래 블록을 실행합니다. ---
+    if pose_report.get('task_mode','cube_box') != task_mode:raise ValueError('Position gate task mismatch')
     if pose_report['mode']!='live' or not pose_report['summary']['passed'] or pose_report['checkpoint_sha256']!=w_hash:
         # 검증 실패/오류를 예외로 전달하여 이 경로의 후속 처리를 중단합니다.
         raise ValueError('First pass live GPU position validation with this checkpoint')
     # 값 준비/갱신: pose_report → summary. 다음 사용: if summary['groups']['front_cube']['expected'] < 30 or summary['groups']['front_box']['expected'] < 30 or summary['xy_tolerance_m'] > 0.004 or (summary['z_to… 에 전달됩니다.
     summary=pose_report['summary']
     # --- 조건 분기: summary['groups']['front_cube']['expected'] < 30 or summary['groups']['front_box']['expected'] < 30 or summary['xy_tolerance_m'] > 0.004 or (summary['z_tolerance_m'] > 0.002)를 만족할 때 아래 블록을 실행합니다. ---
-    if summary['groups']['front_cube']['expected']<30 or summary['groups']['front_box']['expected']<30 or summary['xy_tolerance_m']>.004 or summary['z_tolerance_m']>.002:
+    if summary['groups']['front_cube']['expected']<30 or (task_mode=='cube_box' and summary['groups']['front_box']['expected']<30) or summary['xy_tolerance_m']>.004 or summary['z_tolerance_m']>.002:
         # 검증 실패/오류를 예외로 전달하여 이 경로의 후속 처리를 중단합니다.
         raise ValueError('Require 30-scene live position validation at <=4mm XY and <=2mm Z')
     # --- 반복 처리: pose_report['source_hashes'].items()에서 항목을 하나씩 받아 (path, digest)에 넣습니다. ---
@@ -48,15 +49,16 @@ def gates(weights):
         # 계산 순서: ROOT 와 path → 나눕니다.
         if hashlib.sha256((ROOT/path).read_bytes()).hexdigest()!=digest:raise ValueError('Position validation source has changed; revalidate')
     # 값 준비/갱신: ROOT, json → pointer. 다음 사용: report = json.loads((ROOT / pointer['report']).read_text()) 에 전달됩니다.
-    # 계산 순서: ROOT 와 'artifacts/control/latest_live_vision.json' → 나눕니다.
-    pointer=json.loads((ROOT/'artifacts/control/latest_live_vision.json').read_text())
-    # 값 준비/갱신: ROOT, json, pointer → report. 다음 사용: if not report['passed'] or report['trials'] < 3 or report['checkpoint_sha256'] != w_hash or (not all((r.get('input_source') == 'official_ultralytics_cuda' fo… 에 전달됩니다.
+    # 계산 순서: ROOT 와 ('artifacts/control/latest_live_grasp.json' if task_mode=='cube_grasp' else 'artifacts/control/latest_live_vision.json') → 나눕니다.
+    pointer=json.loads((ROOT/('artifacts/control/latest_live_grasp.json' if task_mode=='cube_grasp' else 'artifacts/control/latest_live_vision.json')).read_text())
+    # 값 준비/갱신: ROOT, json, pointer → report. 다음 사용: if report.get('task_mode','cube_box') != task_mode:raise ValueError('Control gate task mismatch')
     # 계산 순서: ROOT 와 pointer['report'] → 나눕니다.
     report=json.loads((ROOT/pointer['report']).read_text())
     # --- 조건 분기: not report['passed'] or report['trials'] < 3 or report['checkpoint_sha256'] != w_hash or (not all((r.get('input_source') == 'official_ultralytics_cuda' for r in report['results'…를 만족할 때 아래 블록을 실행합니다. ---
     # 축약 반복 풀어 읽기:
     #   1. report['results']에서 값을 꺼내 r에 대입합니다.
     #   마지막: r.get('input_source') == 'official_ultralytics_cuda'를 요청될 때 하나씩 생성합니다.
+    if report.get('task_mode','cube_box') != task_mode:raise ValueError('Control gate task mismatch')
     if not report['passed'] or report['trials']<3 or report['checkpoint_sha256']!=w_hash or not all(r.get('input_source')=='official_ultralytics_cuda' for r in report['results']):
         # 검증 실패/오류를 예외로 전달하여 이 경로의 후속 처리를 중단합니다.
         raise ValueError('First pass at least three live vision-controlled trials')
@@ -78,6 +80,7 @@ def main():
     p.add_argument('--repo-id',default='local/so101_cube_box_v1');p.add_argument('--seed',type=int,default=2026)
     p.add_argument('--weights',type=Path)
     # 값 준비/갱신: p → a. 다음 사용: if a.episodes < 1 or a.max_attempts < a.episodes: 에 전달됩니다.
+    p.add_argument("--task",choices=["cube_box","cube_grasp"],default="cube_box")
     a=p.parse_args();a.root=a.root.resolve()
     # --- 조건 분기: a.episodes < 1 or a.max_attempts < a.episodes를 만족할 때 아래 블록을 실행합니다. ---
     if a.episodes<1 or a.max_attempts<a.episodes:p.error('Require positive episodes and max-attempts >= episodes')
@@ -85,7 +88,7 @@ def main():
     if a.root.exists():p.error('Dataset root exists; no implicit overwrite/resume. Choose a new root.')
     # --- 조건 분기: a.weights is None를 만족할 때 아래 블록을 실행합니다. ---
     if a.weights is None:a.weights=ROOT/json.loads((ROOT/'artifacts/training/latest_yolo.json').read_text())['checkpoint']
-    require_cuda();gate_evidence=gates(a.weights)
+    require_cuda();gate_evidence=gates(a.weights,a.task)
     # 값 준비/갱신: a, np → rng. 다음 사용: cube_delta = rng.uniform(-0.002, 0.002, 2) 에 전달됩니다.
     rng=np.random.default_rng(a.seed)
     # 값 준비/갱신: ROOT, datetime → out. 다음 사용: result, buffer = run_trial(a.weights, cube_delta, box_delta, record=True, artifact_dir=out / f'attempt_{i:03d}') 에 전달됩니다.
@@ -105,7 +108,7 @@ def main():
             cube_delta=rng.uniform(-.002,.002,2);box_delta=rng.uniform(-.001,.001,2)
             # 값 준비/갱신: a, box_delta, cube_delta, i, out, run_trial → (result, buffer). 다음 사용: result.update(attempt=i, cube_initial_delta_m=cube_delta.tolist(), box_initial_delta_m=box_delta.tolist()) 에 전달됩니다.
             # 계산 순서: out 와 f'attempt_{i:03d}' → 나눕니다.
-            result,buffer=run_trial(a.weights,cube_delta,box_delta,record=True,artifact_dir=out/f'attempt_{i:03d}')
+            result,buffer=run_trial(a.weights,cube_delta,box_delta,record=True,artifact_dir=out/f'attempt_{i:03d}',task_mode=a.task)
             result.update(attempt=i,cube_initial_delta_m=cube_delta.tolist(),box_initial_delta_m=box_delta.tolist())
             # --- 조건 분기: result['success']를 만족할 때 아래 블록을 실행합니다. ---
             if result['success']:
@@ -139,7 +142,7 @@ def main():
     # 값 준비/갱신: a, validate → validation. 다음 사용: contract = {'schema_version': 1, 'fps': 30, 'perception_source': 'image_estimates', 'box_pose_source': 'front_image_estimate', 'synchronization_verified': va… 에 전달됩니다.
     validation=validate(a.root,a.repo_id)
     # 값 준비/갱신: ENVIRONMENT_FEATURE_NAMES, a, accepted, gate_evidence, validation → contract. 다음 사용: (a.root / 'training_contract.json').write_text(json.dumps(contract, indent=2) + '\n') 에 전달됩니다.
-    contract={'schema_version':1,'fps':30,'perception_source':'image_estimates','box_pose_source':'front_image_estimate',
+    contract={'task_mode':a.task,'schema_version':1,'fps':30,'perception_source':'image_estimates','box_pose_source':'front_image_estimate',
               'synchronization_verified':validation['passed'],'action_semantics':'joint_position_targets_next_control_interval',
               'units':'arm_rad_gripper_rad','environment_feature_names':ENVIRONMENT_FEATURE_NAMES,
               'validation_report':'validation_report.json','gate_evidence':gate_evidence,
@@ -158,7 +161,7 @@ def main():
     (ROOT/'artifacts/control/latest_simulation_dataset.json').write_text(json.dumps({'root':str(a.root.relative_to(ROOT)),'repo_id':a.repo_id,'episodes':len(accepted),'validated':True},indent=2)+'\n')
     # 계산 순서: a.root 와 'validation_report.json' → 나눕니다.
     # 계산 순서: a.root 와 'training_contract.json' → 나눕니다.
-    update_phase('V06','verified',[str(a.root/'training_contract.json'),str(a.root/'validation_report.json')],['Ten-episode pilot only; larger-scale robustness remains unverified'])
+    update_phase('V06','verified' if a.task=='cube_box' else 'implemented_unverified',[str(a.root/'training_contract.json'),str(a.root/'validation_report.json')],['Grasp-only data does not verify full cube-in-box V06' if a.task=='cube_grasp' else 'Ten-episode pilot only; larger-scale robustness remains unverified'])
     # 값 준비/갱신: ROOT → state_path. 다음 사용: write_json(state_path, state) 에 전달됩니다.
     # 계산 순서: ROOT 와 'context/state.json' → 나눕니다.
     state_path=ROOT/'context/state.json';state=json.loads(state_path.read_text())

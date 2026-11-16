@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-11",
+  "updated_at": "2026-11-16",
   "document": "docs/vision_training_workflow.md",
-  "status": "V05_V06_implemented_waiting_host_gpu_execution",
-  "active_phase": "V05",
+  "status": "cube_grasp_offline_training_completed_rollout_pending",
+  "active_phase": "V08",
   "execution_authorization": "User explicitly requested simulation training; simulation assets, synthetic datasets, YOLO and ACT training/evaluation authorized. No real hardware motion or external publishing. Latest steering: require CUDA and official YOLO installation before further simulation training; no CPU or substitute detector fallback.",
   "phase_status_vocabulary": [
     "planned",
@@ -82,7 +82,7 @@
     {
       "id": "V04",
       "name": "vision_to_3d_and_box_interior",
-      "status": "verified",
+      "status": "implemented_unverified",
       "depends_on": [
         "V03"
       ],
@@ -99,15 +99,11 @@
         "src/soarm/perception/front_keypoints.py",
         "docs/front_keypoints.md",
         "artifacts/perception/2026-11-05-front-keypoints.json",
-        "artifacts/sim_to_real/2026-11-05-offline-progress.json"
+        "artifacts/sim_to_real/2026-11-05-offline-progress.json",
+        "artifacts/perception/positions_20261116_174136/report.json"
       ],
       "unresolved": [
-        "Verification is static RGB-D replay of exact-image official GPU detections; live CUDA inference not run in agent session",
-        "Red/blue color and known upright square geometry priors; no real RGB-only or independent-seed generalization claim",
-        "New front gripper/object XY geometry analytically tested only; visual grasp-center detection, real calibration and controller integration pending. Existing V04 verified status applies to historical static RGB-D replay only.",
-        "P01 landmark contract and P02 adapter passed synthetic input tests (8 new + 6 geometry). Image keypoint model/dataset and held-out image evaluation remain absent; no new V04 visual verification claimed.",
-        "2026-11-05 wrist mount corrected from local +Y to -Y following user right-side correction. Historical detector/data/replay verification remains for old left mount; new-view detector and geometry compatibility unverified.",
-        "2026-11-05 offline audit: Reference real videos fully decoded but no new detector/position inference; new camera/layout geometry requires fresh validation."
+        "Static live RGB-D check only; independent seeds and V05 motion remain separate"
       ]
     },
     {
@@ -123,11 +119,11 @@
         "src/soarm/control/vision_expert.py",
         "src/soarm/control/validate_vision.py",
         "artifacts/control/mechanics-fixture-report.json",
-        "artifacts/control/render-compatibility.json"
+        "artifacts/control/render-compatibility.json",
+        "artifacts/control/live_vision_20261116_174146/report.json"
       ],
       "unresolved": [
-        "Mechanical sensor-double trials passed; actual official CUDA vision-controlled trials not executed in restricted agent session",
-        "Camera housing/cables are not collision-modeled; actual device transfer not validated"
+        "Limited small-position variation; not a randomized large-scale success-rate claim"
       ]
     },
     {
@@ -148,13 +144,12 @@
         "docs/reference_simulation_collection.md",
         "artifacts/control/2026-11-05-p04-dual/report.json",
         "artifacts/sim_to_real/2026-11-05-offline-progress.json",
-        "artifacts/sim_to_real/2026-11-05-zero-padding-workspace-low/report.json"
+        "artifacts/sim_to_real/2026-11-05-zero-padding-workspace-low/report.json",
+        "/home/ssafy/robotics/soarm_mujoco/data/episodes/cube_grasp_20261116_174131/training_contract.json",
+        "/home/ssafy/robotics/soarm_mujoco/data/episodes/cube_grasp_20261116_174131/validation_report.json"
       ],
       "unresolved": [
-        "Standalone teacher 50-episode reference-format dataset fully validated; not live-vision V06 acceptance.",
-        "Official CUDA/live position and live physics V05 gates and image-estimate recording contract remain pending/paused.",
-        "2026-11-05 offline audit: Only failed diagnostic NPZ under artifacts; no new live-vision recording contract or accepted episode.",
-        "2026-11-05 zero-padding review: 2/156 downward endpoints; original x220mm low approach collides with box, x200mm descent/close passes but65mm lift IK rejected by calibrated limits. Zero successful picks/accepted demonstrations; no USB commands. Phase status unchanged."
+        "Grasp-only data does not verify full cube-in-box V06"
       ]
     },
     {
@@ -178,13 +173,15 @@
       "acceptance_reference": "docs/vision_training_workflow.md#v08",
       "evidence": [
         "src/soarm/training/train_act.py",
-        "docs/training_commands.md"
+        "docs/training_commands.md",
+        "artifacts/training/act_cube_grasp_20261116_174131/run.json"
       ],
       "unresolved": [
-        "Training CLI only; no ACT run has been performed",
-        "V04/V05/V06 vision-driven episodes and their recording contract must be implemented and verified first",
-        "Requires GPU-enabled ordinary terminal"
-      ]
+        "Guarded learned-policy rollout and grasp success/oscillation not evaluated",
+        "Fixed-front legacy-riser scene with cube XY ±2mm; broader positions and real transfer unverified",
+        "Full cube-in-box action learning remains separate"
+      ],
+      "execution_status": "grasp_only_offline_training_completed_500_steps_checkpoint_reloaded"
     },
     {
       "id": "V09",
@@ -236,7 +233,8 @@
     "2026-11-04: New default simulator starting pose approximates real reference episode-0 observation.state, projected within existing actuator/contact constraints. It differs from exact real values (notably elbow 97.54 -> 88.62 model degrees); physical sign/zero/gripper mapping remains unverified. Guarded elbow preparation avoids direct-approach self-contact. One full physical rollout/1320 frames and 36 tests passed. Legacy --start-pose zero retained; old pilot50 not rewritten. Evidence artifacts/control/2026-11-04-real-start-pose-validation.json",
     "2026-11-05 P04 latest adjusted initial pose: one 68s privileged teacher episode including full return recorded as dual 640x480 AV1/30Hz, 2040 frames each. Full decode/schema/state/action/timing and LeRobot readback passed. Evidence: artifacts/control/2026-11-05-p04-dual/report.json. V05/V06 live-vision acceptance and ACT readiness unchanged.",
     "2026-11-05 standalone teacher front moved to user-approved world (-0.04,+0.12,+0.55)m, XY heading +X and 20deg from down retained. Pose/render verified only; old saved detector scene preserved. Evidence: artifacts/control/2026-11-05-front-adjust/report.json",
-    "2026-11-05 USB-free reference audit: 50 episodes/18044 state rows and36088 decoded video frames/100 clips validated. Metadata says ball but sampled images show red cube. Isolated bare-finger/mount model remains unverified for collection: grasp failure and wrist_flex calibration span insufficient (needed~84.91deg vs max64.35deg). No new accepted episodes, YOLO inference or ACT training. Evidence artifacts/sim_to_real/2026-11-05-offline-progress.json"
+    "2026-11-05 USB-free reference audit: 50 episodes/18044 state rows and36088 decoded video frames/100 clips validated. Metadata says ball but sampled images show red cube. Isolated bare-finger/mount model remains unverified for collection: grasp failure and wrist_flex calibration span insufficient (needed~84.91deg vs max64.35deg). No new accepted episodes, YOLO inference or ACT training. Evidence artifacts/sim_to_real/2026-11-05-offline-progress.json",
+    "2026-11-16: Separate cube_grasp curriculum: live cube positions 30 front/21 visible wrist passed, three guarded live physics grasps passed, 10/10 successful episodes (7800 frames per camera) decoded/synchronized/reloaded; ACT 500 CUDA updates completed and best checkpoint reload finite. Fixed front, legacy riser, cube XY ±2mm. Box geometry failed 2/30 scenes; full cube_box V04/V05/V06 acceptance and learned-policy rollout remain unverified. Evidence artifacts/training/2026-11-16-grasp-collection-summary.json and artifacts/training/act_cube_grasp_20261116_174131/run.json."
   ],
   "decisions": {
     "object": "cube",

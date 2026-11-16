@@ -1,5 +1,9 @@
 # 시뮬레이션 학습 실행 순서와 입력값
 
+## 빨간 큐브 파지 먼저 학습하기 — 2026-11-16
+
+파지 전용 경로는 [cube_grasp_training.md](cube_grasp_training.md)를 따른다. `bash scripts/train_cube_grasp.sh`가 CUDA·정지 위치·물리 파지 검증, 성공 10개 수집/검사, ACT 500 update를 순서대로 수행한다. 과거 상자 투입용 학습 데이터와 별도 root를 사용한다. 실제 실행 결과는 `context/state.json`의 `cube_grasp_training`과 실행 `run.json`을 확인한다. 이 경로의 완료는 전체 cube-in-box V05/V06 완료나 학습 정책 rollout 성공을 뜻하지 않는다.
+
 ## 현재 실행 가능한 범위
 
 - `src/soarm/training/`에 데이터 준비·검사·YOLO 학습·평가·ACT 학습 코드를 둔다.

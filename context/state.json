@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-11",
+  "updated_at": "2026-11-16",
   "objective": "Real SO101 leader-follower training demonstrations -> real-to-sim adaptation -> large-scale validated simulated episodes -> ACT/model training and simulation evaluation -> guarded sim-to-real evaluation",
-  "current_stage": "real_collection_three_camera_capture_verified_arm_identification_pending",
+  "current_stage": "cube_grasp_ACT_500_steps_completed_offline_rollout_pending",
   "constraints": [
     "Never modify, move, or generate files inside SO-ARM100/",
     "Reuse existing lerobot environment; do not reinstall based only on decord pip-check warning",
@@ -131,16 +131,13 @@
   ],
   "next_actions": [
     {
-      "action": "Reconnect only leader USB, compare serial inventory and identify leader by stable USB serial; both adapters disappeared on unplug. Identify follower separately, then check per-unit calibration before motion."
+      "action": "Implement guarded ACT simulation rollout and measure grasp success, abort/intervention rates and oscillation"
     },
     {
-      "action": "Validate synchronized real observation and transmitted-action recording with one pilot episode, then collect successful training demonstrations."
+      "action": "Evaluate held-out cube placements before expanding positions and front camera viewpoints"
     },
     {
-      "action": "Use real data to adapt and validate simulator motion, contact, cameras and timing; resolve transport slip before large-scale synthetic collection."
-    },
-    {
-      "action": "Generate validated simulated episodes, train ACT/model, evaluate held-out simulation rollouts, then perform guarded real evaluation."
+      "action": "Keep real-condition floor grasp and cube-in-box evaluation separate"
     }
   ],
   "initial_experiment_plan": {
@@ -304,6 +301,14 @@
       "tests_passed": 2,
       "occlusion": "Gripper body occludes upper wrist view; cube visible in two inspected poses",
       "live_vision_verified": false
+    },
+    "latest_terminal_phase": {
+      "phase": "V06",
+      "status": "implemented_unverified",
+      "evidence": [
+        "/home/ssafy/robotics/soarm_mujoco/data/episodes/cube_grasp_20261116_174131/training_contract.json",
+        "/home/ssafy/robotics/soarm_mujoco/data/episodes/cube_grasp_20261116_174131/validation_report.json"
+      ]
     }
   },
   "layout": {
@@ -1106,14 +1111,14 @@
   },
   "collection_boundary": {
     "user_instruction": "Start learning in simulation; supersedes previous stop-before-collection boundary",
-    "status": "standalone_teacher_pilot50_complete_live_vision_workflow_paused",
+    "status": "simulation_action_dataset_validated",
     "dataset_created": true,
     "training_started": true,
     "validation_rollouts_only": false,
     "scope": "Project simulation episode generation and training; does not deny user-reported real DAY2 practice.",
     "detection_dataset_created": true,
     "note": "50 actual privileged-teacher successes, dual-camera LeRobot v3 dataset fully validated. Excludes mechanical fixtures, temporary API tests and real DAY2 data. Original live-vision/ACT workflow remains paused.",
-    "simulation_episodes": 50,
+    "simulation_episodes": 10,
     "historical_pre_pilot_note": "The 3 mechanics trials and 2 temporary serialization test episodes are NOT live-vision training demonstrations. No successful action dataset was generated.",
     "teacher_simulation_episodes": 50,
     "live_vision_simulation_episodes": 0
@@ -1172,7 +1177,7 @@
     }
   },
   "training_extension": {
-    "status": "vision_control_and_recorder_implemented_pending_live_gpu_validation",
+    "status": "V06_implemented_unverified",
     "plan": "context/training_plan.json",
     "workflow": "docs/vision_training_workflow.md",
     "current_implementation": "Trained YOLO and static RGB-D geometry verified. Vision-targeted guarded controller and true 30Hz held-action recording are implemented. Three mechanical sensor-double trials and temporary video/dataset API tests passed. Live closed-loop vision and actual simulation action dataset remain unverified.",
@@ -1196,7 +1201,13 @@
     "latest_detector_run": "artifacts/training/yolo_cube_box_20261103_152602/run.json",
     "assessment": "docs/current_status_assessment.md",
     "collection_entrypoint": "scripts/collect_simulation.sh",
-    "collection_instructions": "docs/simulation_collection.md"
+    "collection_instructions": "docs/simulation_collection.md",
+    "simulation_dataset": {
+      "root": "/home/ssafy/robotics/soarm_mujoco/data/episodes/cube_grasp_20261116_174131",
+      "repo_id": "local/so101_cube_grasp_20261116_174131",
+      "episodes": 10
+    },
+    "latest_act_run": "artifacts/training/act_cube_grasp_20261116_174131/run.json"
   },
   "clone_resume": {
     "document": "RESUME.md",
@@ -1787,5 +1798,135 @@
     },
     "master_plan": "docs/master_plan_real_sim_real.md",
     "latest_session_notes": "docs/session_2026-11-11.md"
+  },
+  "cube_grasp_training": {
+    "status": "offline_training_completed_rollout_pending",
+    "task": "red_cube_grasp_lift_hold",
+    "documentation": "docs/cube_grasp_training.md",
+    "command": "bash scripts/train_cube_grasp.sh",
+    "console_log": "artifacts/training/grasp-20261116_174131.log",
+    "gpu_evidence": "artifacts/environment/2026-11-16-red-cube-training-host-check.json",
+    "scope": "legacy simulated riser scene, fixed front, cube XY ±2mm, fixed yaw; no real IO",
+    "success_criterion": "cube >15mm above initial height with bilateral jaw contact at every hold step for 1 second",
+    "act_training_completed": true,
+    "policy_rollout_verified": false,
+    "next_actions": [
+      "Implement guarded ACT simulation rollout and measure grasp success, abort/intervention rates and oscillation",
+      "Evaluate held-out cube placements before expanding positions and front camera viewpoints",
+      "Keep real-condition floor grasp and cube-in-box evaluation separate"
+    ],
+    "dataset": "data/episodes/cube_grasp_20261116_174131",
+    "episodes": 10,
+    "frames_per_camera": 7800,
+    "train_episodes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      8,
+      9
+    ],
+    "validation_episodes": [
+      6,
+      7
+    ],
+    "steps": 500,
+    "best_validation_loss": 0.22181349843740464,
+    "checkpoint": "artifacts/training/act_cube_grasp_20261116_174131/best",
+    "checkpoint_reload_verified": true,
+    "report": "artifacts/training/act_cube_grasp_20261116_174131/run.json",
+    "collection_summary": "artifacts/training/2026-11-16-grasp-collection-summary.json",
+    "tests": "artifacts/training/2026-11-16-grasp-tests.json",
+    "motion_guards": {
+      "thresholds": {
+        "min_scaled_spatial_sigma": 0.005,
+        "max_scaled_spatial_condition": 100.0,
+        "vertical_xy_tolerance_m": 0.002,
+        "branch_change": "reject"
+      },
+      "observed": {
+        "minimum_sigma": 0.030494730261684817,
+        "maximum_condition": 15.075103969759208,
+        "max_descent_lift_xy_error_m": 0.0005119293394107678
+      }
+    },
+    "limitations": [
+      "Legacy riser scene, fixed front camera, fixed yaw, cube XY ±2mm",
+      "Teacher success is not ACT policy success",
+      "No temporal ensembling or phase-conditioned ACT changes in this experiment"
+    ]
+  },
+  "historical_verification": {
+    "before_2026_11_16_grasp": {
+      "positions_3d": {
+        "status": "passed_static_replay",
+        "report": "artifacts/perception/positions_20261103_161636/report.json",
+        "latest_pointer": "artifacts/perception/latest_positions.json",
+        "summary": {
+          "passed": true,
+          "groups": {
+            "front_cube": {
+              "expected": 30,
+              "estimated": 30,
+              "within_tolerance": 30,
+              "max_xy_m": 0.001423975298891819,
+              "mean_3d_m": 0.0005658481577371353,
+              "max_3d_m": 0.0014239752989900383,
+              "max_z_m": 7.581276722373742e-08,
+              "max_yaw_deg_mod90": 1.2865849964077076,
+              "safe_regions_contained": true
+            },
+            "front_box": {
+              "expected": 30,
+              "estimated": 30,
+              "within_tolerance": 30,
+              "max_xy_m": 0.0007471450424766731,
+              "mean_3d_m": 0.0005338158023097388,
+              "max_3d_m": 0.0007471450428992846,
+              "max_z_m": 4.9612060949028036e-08,
+              "max_yaw_deg_mod90": 0.6654943368134927,
+              "safe_regions_contained": true
+            },
+            "wrist_cube": {
+              "expected": 18,
+              "estimated": 18,
+              "within_tolerance": 18,
+              "max_xy_m": 0.001209491453788225,
+              "mean_3d_m": 0.0002591601779917015,
+              "max_3d_m": 0.0012094914537931958,
+              "max_z_m": 2.2666463157794414e-08,
+              "max_yaw_deg_mod90": 1.260937701769309,
+              "safe_regions_contained": true
+            }
+          },
+          "negative_wrist_frames": 12,
+          "negative_wrist_false_poses": 0,
+          "paired_camera_count": 18,
+          "max_front_wrist_xy_disagreement_m": 0.00105082315139934,
+          "xy_tolerance_m": 0.004,
+          "z_tolerance_m": 0.002,
+          "source_unchanged_during_validation": true
+        },
+        "unit_tests_passed": 23,
+        "live_cuda_inference_verified": false,
+        "limitations": [
+          "Static scenes only; no vision-controlled robot rollout",
+          "Replay uses exact-image stored GPU predictions without rerunning YOLO in this session",
+          "Cached labels have no saved confidence; no confidence values are fabricated",
+          "Detector held-out scenes reused for geometry development; independent new-seed testing remains pending"
+        ],
+        "runtime_priors": "Simulated calibrated RGB-D; upright red 25mm cube, blue square box with known geometry. No truth pose/segmentation input to estimator."
+      },
+      "training_entrypoints": {
+        "status": "cli_contract_and_untrained_act_forward_checks_passed",
+        "documentation": "docs/training_commands.md",
+        "note": "No GPU training performed by this refactor; CLI readiness is not trained-policy success",
+        "tests_passed": 12,
+        "evidence": "artifacts/training/entrypoint-validation.json",
+        "gpu_training_verified": false
+      }
+    }
   }
 }

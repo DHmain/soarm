@@ -13,7 +13,10 @@ class VisionExpert(BoxTask):
     # === 처리 단위: __init__ ===
     # 입력: self, observer, **kwargs (self는 호출한 객체에 저장된 상태입니다.)
     # 같은 이름의 호출이 있는 파일(객체별 메서드 구분 전): src/soarm/box_task.py, src/soarm/control/vision_expert.py, src/soarm/recording/generate_motion.py, src/soarm/sim_to_real/adapted_teacher.py
-    def __init__(self,observer=None,**kwargs):
+    def __init__(self,observer=None,task_mode='cube_box',**kwargs):
+        if task_mode not in {'cube_box', 'cube_grasp'}:
+            raise ValueError('Unknown task mode')
+        self.task_mode = task_mode
         # 값 준비/갱신: observer → self.observer. 대상 객체/배열에 저장하여 해당 상태를 읽는 후속 처리에 전달합니다.
         self.observer=observer
         # 값 준비/갱신: 코드에 적힌 리터럴 상수 → self.collision_checks. 대상 객체/배열에 저장하여 해당 상태를 읽는 후속 처리에 전달합니다.
@@ -87,7 +90,7 @@ class VisionExpert(BoxTask):
                 # 검증 실패/오류를 예외로 전달하여 이 경로의 후속 처리를 중단합니다.
                 raise MotionRejected(f'Robot self-contact in {phase}: {contact.dist}')
         # --- 조건 분기: phase in {'descend', 'lift', 'lower', 'retreat'}를 만족할 때 아래 블록을 실행합니다. ---
-        if phase in {'descend','lift','lower','retreat'}:
+        if phase in {'descend','lift','lower','retreat','grasp_hold'}:
             # 값 준비/갱신: d, self → axis. 다음 사용: if np.dot(axis, [0, 0, -1]) < np.cos(0.03): 에 전달됩니다.
             axis=d.site_xmat[self.orientation_site].reshape(3,3)[:,0]
             # --- 조건 분기: np.dot(axis, [0, 0, -1]) < np.cos(0.03)를 만족할 때 아래 블록을 실행합니다. ---
@@ -146,6 +149,7 @@ class VisionExpert(BoxTask):
     def run_vision(self):
         # 값 준비/갱신: 코드에 적힌 리터럴 상수 → self.trace. 대상 객체/배열에 저장하여 해당 상태를 읽는 후속 처리에 전달합니다.
         self.trace=[]
+        evaluation_initial_z = float(self.data.body('cube').xpos[2])
         # 값 준비/갱신: self → front. 다음 사용: self._set_cube(front['cube']) 에 전달됩니다.
         front=self._fresh('front',{'cube','box'})
         self._set_cube(front['cube']);self.box_estimate=np.array(front['box']['center_world'])
@@ -183,6 +187,39 @@ class VisionExpert(BoxTask):
         self._set_cube(before_close)
         self.move('close',adjusted,-.15,10)
         self.move('lift',np.r_[adjusted[:2],clearance],-.15,3)
+        if self.task_mode == 'cube_grasp':
+            # Truth is evaluator-only; it never supplies a motion target.
+            initial_z = evaluation_initial_z
+            samples = []
+            previous = self.after_step
+            def evaluate_hold(task, phase):
+                if previous is not None:
+                    previous(task, phase)
+                cube_id = task.model.body('cube').id
+                touching = set()
+                for contact in task.data.contact:
+                    bodies = {int(task.model.geom_bodyid[contact.geom1]),
+                              int(task.model.geom_bodyid[contact.geom2])}
+                    if cube_id in bodies:
+                        touching.update(bodies - {cube_id})
+                jaws = {task.model.body('gripper').id,
+                        task.model.body('moving_jaw_so101_v1').id}
+                samples.append((float(task.data.body('cube').xpos[2]), jaws <= touching))
+            self.after_step = evaluate_hold
+            try:
+                self.move('grasp_hold',np.r_[adjusted[:2],clearance],-.15,1)
+            finally:
+                self.after_step = previous
+            passed = bool(samples and all(z > initial_z + .015 and contact
+                                          for z, contact in samples))
+            return {'success': passed, 'task_mode': self.task_mode,
+                    'input_source': getattr(self.observer,'source','unknown'),
+                    'trace': self.trace, 'collision_checks': self.collision_checks,
+                    'min_sigma': self.min_sigma, 'max_condition': self.max_condition,
+                    'grasp_evaluation': {'minimum_lift_m': .015, 'hold_seconds': 1.,
+                        'samples': len(samples), 'bilateral_contact_required': True,
+                        'minimum_cube_z_m': min((z for z, _ in samples), default=None)},
+                    'perception_events': getattr(self.observer,'events',[])}
         # 값 준비/갱신: self → fresh_box. 다음 사용: self.box_estimate = np.asarray(fresh_box['center_world'], float) 에 전달됩니다.
         fresh_box=self._fresh('front',{'box'})['box']
         # 값 준비/갱신: float, fresh_box, np → self.box_estimate. 대상 객체/배열에 저장하여 해당 상태를 읽는 후속 처리에 전달합니다.

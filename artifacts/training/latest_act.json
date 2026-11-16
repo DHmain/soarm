@@ -1,0 +1,5 @@
+{
+  "run": "artifacts/training/act_cube_grasp_20261116_174131",
+  "checkpoint": "artifacts/training/act_cube_grasp_20261116_174131/best",
+  "report": "artifacts/training/act_cube_grasp_20261116_174131/run.json"
+}

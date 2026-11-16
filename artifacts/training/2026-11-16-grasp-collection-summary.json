@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-16",
+  "command": "bash scripts/train_cube_grasp.sh",
+  "task_mode": "cube_grasp",
+  "dataset": "data/episodes/cube_grasp_20261116_174131",
+  "attempts_report": "artifacts/control/collection_20261116_174223/attempts.json",
+  "attempts": 10,
+  "successful_episodes": 10,
+  "frames_per_episode": 780,
+  "fps": 30,
+  "guard_thresholds": {
+    "min_scaled_spatial_sigma": 0.005,
+    "max_scaled_spatial_condition": 100.0,
+    "vertical_xy_tolerance_m": 0.002,
+    "branch_change": "reject"
+  },
+  "observed": {
+    "minimum_sigma": 0.030494730261684817,
+    "maximum_condition": 15.075103969759208,
+    "max_descent_lift_xy_error_m": 0.0005119293394107678
+  },
+  "success_evaluator": "Cube center lift >15mm; bilateral jaw contact every physics step during 1s hold",
+  "student_runtime_truth_inputs": false,
+  "hardware_commands_sent": 0,
+  "limitations": [
+    "Legacy riser scene, fixed front camera, fixed yaw, cube XY \u00b12mm",
+    "Teacher success is not ACT policy success",
+    "No temporal ensembling or phase-conditioned ACT changes in this experiment"
+  ]
+}
