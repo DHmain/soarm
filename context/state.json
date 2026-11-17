@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-16",
+  "updated_at": "2026-11-17",
   "objective": "Real SO101 leader-follower training demonstrations -> real-to-sim adaptation -> large-scale validated simulated episodes -> ACT/model training and simulation evaluation -> guarded sim-to-real evaluation",
   "current_stage": "cube_grasp_ACT_500_steps_completed_offline_rollout_pending",
   "constraints": [
@@ -1928,5 +1928,73 @@
         "gpu_training_verified": false
       }
     }
+  },
+  "language_commands": {
+    "status": "implemented_unit_verified_live_llm_and_motion_unverified",
+    "entrypoint": "bash scripts/run_command.sh",
+    "documentation": "docs/language_commands.md",
+    "backend": "Ollama structured JSON -> guarded VisionExpert simulation, not ACT",
+    "supported_tasks": [
+      "red_cube_into_simulated_blue_box_alias_basket",
+      "red_cube_grasp_lift"
+    ],
+    "evidence": [
+      "artifacts/language/2026-11-17-validation/tests.txt",
+      "artifacts/language/20261117_150951_754147/report.json"
+    ],
+    "verification": {
+      "unit_tests_passed": 4,
+      "shell_syntax": "passed",
+      "live_llm": "failed_connection_refused",
+      "end_to_end_motion": "not_run",
+      "hardware_commands_sent": 0
+    },
+    "unresolved": [
+      "Local Ollama server unavailable; no real LLM interpretation verified",
+      "Basket alias is legacy blue box, not real basket geometry",
+      "Natural-language initiated cube-in-box success and LLM/YOLO GPU coexistence unverified"
+    ],
+    "next_actions": [
+      "Start configured Ollama server and prepare model",
+      "Run plan-only with actual LLM, then guarded CUDA simulation and inspect report"
+    ],
+    "dashboard_documentation": "docs/command_dashboard.md"
+  },
+  "language_dashboard": {
+    "status": "implemented_http_browser_and_initial_render_verified_live_llm_motion_pending",
+    "date": "2026-11-17",
+    "entrypoint": "bash scripts/command_web.sh",
+    "local_url": "http://127.0.0.1:8766",
+    "documentation": "docs/command_dashboard.md",
+    "layout": "left MuJoCo front/wrist and browser real camera displays; right natural-language command chat",
+    "execution_backend": "Ollama -> allowlisted plan -> existing guarded VisionExpert simulation; no real motor IO or ACT rollout",
+    "evidence": [
+      "artifacts/language/2026-11-17-dashboard/tests.txt",
+      "artifacts/language/2026-11-17-dashboard/preview-status.json",
+      "artifacts/language/2026-11-17-dashboard/browser-checks.json",
+      "artifacts/language/2026-11-17-dashboard/dashboard.png"
+    ],
+    "verification": {
+      "language_worker_http_tests_passed": 12,
+      "actual_mujoco_initial_frames": "front/wrist rendered and HTTP 200",
+      "browser": "Chrome desktop/mobile interaction passed, zero uncaught JS errors",
+      "camera_ui": "synthetic Chrome fixture only",
+      "live_llm": "connection refused, failure shown in chat",
+      "closed_loop_physics_via_llm": "not_run",
+      "real_camera": "not_verified",
+      "hardware_commands_sent": 0
+    },
+    "motion_guards": "existing VisionExpert thresholds unchanged; stop checked every physics step and control tick",
+    "unresolved": [
+      "Ollama service/model must be available before LLM interpretation",
+      "Actual USB camera roles and preview unverified",
+      "Natural-language initiated guarded cube-in-box success not yet verified",
+      "Legacy blue-box basket alias; actual basket geometry/perception unsupported"
+    ],
+    "next_actions": [
+      "Start Ollama with configured model and verify plan-only command from web",
+      "Connect selected front/wrist browser cameras and confirm physical identity",
+      "Run guarded CUDA simulation command and inspect report; retain existing guard thresholds"
+    ]
   }
 }

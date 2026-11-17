@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-17",
+  "commands": [
+    "PYTHONPATH=src python -m unittest discover -s tests -p test_language*.py",
+    "bash -n scripts/command_web.sh",
+    "bash scripts/command_web.sh",
+    "python artifacts/language/2026-11-17-dashboard/browser_check.py"
+  ],
+  "unit_http_tests_passed": 12,
+  "actual_initial_render": true,
+  "live_llm_motion_verified": false,
+  "real_usb_camera_verified": false,
+  "hardware_commands_sent": 0
+}

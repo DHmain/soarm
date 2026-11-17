@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SO101 · Command Studio</title><link rel="stylesheet" href="/styles.css"><script defer="" src="/app.js"></script></head>
+<body>
+<header class="topbar"><a href="/" class="brand">SO<span>101</span><span class="brand-divider"></span><small>COMMAND STUDIO</small></a><div class="top-status"><span class="dot on" id="server-dot"></span><span id="server-status">로컬 서버 연결됨</span><span class="mode-badge">SIMULATION</span></div></header>
+<main class="workspace">
+<section class="visual-column" aria-label="시뮬레이션과 실제 카메라">
+<div class="workspace-heading"><div><p class="eyebrow">ROBOT WORKSPACE</p><h1>보고, 명령하고, 움직이세요.</h1></div><span class="local-tag">LOCAL SESSION</span></div>
+<article class="panel simulation"><div class="panel-header"><div class="panel-title"><span class="panel-icon">◈</span><h2>시뮬레이션</h2><span class="badge" id="sim-status">화면 준비됨</span></div><div class="view-tabs" aria-label="시뮬레이션 카메라"><button class="active" data-view="front" aria-pressed="true">Front</button><button data-view="wrist" aria-pressed="false">Wrist</button></div></div>
+<div class="sim-screen"><img id="sim-frame" alt="MuJoCo 시뮬레이션 카메라" src="/api/frames/front.jpg?v=1"><div class="screen-empty" id="sim-empty" hidden=""><span class="empty-icon">◈</span><strong>시뮬레이션 화면 준비 중</strong><span>MuJoCo 카메라를 연결하고 있습니다.</span></div><span class="screen-label" id="sim-view-label">FRONT CAMERA</span><span class="sim-clock" id="sim-clock">SIM 0.00 s</span></div>
+<div class="sim-footer"><div><span class="dot " id="motion-dot"></span><span id="motion-phase">대기</span></div><span id="frame-info">마지막 영상 15:25:31</span></div></article>
+<article class="panel real-cameras"><div class="panel-header"><div class="panel-title"><span class="panel-icon">▣</span><h2>실제 카메라</h2><span class="badge">미리보기</span></div><button class="text-button" id="camera-refresh">장치 새로고침 ↻</button></div>
+<div class="camera-grid">
+<div class="camera-tile"><div class="real-screen"><video id="camera-front" autoplay="" playsinline="" muted="" hidden=""></video><div class="camera-empty" id="empty-front"><span>◎</span><strong>Front camera</strong><small>카메라를 선택하고 연결하세요.</small></div><span class="screen-label">FRONT / 실제</span></div><div class="camera-controls"><label class="sr-only" for="select-front">실제 Front 카메라</label><select id="select-front"><option value="">카메라 선택</option></select><button id="toggle-front">연결</button></div><p class="camera-note" id="note-front">연결 안 됨</p></div>
+<div class="camera-tile"><div class="real-screen"><video id="camera-wrist" autoplay="" playsinline="" muted="" hidden=""></video><div class="camera-empty" id="empty-wrist"><span>◎</span><strong>Wrist camera</strong><small>카메라를 선택하고 연결하세요.</small></div><span class="screen-label">WRIST / 실제</span></div><div class="camera-controls"><label class="sr-only" for="select-wrist">실제 Wrist 카메라</label><select id="select-wrist"><option value="">카메라 선택</option></select><button id="toggle-wrist">연결</button></div><p class="camera-note" id="note-wrist">연결 안 됨</p></div>
+</div><div class="camera-footnote" id="camera-help">실제 카메라 영상은 이 브라우저에만 표시됩니다.</div></article>
+<div class="workspace-note"><span>◇</span><p>현재 장면: 빨간 큐브 · 파란 상자(바구니). 실제 카메라 화면과 시뮬레이션은 별도로 표시됩니다.</p></div>
+</section>
+<aside class="panel chat-panel" aria-label="LLM 명령 대화창">
+<div class="chat-header"><div><p class="eyebrow">LANGUAGE → ACTION</p><h2>로봇에게 말해보세요.</h2></div><span class="chat-icon">✳</span></div>
+<div class="model-row"><span class="dot " id="llm-dot"></span><span id="model-name">qwen2.5:7b</span><span id="llm-status">연결 미확인</span></div>
+<div class="chat-messages" id="messages" role="log" aria-label="명령과 실행 결과" aria-live="polite"><article class="message assistant welcome"><span class="avatar">S</span><div><span class="message-role">SO101 ASSISTANT</span><p>어떤 작업을 할까요?<br>자연어로 입력하면 명령을 해석하고 시뮬레이션에서 실행합니다.</p><div class="suggestions"><button data-command="빨간 큐브를 바구니에 옮겨">빨간 큐브를 바구니에 옮겨 <span>↗</span></button><button data-command="빨간 큐브를 집어 올려">빨간 큐브를 집어 올려 <span>↗</span></button></div><p class="message-hint">빨간 큐브 파지와 바구니 이동을 지원합니다.</p></div></article></div>
+<div class="run-strip"><div><span class="dot " id="run-dot"></span><span id="run-status" role="status">명령 대기</span></div><button id="stop" disabled="">■ 작업 중지</button></div>
+<form id="command-form"><div class="composer-options"><label class="check-label"><input type="checkbox" id="plan-only"> 해석만 확인</label><span>실행 대상 <b>시뮬레이션</b></span></div><label class="sr-only" for="command-input">자연어 로봇 명령</label><div class="input-wrap"><textarea id="command-input" rows="3" maxlength="2000" placeholder="예: 빨간 큐브를 바구니에 옮겨" required=""></textarea><button type="submit" id="send" aria-label="명령 보내기" disabled="">↑</button></div><div class="composer-footer"><span id="input-help">Enter 전송 · Shift + Enter 줄바꿈</span><span id="char-count">0 / 2000</span></div></form>
+<div class="chat-footnote">LLM 명령 해석 → 영상 인식 → 경로 검사 → 동작 실행</div>
+</aside>
+</main><footer class="page-footer"><span>SO101 / MUJOCO CONTROL INTERFACE</span><span>실제 로봇 모터 제어는 연결되지 않았습니다.</span></footer>
+
+</body></html>

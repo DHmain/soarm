@@ -1,0 +1,10 @@
+{
+  "command": "빨간 큐브를 바구니에 옮겨",
+  "model": "qwen2.5:7b",
+  "endpoint": "http://127.0.0.1:11434",
+  "backend": "guarded_vision_expert_simulation",
+  "hardware_commands_sent": 0,
+  "status": "rejected_or_failed",
+  "scene_alias": "basket = existing blue box",
+  "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+}

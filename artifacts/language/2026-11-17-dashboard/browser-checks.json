@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "actual_mujoco_frame_displayed": true,
+    "desktop_two_columns": true,
+    "wrist_view_switch": true,
+    "suggestion_populates_composer": true,
+    "llm_submission_status": "작업 실패",
+    "llm_reply_visible": true,
+    "synthetic_browser_camera_preview": true,
+    "camera_device_list_populated": true,
+    "camera_disconnected": true,
+    "mobile_no_horizontal_overflow": true,
+    "mobile_stacked_layout": true,
+    "uncaught_javascript_errors": 0
+  },
+  "javascript_errors": [],
+  "camera_scope": "Chrome synthetic camera fixture only; actual USB cameras unverified"
+}

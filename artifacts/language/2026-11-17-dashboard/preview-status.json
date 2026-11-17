@@ -1,0 +1,1 @@
+{"busy": false, "status": "idle", "phase": "대기", "messages": [], "model": "qwen2.5:7b", "llm_status": "unverified", "preview_status": "ready", "preview_error": null, "sim_time": 0.0, "report": null, "backend": "guarded_vision_expert_simulation", "hardware_control": false, "frame_version": 1, "frame_at": "2026-11-17T15:25:31"}
